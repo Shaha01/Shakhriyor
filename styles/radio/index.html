@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru" data-style="radio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../assets/js/styles.js?v=5428165c"></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио в виде радиоэфира.">
+  <meta name="theme-color" content="#1b120b">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="The portfolio on air: SHA-2007 FM">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/radio-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b120b'/%3E%3Crect x='6' y='18' width='52' height='22' rx='4' fill='%23ffb347'/%3E%3Crect x='36' y='14' width='3' height='30' fill='%23ff3b2a'/%3E%3Ccircle cx='20' cy='50' r='5' fill='%23ffb347'/%3E%3Ccircle cx='44' cy='50' r='5' fill='%23ffb347'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="../../media/photos/071-s.webp">
+  <link rel="stylesheet" href="fonts/fonts.css?v=52359eb9">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=4ae9efc8">
+  <link rel="stylesheet" href="style.css?v=1c9f0c9e">
+</head>
+<body data-title="meta.title" class="is-off">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- ============ POWER: the radio is off until the first click ============ -->
+  <div class="power" id="power" aria-hidden="true">
+    <div class="power__set">
+      <p class="power__brand">SHA-2007 <span>FM</span></p>
+      <div class="power__glass" id="powerGlass"><i class="power__ticks"></i><i class="power__needle" id="powerNeedle"></i></div>
+      <p class="power__who">Abrorov Shahriyor</p>
+      <div class="power__gate">
+        <button class="power__on" id="powerOn" type="button"><i class="power__led"></i><span data-i18n="r.power">Включить радио</span></button>
+        <button class="power__mute" id="powerMute" type="button" data-i18n="r.powerMute">Без звука</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas class="static" id="static" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="waves" id="waves" aria-hidden="true"></div>
+
+  <!-- ============ DIAL: the navigation is a tuning scale, scroll moves the needle ============ -->
+  <header class="dial" id="dial">
+    <a class="dial__brand" href="#top" aria-label="Abrorov Shahriyor">SHA-2007 <span>FM</span></a>
+    <nav class="dial__glass" id="dialGlass" aria-label="Sections">
+      <div class="dial__scale" id="dialScale" aria-hidden="true"></div>
+      <a class="dial__st" href="#top" data-freq="88.6"><b>88.6</b><span data-i18n="r.st.air">Эфир</span></a>
+      <a class="dial__st" href="#projects" data-freq="92.4"><b>92.4</b><span data-i18n="nav.projects">Проекты</span></a>
+      <a class="dial__st" href="#app" data-freq="96.8"><b>96.8</b><span>Kanatobi</span></a>
+      <a class="dial__st" href="#about" data-freq="100.7"><b>100.7</b><span data-i18n="r.st.host">Ведущий</span></a>
+      <a class="dial__st" href="#contact" data-freq="105.2"><b>105.2</b><span data-i18n="nav.contact">Контакты</span></a>
+      <i class="dial__needle" id="dialNeedle" aria-hidden="true"></i>
+    </nav>
+    <p class="dial__now" id="dialNow" aria-hidden="true"><b>88.6</b> <span></span></p>
+    <div class="dial__right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button>
+      </div>
+      <button class="snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="snd__w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog"><i aria-hidden="true"></i><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ ON AIR: the receiver ============ -->
+    <section class="set hero" aria-labelledby="heroName">
+      <div class="grille" id="grille">
+        <canvas id="grilleCv" aria-hidden="true"></canvas>
+        <img class="grille__fallback" src="../../media/photos/071-s.webp" alt="Abrorov Shahriyor" width="570" height="760">
+      </div>
+      <div class="hero__main">
+        <p class="onair"><i class="lamp" aria-hidden="true"></i><span data-i18n="r.onair">В эфире</span><b>88.6 FM</b></p>
+        <h1 class="hero__name" id="heroName"><span class="hero__l">ABROROV</span><span class="hero__l">SHAHRIYOR</span></h1>
+        <p class="hero__kicker" data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</p>
+        <div class="rds" id="rds">
+          <span class="rds__tag">RDS</span>
+          <div class="rds__win"><p class="rds__text" id="rdsText"></p></div>
+          <button class="rds__next" id="rdsNext" type="button" data-i18n-attr="aria-label:r.rdsNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button>
+        </div>
+        <div class="ctas">
+          <a class="key key--lit" href="#projects"><i aria-hidden="true"></i><span data-i18n="r.listen">Слушать проекты</span></a>
+          <a class="key" href="#" data-cv target="_blank" rel="noopener"><i aria-hidden="true"></i><span data-i18n="hero.cv">Резюме PDF</span></a>
+        </div>
+      </div>
+      <div class="hero__meters" aria-hidden="true">
+        <div class="meter" data-meter="0"><svg viewBox="0 0 120 70"><path class="meter__arc" d="M23.23 35.15 A48 48 0 0 1 96.77 35.15"/><path class="meter__red" d="M80.29 22.5 A48 48 0 0 1 96.77 35.15"/><g class="meter__ticks"></g><line class="meter__needle" x1="60" y1="66" x2="60" y2="20"/><circle cx="60" cy="66" r="5"/></svg><span>L</span></div>
+        <div class="meter" data-meter="1"><svg viewBox="0 0 120 70"><path class="meter__arc" d="M23.23 35.15 A48 48 0 0 1 96.77 35.15"/><path class="meter__red" d="M80.29 22.5 A48 48 0 0 1 96.77 35.15"/><g class="meter__ticks"></g><line class="meter__needle" x1="60" y1="66" x2="60" y2="20"/><circle cx="60" cy="66" r="5"/></svg><span>R</span></div>
+        <p class="hero__facts"><span data-age>19 лет</span><span data-i18n="about.f.uniValue">TSUE · с 2025</span><span data-i18n="r.country">Узбекистан</span></p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS: every project is a station ============ -->
+    <section class="tuner" id="projects" aria-labelledby="projTitle">
+      <div class="tuner__pin">
+        <div class="tuner__head">
+          <h2 class="tuner__title" id="projTitle" data-i18n="nav.projects">Проекты</h2>
+          <p class="tuner__hint" data-i18n="r.tuneHint">Крути ручку или скролль: каждый проект на своей частоте.</p>
+        </div>
+        <div class="set tuner__set">
+          <a class="screen" id="stScreen" href="#" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img id="stImg" src="" alt="" decoding="async">
+            <canvas class="screen__noise" id="stNoise" width="200" height="120"></canvas>
+            <i class="screen__scan"></i>
+            <b class="screen__lost" data-i18n="r.noSignal">Поиск станции</b>
+          </a>
+          <div class="station" id="station" aria-live="polite">
+            <p class="station__freq"><b id="stFreq">88.9</b> FM <span id="stNo">1 / 7</span></p>
+            <h3 class="station__title" id="stTitle">&nbsp;</h3>
+            <p class="station__lang" id="stLang"></p>
+            <p class="station__desc" id="stDesc"></p>
+            <div class="station__links" id="stLinks"></div>
+            <p class="station__meta" id="stMeta"></p>
+          </div>
+          <div class="tuner__ctrl">
+            <div class="eye" id="eye" aria-hidden="true"><i></i></div>
+            <div class="seek">
+              <button class="key key--sq" id="seekPrev" type="button" data-i18n-attr="aria-label:r.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5l-8 7 8 7zM11 5l-8 7 8 7z"/></svg></button>
+              <button class="key" id="scan" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="r.scan">Скан</span></button>
+              <button class="key key--sq" id="seekNext" type="button" data-i18n-attr="aria-label:r.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button>
+            </div>
+          </div>
+          <div class="fine" id="fine">
+            <div class="fine__scale" id="fineScale" aria-hidden="true"></div>
+            <div class="fine__sts" id="fineSts"></div>
+            <i class="fine__needle" id="fineNeedle" aria-hidden="true"></i>
+          </div>
+          <div class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="1" aria-valuenow="1" data-i18n-attr="aria-label:r.knob"><i class="knob__cap"><i class="knob__mark"></i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KANATOBI: a cassette with a Japanese lesson ============ -->
+    <section class="set deck" id="app" aria-labelledby="appTitle">
+      <div class="deck__text">
+        <p class="testair"><i class="lamp lamp--red" aria-hidden="true"></i><span data-i18n="r.test">Тестовый эфир</span></p>
+        <h2 class="deck__title" id="appTitle">Kanatobi</h2>
+        <p class="deck__sub" data-i18n="app.sub">Изучай японский</p>
+        <p class="deck__desc" data-i18n="app.text"></p>
+        <p class="deck__status" data-i18n="app.status">Закрытое тестирование</p>
+        <div class="deck__row">
+          <a class="key key--lit" href="#" data-link="telegram" target="_blank" rel="noopener"><i aria-hidden="true"></i><span data-i18n="app.cta">Узнать о релизе первым</span></a>
+          <p class="gplay"><small data-i18n="app.badge">Скоро в</small> <b>Google Play</b></p>
+        </div>
+      </div>
+      <div class="cassette" id="cassette" aria-hidden="true">
+        <div class="cassette__body">
+          <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+          <div class="cassette__label">
+            <p class="cassette__name"><b>Kanatobi</b><span>A</span></p>
+            <p class="cassette__lesson" data-i18n="app.mock.lesson">Хирагана · урок 3</p>
+            <div class="flash" id="flash"><b id="flashKana">あ</b><span id="flashRomaji">a</span></div>
+            <div class="cassette__window">
+              <i class="reel reel--l" id="reelL"><i></i></i>
+              <i class="tape" id="tape"></i>
+              <i class="reel reel--r" id="reelR"><i></i></i>
+            </div>
+          </div>
+          <div class="cassette__foot"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="opts" id="flashOpts"><span>ka</span><span class="is-right">a</span><span>sa</span><span>ta</span></div>
+      </div>
+    </section>
+
+    <!-- ============ THE HOST ============ -->
+    <section class="set studio" id="about" aria-labelledby="aboutTitle">
+      <div class="studio__photo">
+        <p class="sign" id="sign"><span data-i18n="r.onair">В эфире</span></p>
+        <div class="studio__glass"><img id="hostImg" src="../../media/photos/030-l.webp" alt="" loading="lazy" decoding="async" width="1500" height="2000"></div>
+        <div class="plates">
+          <p class="plate"><small data-i18n="about.f.age">Возраст</small><b data-age>19 лет</b></p>
+          <p class="plate"><small data-i18n="about.f.uni">Университет</small><b data-i18n="about.f.uniValue">TSUE · с 2025</b></p>
+          <p class="plate"><small data-i18n="about.f.stack">Стек</small><b>JS · Vue · Python · AI/ML</b></p>
+          <p class="plate"><small>GitHub</small><b id="repoLine">32</b></p>
+        </div>
+      </div>
+      <div class="studio__text">
+        <p class="studio__role" data-i18n="r.host">Ведущий эфира</p>
+        <h2 class="studio__name" id="aboutTitle">Shahriyor</h2>
+        <div class="transcript" id="transcript">
+          <p class="tr tr--big" data-i18n="about.p1"></p>
+          <p class="tr" data-i18n="about.p2"></p>
+          <p class="tr" data-i18n="about.p3"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT: call the studio ============ -->
+    <section class="call" id="contact" aria-labelledby="contactTitle">
+      <h2 class="call__title" id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+      <div class="call__grid">
+        <div class="set call__form">
+          <form class="msg" id="msgForm" novalidate hidden>
+            <div class="msg__head">
+              <p class="msg__label" data-i18n="r.call">Звонок в студию</p>
+              <div class="level" id="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <p class="msg__note" data-i18n="msg.note"></p>
+            <div class="msg__row">
+              <label><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+              <label><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+            </div>
+            <label><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+            <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg__foot">
+              <button class="key key--lit msg__send" type="submit"><i aria-hidden="true"></i><span data-i18n="msg.send">Отправить</span></button>
+              <p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+        <div class="set call__links">
+          <p class="mail__label" data-i18n="contact.email">Почта</p>
+          <a class="mail" href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a>
+          <button class="key key--small" type="button" data-copy-email data-i18n="contact.copy">Копировать</button>
+          <p class="mail__label mail__label--keys" data-i18n="r.presets">Быстрый набор</p>
+          <ul class="pkeys">
+            <li><a class="pkey" href="#" data-link="telegram" target="_blank" rel="noopener"><b>1</b><span>Telegram</span></a></li>
+            <li><a class="pkey" href="#" data-link="github" target="_blank" rel="noopener"><b>2</b><span>GitHub</span></a></li>
+            <li><a class="pkey" href="#" data-link="instagram" target="_blank" rel="noopener"><b>3</b><span>Instagram</span></a></li>
+            <li><a class="pkey" href="#" data-cv target="_blank" rel="noopener"><b>4</b><span data-i18n="r.cv">Резюме</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="next" href="../../life.html">
+        <span class="next__label" data-i18n="r.nextShow">Следующая передача</span>
+        <span class="next__title" data-i18n="pit.title">Вне кода: <em>F1, игры, аниме и жизнь.</em></span>
+        <i class="next__arrow" aria-hidden="true"></i>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+      <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+      <span class="credit__name">Abrorov Shahriyor</span>
+      <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <span>© <span data-year>2026</span> SHA · Portfolio · 2007 FM</span>
+  </footer>
+
+  <script src="../../assets/vendor/gsap.min.js?v=47da594c"></script>
+  <script src="../../assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
+  <script src="../../assets/vendor/lenis.min.js?v=79e3a064"></script>
+  <script src="../../assets/js/config.js?v=64bce844"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=0022825d"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=c9dc6362"></script>
+  <script src="../../assets/js/switch.js?v=d4201f94"></script>
+  <script src="main.js?v=3074378e"></script>
+</body>
+</html>

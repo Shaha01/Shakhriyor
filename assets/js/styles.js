@@ -1,0 +1,130 @@
+/* ==========================================================
+   Style registry: every look of the portfolio.
+   Loaded in <head> of index.html, life.html and styles/<id>/index.html.
+   On the home page it sends a returning visitor straight to the style they picked last time.
+   ready: false → the style shows in the menu as "coming soon".
+   ========================================================== */
+(function () {
+  "use strict";
+
+  var me = document.currentScript;
+  var root = me ? me.src.replace(/assets\/js\/styles\.js(\?.*)?$/, "") : "";
+
+  var LIST = [
+    { id: "f1", path: "", ready: true, world: "speed", bg: "#050506", accent: "#ff2a3d",
+      name: { ru: "Гонки", en: "Racing", uz: "Poyga" },
+      line: { ru: "Стартовые огни, телеметрия и трасса вместо полосы прокрутки.", en: "Start lights, telemetry and a race track instead of a scrollbar.", uz: "Start chiroqlari, telemetriya va aylantirish chizig'i o'rnida trassa." } },
+    { id: "manga", path: "styles/manga/", ready: true, world: "anime", bg: "#ffffff", accent: "#e3171e",
+      name: { ru: "Манга", en: "Manga", uz: "Manga" },
+      line: { ru: "Портфолио как глава манги: панели, тушь и звуковые надписи.", en: "The portfolio as a manga chapter: panels, ink and sound effects.", uz: "Portfolio manga bobi kabi: panellar, tush va ovoz yozuvlari." } },
+    { id: "radio", path: "styles/radio/", ready: true, world: "retro", bg: "#3a2208", accent: "#ffb347",
+      name: { ru: "Радио", en: "Radio", uz: "Radio" },
+      line: { ru: "Ламповый приёмник: крутишь шкалу и ловишь проекты как станции.", en: "A valve radio: turn the dial and tune into projects like stations.", uz: "Lampali radio: shkalani bur va loyihalarni stansiyalar kabi tut." } },
+    { id: "blackhole", path: "styles/blackhole/", ready: false, world: "space", bg: "#05030a", accent: "#ff9a3c",
+      name: { ru: "Чёрная дыра", en: "Black hole", uz: "Qora tuynuk" },
+      line: { ru: "Проекты летят по орбитам, а скролл затягивает внутрь.", en: "Projects fly on orbits, and scrolling pulls you inside.", uz: "Loyihalar orbitada uchadi, aylantirish esa ichkariga tortadi." } },
+    { id: "oasis", path: "styles/oasis/", ready: false, world: "nature", bg: "#06201d", accent: "#7cf0b0",
+      name: { ru: "Оазис", en: "Oasis", uz: "Voha" },
+      line: { ru: "Живая экосистема: проекты растут деревьями, день сменяется ночью.", en: "A living ecosystem: projects grow as trees, day turns into night.", uz: "Tirik ekotizim: loyihalar daraxt bo'lib o'sadi, kun tunga almashadi." } },
+    { id: "core", path: "styles/core/", ready: false, world: "tech", bg: "#0b0e14", accent: "#2ad4ff",
+      name: { ru: "Киберядро SHA-19", en: "Cybercore SHA-19", uz: "Kiberyadro SHA-19" },
+      line: { ru: "Робот собирается по скроллу и следит за курсором.", en: "A robot assembles as you scroll and follows your cursor.", uz: "Robot aylantirganda yig'iladi va kursorni kuzatadi." } },
+    { id: "neural", path: "styles/neural/", ready: false, world: "tech", bg: "#050816", accent: "#7a9cff",
+      name: { ru: "Нейросеть", en: "Neural net", uz: "Neyrotarmoq" },
+      line: { ru: "Полёт сквозь слои сети, по связям бегут сигналы.", en: "A flight through network layers, with signals running along the links.", uz: "Tarmoq qatlamlari orqali parvoz, bog'lanishlar bo'ylab signallar yuguradi." } },
+    { id: "tunnel", path: "styles/tunnel/", ready: false, world: "speed", bg: "#06030f", accent: "#ff2a6d",
+      name: { ru: "Тоннель", en: "Tunnel", uz: "Tunnel" },
+      line: { ru: "Скролл работает как газ: разгон и пролёт сквозь ворота проектов.", en: "Scrolling is the throttle: speed up and fly through project gates.", uz: "Aylantirish gaz pedali kabi: tezlashib, loyiha darvozalaridan o'tasan." } },
+    { id: "openworld", path: "styles/openworld/", ready: false, world: "games", bg: "#120a24", accent: "#ff6a8a",
+      name: { ru: "Открытый мир", en: "Open world", uz: "Ochiq dunyo" },
+      line: { ru: "Ночной город с HUD: каждый проект — миссия на карте.", en: "A night city with a HUD: every project is a mission on the map.", uz: "HUD bilan tungi shahar: har bir loyiha xaritadagi missiya." } },
+    { id: "summon", path: "styles/summon/", ready: false, world: "anime", bg: "#0c0718", accent: "#ffd36b",
+      name: { ru: "Призыв", en: "Summon", uz: "Chaqiruv" },
+      line: { ru: "Круг призыва, столб света и карты проектов со звёздами.", en: "A summoning circle, a pillar of light and starred project cards.", uz: "Chaqiruv doirasi, nur ustuni va yulduzli loyiha kartalari." } },
+    { id: "arsenal", path: "styles/arsenal/", ready: false, world: "games", bg: "#110b1a", accent: "#ffb000",
+      name: { ru: "Арсенал", en: "Arsenal", uz: "Arsenal" },
+      line: { ru: "Кейс открывается, лента крутится, проекты выпадают по редкости.", en: "The case opens, the reel spins and projects drop by rarity.", uz: "Keys ochiladi, lenta aylanadi, loyihalar nodirligi bo'yicha tushadi." } },
+    { id: "garage", path: "styles/garage/", ready: false, world: "speed", bg: "#07070b", accent: "#1fd8ff",
+      name: { ru: "Гараж", en: "Garage", uz: "Garaj" },
+      line: { ru: "Машина на подиуме разбирается и собирается под каждый проект.", en: "A car on a turntable comes apart and rebuilds for each project.", uz: "Podiumdagi mashina har bir loyiha uchun qismlarga ajraladi va qayta yig'iladi." } },
+    { id: "opening", path: "styles/opening/", ready: false, world: "anime", bg: "#0a0a0a", accent: "#ff3b3b",
+      name: { ru: "Опенинг", en: "Anime opening", uz: "Anime opening" },
+      line: { ru: "Портфолио как опенинг аниме: ударные кадры и титры под бит.", en: "The portfolio as an anime opening: impact frames and credits on the beat.", uz: "Portfolio anime openingi kabi: zarbali kadrlar va bit ostida titrlar." } },
+  ];
+
+  var WORLDS = {
+    speed: { ru: "Скорость", en: "Speed", uz: "Tezlik" },
+    anime: { ru: "Аниме", en: "Anime", uz: "Anime" },
+    games: { ru: "Игры", en: "Games", uz: "O'yinlar" },
+    tech: { ru: "3D и AI", en: "3D & AI", uz: "3D va AI" },
+    space: { ru: "Космос", en: "Space", uz: "Koinot" },
+    nature: { ru: "Природа", en: "Nature", uz: "Tabiat" },
+    retro: { ru: "Ретро", en: "Retro", uz: "Retro" },
+  };
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+  var session = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+    del: function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } },
+  };
+
+  var byId = {};
+  LIST.forEach(function (s) { byId[s.id] = s; });
+  var html = document.documentElement;
+  var current = html.getAttribute("data-style") || "f1";
+
+  // file:// has no directory index, so local previews need the file name
+  function href(s) {
+    var p = root + s.path;
+    return location.protocol === "file:" ? p + "index.html" : p;
+  }
+
+  /* ---------- home page: jump to the saved style ---------- */
+  if (html.hasAttribute("data-style-home")) {
+    var q = /[?&]style=([a-z0-9]+)/.exec(location.search);
+    if (q && byId[q[1]] && byId[q[1]].ready) store.set("style", q[1]);
+    var want = store.get("style");
+    if (want && want !== "f1" && byId[want] && byId[want].ready) {
+      html.style.background = byId[want].bg;
+      html.style.visibility = "hidden";
+      location.replace(href(byId[want]) + location.hash);
+    }
+  }
+
+  /* ---------- arriving from the style menu: cover the page until the reveal ---------- */
+  var arrive = null;
+  try { arrive = JSON.parse(session.get("styleArrive") || "null"); } catch (e) { arrive = null; }
+  if (arrive && arrive.id === current && Date.now() - arrive.at < 15000) {
+    var cs = byId[current] || LIST[0];
+    html.classList.add("sw-arrive");
+    html.style.setProperty("--sw-c", cs.bg);
+    html.style.setProperty("--sw-a", cs.accent);
+    html.style.setProperty("--sw-x", (arrive.x == null ? 50 : arrive.x) + "%");
+    html.style.setProperty("--sw-y", (arrive.y == null ? 50 : arrive.y) + "%");
+  } else arrive = null;
+  session.del("styleArrive");
+
+  window.STYLES = {
+    list: LIST,
+    worlds: WORLDS,
+    byId: byId,
+    root: root,
+    current: current,
+    href: href,
+    saved: function () { return store.get("style") || "f1"; },
+    /* where the visitor came from, if they arrived through the menu (a style may run its own intro with it) */
+    arrival: function () { return arrive; },
+    go: function (id, from) {
+      var s = byId[id];
+      if (!s || !s.ready) return false;
+      store.set("style", id);
+      session.set("styleArrive", JSON.stringify({ id: id, from: current, at: Date.now(), x: from && from.x, y: from && from.y }));
+      location.href = href(s);
+      return true;
+    },
+  };
+})();

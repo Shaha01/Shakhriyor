@@ -324,7 +324,7 @@
     SFX.onChange(syncSound);
   }
   // Elements that open the lightbox get the "open" sound from openLightbox()
-  const SFX_SKIP = ".shot, .tile, #lbPrev, #lbNext, #lbClose, #loader";
+  const SFX_SKIP = ".shot, .tile, #lbPrev, #lbNext, #lbClose, #loader, .sw, .sw-hint"; // the style menu plays its own sounds
   document.addEventListener("click", (e) => {
     const el = e.target.closest("a, button, [role=tab]");
     if (!el || el.closest(SFX_SKIP)) return;
@@ -338,7 +338,7 @@
       const el = e.target.closest("a, button, .shot, .tile, .chip, .social, .magnetic");
       if (el === hov) return;
       hov = el;
-      if (el && !el.closest("#loader")) SFX.play("tick");
+      if (el && !el.closest("#loader, .sw")) SFX.play("tick");
     }, { passive: true });
   }
 
@@ -1445,6 +1445,8 @@
   });
 
   let lenis = null;
+  // the style menu (switch.js) freezes the page behind it
+  document.addEventListener("sha:modal", (e) => { if (lenis) (e.detail ? lenis.stop() : lenis.start()); });
   $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
     const id = a.getAttribute("href");
     const target = id === "#top" ? 0 : $(id);

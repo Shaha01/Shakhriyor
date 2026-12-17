@@ -232,8 +232,29 @@
     if (enabled) unlock();
     if (ctx) master.gain.setTargetAtTime(enabled ? VOLUME : 0, ctx.currentTime, 0.03);
     if (!enabled) silenceHum();
+    syncAmbient();
     subs.forEach((fn) => fn(enabled));
   }
+
+  /* ---------- ambient bed for style pages ----------
+     SFX.ambient((ctx, out) => { ...build nodes into out...; return { stop() {} } })
+     It starts after the first click, fades out when sound is off or the tab is hidden. */
+  let ambBuild = null, amb = null, ambBus = null;
+  function syncAmbient() {
+    if (!ctx || !ambBuild) return;
+    if (!ambBus) { ambBus = ctx.createGain(); ambBus.gain.value = 0; ambBus.connect(master); }
+    const want = enabled && ctx.state === "running" && !document.hidden && !ducked;
+    if (want && !amb) { try { amb = ambBuild(ctx, ambBus) || {}; } catch (e) { amb = {}; } }
+    ambBus.gain.setTargetAtTime(want ? 1 : 0, ctx.currentTime, want ? 0.8 : 0.2);
+  }
+  function ambient(build) {
+    if (amb && amb.stop) { try { amb.stop(); } catch (e) { /* ignore */ } }
+    amb = null; ambBuild = build;
+    syncAmbient();
+  }
+  ["pointerdown", "keydown", "touchend"].forEach((ev) => addEventListener(ev, () => {
+    if (ctx && ctx.state !== "running") ctx.resume().then(syncAmbient, () => {}); else syncAmbient();
+  }, { passive: true }));
 
   window.SFX = {
     supported: !!AC,
@@ -242,8 +263,13 @@
     isOn: () => enabled,
     setEnabled,
     toggle: () => setEnabled(!enabled),
-    duck(v) { ducked = !!v; if (ducked) silenceHum(); },
+    duck(v) { ducked = !!v; if (ducked) silenceHum(); syncAmbient(); },
     onChange(fn) { subs.push(fn); },
+    // style pages add their own sounds with the same primitives
+    register(name, fn) { SOUNDS[name] = fn; },
+    has: (name) => !!SOUNDS[name],
+    lib: { tone: (o) => tone(o), noise: (o) => noise(o), ctx: () => ctx, out: () => master, noiseBuffer: () => noiseBuf, now: () => now() },
+    ambient,
   };
-  document.addEventListener("visibilitychange", () => { if (document.hidden) silenceHum(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) silenceHum(); syncAmbient(); });
 })();

@@ -139,6 +139,21 @@ em { font-style: normal; color: var(--neon); }
 .sound.is-on i:nth-child(4) { height: 6px; animation-delay: -.7s; }
 @keyframes eq { from { transform: scaleY(.4); } to { transform: scaleY(1.1); } }
 
+/* style menu button: four team-color blocks that swap places on hover (menu itself: switch.css) */
+.stylebtn { height: 36px; display: inline-flex; align-items: center; gap: 9px; padding: 0 13px 0 11px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255,255,255,.03); font-family: var(--f-mono); font-size: 11px; font-weight: 600; color: var(--text); transition: border-color .3s, box-shadow .3s; }
+.stylebtn:hover { border-color: var(--neon); box-shadow: 0 0 18px -6px rgba(255,42,61,.8); }
+.stylebtn__dots { position: relative; width: 13px; height: 13px; flex: none; }
+.stylebtn__dots i { position: absolute; width: 5px; height: 5px; border-radius: 1px; transition: transform .45s var(--ease); }
+.stylebtn__dots i:nth-child(1) { left: 0; top: 0; background: var(--neon); box-shadow: 0 0 6px var(--neon); }
+.stylebtn__dots i:nth-child(2) { left: 8px; top: 0; background: var(--yellow); }
+.stylebtn__dots i:nth-child(3) { left: 8px; top: 8px; background: var(--blue); }
+.stylebtn__dots i:nth-child(4) { left: 0; top: 8px; background: var(--text); }
+.stylebtn:hover .stylebtn__dots i:nth-child(1) { transform: translateX(8px); }
+.stylebtn:hover .stylebtn__dots i:nth-child(2) { transform: translateY(8px); }
+.stylebtn:hover .stylebtn__dots i:nth-child(3) { transform: translateX(-8px); }
+.stylebtn:hover .stylebtn__dots i:nth-child(4) { transform: translateY(-8px); }
+@media (max-width: 560px) { .stylebtn { padding: 0; width: 40px; justify-content: center; } .stylebtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
 /* ---------- cursor ---------- */
 /* F1 HUD cursor: dot + neon trail + bracket frame that wraps hovered elements */
 .cursor { position: fixed; inset: 0; z-index: 300; pointer-events: none; display: none; transition: opacity .25s; }

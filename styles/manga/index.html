@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru" data-style="manga">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../assets/js/styles.js?v=5428165c"></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио в стиле манги.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="The portfolio as a manga chapter">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/manga-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23111' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23111'%3ESHA%3C/text%3E%3Crect x='40' y='8' width='16' height='10' fill='%23d81f26'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="../../media/photos/022-l.webp">
+  <link rel="stylesheet" href="fonts/fonts.css?v=22fc0c31">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=4ae9efc8">
+  <link rel="stylesheet" href="style.css?v=16594829">
+</head>
+<body data-title="meta.title" class="is-cover">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- ============ COVER: volume 1 ============ -->
+  <div class="cover" id="cover" aria-hidden="true">
+    <div class="cover__page">
+      <div class="cover__art">
+        <img src="../../media/photos/022-l.webp" alt="">
+        <i class="cover__lines"></i>
+      </div>
+      <p class="cover__vol"><b>1</b><span data-i18n="m.cover.vol">Том</span></p>
+      <h2 class="cover__title"><span>SHA</span><span class="cover__jp">コミックス</span></h2>
+      <p class="cover__author">Abrorov Shahriyor</p>
+      <div class="cover__band"><span data-i18n="m.cover.band">Глава 1. Full Stack-разработчик</span></div>
+      <div class="cover__gate">
+        <button class="cover__go" id="coverGo" type="button"><span data-i18n="m.cover.open">Открыть том</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="cover__mute" id="coverMute" type="button" data-i18n="loader.mute">Без звука</button>
+      </div>
+    </div>
+    <i class="cover__shade"></i>
+  </div>
+
+  <canvas class="ink-trail" id="inkTrail" aria-hidden="true"></canvas>
+  <div class="ink-cursor" id="inkCursor" aria-hidden="true"></div>
+  <div class="sfx-layer" id="sfxLayer" aria-hidden="true"></div>
+  <div class="rush" id="rush" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="Abrorov Shahriyor"><b>SHA</b><span>コミックス</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#app">Kanatobi</a>
+      <a href="#about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="nav__right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button>
+      </div>
+      <button class="snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="snd__w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog"><i aria-hidden="true"></i><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <!-- page counter: which chapter is on screen -->
+  <div class="pageno" id="pageNo" aria-hidden="true"><b>1</b><span>/5</span></div>
+
+  <main id="top">
+
+    <!-- ============ CHAPTER 1: hero ============ -->
+    <section class="ch1 sheet" aria-labelledby="heroName">
+      <div class="panel p-name" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <p class="kicker"><b>第1話</b><span data-i18n="m.ch1">Глава 1. Full Stack-разработчик из TSUE</span></p>
+          <h1 class="hero-name" id="heroName"><span class="hero-name__l">ABROROV</span><span class="hero-name__l">SHAHRIYOR</span></h1>
+          <i class="tone tone--corner" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="panel p-photo" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <div class="p-photo__img"><img src="../../media/photos/022-l.webp" alt="Abrorov Shahriyor" width="1500" height="2000"></div>
+          <i class="speedlines" aria-hidden="true"></i>
+          <p class="menace" aria-hidden="true"><span>ド</span><span>ド</span><span>ド</span></p>
+          <p class="aura" aria-hidden="true"><span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span></p>
+        </div>
+      </div>
+
+      <div class="panel p-talk" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <button class="bubble" id="bubble" type="button" data-i18n-attr="aria-label:m.bubble.more"><span class="bubble__text" id="bubbleText"></span><i class="bubble__caret"></i><svg class="bubble__tail" viewBox="0 0 50 32" aria-hidden="true"><path d="M0 6 L48 1 L6 26 Z"/><polyline points="1,6 48,1 6,26"/></svg></button>
+          <div class="ctas">
+            <a class="btn btn--ink" href="#projects"><span data-i18n="m.read">Читать проекты</span></a>
+            <a class="btn" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a>
+          </div>
+          <p class="narr narr--facts"><span data-age>19 лет</span> · <span data-i18n="about.f.uniValue">TSUE · с 2025</span> · <span data-i18n="m.country">Узбекистан</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 2: projects ============ -->
+    <section class="chap" data-chap="2" aria-hidden="true">
+      <div class="chap__card"><i class="chap__lines"></i><b class="chap__no">第2話</b><p class="chap__label" data-i18n="m.chapter">Глава</p><p class="chap__title" data-i18n="nav.projects">Проекты</p></div>
+    </section>
+    <section class="sheet projects" id="projects" aria-labelledby="projTitle">
+      <h2 class="visually-hidden" id="projTitle" data-i18n="nav.projects">Проекты</h2>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+
+    <!-- ============ CHAPTER 3: Kanatobi ============ -->
+    <section class="chap" data-chap="3" aria-hidden="true">
+      <div class="chap__card"><i class="chap__lines"></i><b class="chap__no">第3話</b><p class="chap__label" data-i18n="m.chapter">Глава</p><p class="chap__title">Kanatobi</p></div>
+    </section>
+    <section class="sheet app" id="app" aria-labelledby="appTitle">
+      <div class="panel p-app" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <p class="app__jp" aria-hidden="true">かなとび</p>
+          <h2 class="app__title" id="appTitle">Kanatobi</h2>
+          <p class="app__sub" data-i18n="app.sub">Изучай японский</p>
+          <p class="narr" data-i18n="app.text"></p>
+          <div class="app__row">
+            <a class="btn btn--ink" href="#" data-link="telegram" target="_blank" rel="noopener"><span data-i18n="app.cta">Узнать о релизе первым</span></a>
+            <p class="gplay"><small data-i18n="app.badge">Скоро в</small> <b>Google Play</b></p>
+          </div>
+          <div class="hanko" id="hanko" aria-hidden="true"><span data-i18n="app.status">Закрытое тестирование</span></div>
+        </div>
+      </div>
+      <div class="panel p-phone" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <div class="kana-rain" id="kanaRain" aria-hidden="true"></div>
+          <div class="phone" aria-hidden="true">
+            <p class="phone__top"><b>Kana</b>tobi</p>
+            <p class="phone__lesson" data-i18n="app.mock.lesson">Хирагана · урок 3</p>
+            <i class="phone__bar"><i></i></i>
+            <div class="flash" id="flash"><b id="flashKana">あ</b><span id="flashRomaji">a</span></div>
+            <div class="opts" id="flashOpts"><span>ka</span><span class="is-right">a</span><span>sa</span><span>ta</span></div>
+          </div>
+          <p class="sfx-word sfx-word--phone" aria-hidden="true">ピコン</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 4: about ============ -->
+    <section class="chap" data-chap="4" aria-hidden="true">
+      <div class="chap__card"><i class="chap__lines"></i><b class="chap__no">第4話</b><p class="chap__label" data-i18n="m.chapter">Глава</p><p class="chap__title" data-i18n="m.who">Кто он такой</p></div>
+    </section>
+    <section class="sheet about" id="about" aria-labelledby="aboutTitle">
+      <div class="panel p-hero" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <img class="p-hero__img" src="../../media/photos/110-l.webp" alt="" loading="lazy" decoding="async">
+          <svg class="callouts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M56 27 L68 8"/><path d="M60 46 L70 38"/><path d="M42 60 L20 53"/><path d="M50 78 L62 90"/>
+          </svg>
+          <p class="callout c1"><small data-i18n="about.f.age">Возраст</small><b data-age>19 лет</b></p>
+          <p class="callout c2"><small data-i18n="about.f.uni">Университет</small><b data-i18n="about.f.uniValue">TSUE · с 2025</b></p>
+          <p class="callout c3"><small data-i18n="about.f.stack">Стек</small><b>JS · Vue · Python · AI/ML</b></p>
+          <p class="callout c4"><small>GitHub</small><b id="repoLine">32</b></p>
+        </div>
+      </div>
+      <div class="about__text">
+        <h2 class="about__name" id="aboutTitle"><ruby>SHAHRIYOR<rt>シャフリヨル</rt></ruby></h2>
+        <p class="narr narr--big" data-i18n="about.p1"></p>
+        <p class="narr" data-i18n="about.p2"></p>
+        <p class="narr narr--side" data-i18n="about.p3"></p>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 5: contact ============ -->
+    <section class="chap" data-chap="5" aria-hidden="true">
+      <div class="chap__card chap__card--red"><i class="chap__lines"></i><b class="chap__no">最終話</b><p class="chap__label" data-i18n="m.final">Последняя глава</p><p class="chap__title" data-i18n="nav.contact">Контакты</p></div>
+    </section>
+    <section class="sheet contact" id="contact" aria-labelledby="contactTitle">
+      <div class="panel p-eyes" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <img src="../../media/photos/019-l.webp" alt="" loading="lazy" decoding="async">
+          <i class="speedlines speedlines--h" aria-hidden="true"></i>
+          <p class="sfx-word sfx-word--glint" aria-hidden="true">ギラッ</p>
+        </div>
+      </div>
+      <div class="panel p-say" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <h2 class="say" id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+        </div>
+      </div>
+
+      <div class="panel p-form" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <form class="msg" id="msgForm" novalidate hidden>
+            <p class="msg__label" data-i18n="msg.label">Написать мне</p>
+            <p class="msg__note" data-i18n="msg.note"></p>
+            <div class="msg__row">
+              <label><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+              <label><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+            </div>
+            <label><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+            <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg__foot">
+              <button class="btn btn--ink msg__send" type="submit"><span data-i18n="msg.send">Отправить</span></button>
+              <p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel p-links" data-panel>
+        <i class="ink"></i>
+        <div class="panel__in">
+          <p class="mail__label" data-i18n="contact.email">Почта</p>
+          <a class="mail" href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a>
+          <button class="btn btn--small" type="button" data-copy-email data-i18n="contact.copy">Копировать</button>
+          <ul class="socials">
+            <li><a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="panel p-end" href="../../life.html" data-panel>
+        <i class="ink"></i>
+        <span class="panel__in">
+          <b class="end__jp" aria-hidden="true">つづく</b>
+          <span class="end__next" data-i18n="m.next">Продолжение следует</span>
+          <span class="end__pit" data-i18n="pit.title">Вне кода: <em>F1, игры, аниме и жизнь.</em></span>
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+      <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+      <span class="credit__name">Abrorov Shahriyor</span>
+      <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <span>© <span data-year>2026</span> SHA · Portfolio · コミックス</span>
+  </footer>
+
+  <script src="../../assets/vendor/gsap.min.js?v=47da594c"></script>
+  <script src="../../assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
+  <script src="../../assets/vendor/lenis.min.js?v=79e3a064"></script>
+  <script src="../../assets/js/config.js?v=64bce844"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=0022825d"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=c9dc6362"></script>
+  <script src="../../assets/js/switch.js?v=d4201f94"></script>
+  <script src="main.js?v=66ba0120"></script>
+</body>
+</html>
