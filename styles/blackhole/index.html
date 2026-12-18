@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru" data-style="blackhole">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../assets/js/styles.js?v=500f8e2a"></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио у чёрной дыры: всё притягивается к коду.">
+  <meta name="theme-color" content="#05030a">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="Everything falls into code">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/blackhole-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305030a'/%3E%3Cellipse cx='32' cy='34' rx='27' ry='8' fill='none' stroke='%23ff9a3c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23000' stroke='%23ffd9a8' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/fonts.css?v=e8c9524d">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=d3cc5036">
+  <link rel="stylesheet" href="style.css?v=87863131">
+</head>
+<body data-title="meta.title" class="is-gate">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- the black hole: one fixed shader behind everything, the scroll moves the camera -->
+  <canvas class="bh" id="bh" aria-hidden="true"></canvas>
+  <canvas class="bh-glow" id="bhGlow" aria-hidden="true"></canvas>
+  <div class="bh-shade" id="bhShade" aria-hidden="true"></div>
+
+  <!-- ============ GATE ============ -->
+  <div class="gate" id="gate" aria-hidden="true">
+    <i class="gate__star" aria-hidden="true"></i>
+    <p class="gate__title" data-i18n="g.title">Всё притягивается к коду.</p>
+    <p class="gate__who">Abrorov Shahriyor</p>
+    <div class="gate__btns">
+      <button class="btn btn--hot" id="gateGo" type="button"><span data-i18n="g.enter">Войти со звуком</span></button>
+      <button class="btn btn--ghost" id="gateMute" type="button" data-i18n="loader.mute">Без звука</button>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="Abrorov Shahriyor"><i aria-hidden="true"></i>SHA</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#app">Kanatobi</a>
+      <a href="#about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="nav__right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button>
+      </div>
+      <button class="snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="snd__w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog"><i aria-hidden="true"></i><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <!-- distance to the horizon, read from the camera -->
+  <p class="hud" id="hud" aria-hidden="true"><span class="hud__r"><i>r</i> <b id="hudR">16.0</b> r<sub>s</sub></span><span class="hud__t"><span data-i18n="g.time">время</span> <b id="hudT">×1.03</b></span></p>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroName">
+      <div class="hero__text">
+        <h1 class="hero__name" id="heroName"><span class="hero__l">ABROROV</span><span class="hero__l">SHAHRIYOR</span></h1>
+        <div class="hero__sub">
+          <p class="hero__title" data-i18n="g.title">Всё притягивается к коду.</p>
+          <p class="hero__lead" data-i18n="g.lead">Full Stack-разработчик: делаю веб-приложения целиком. Изучаю AI и ML, учусь в TSUE.</p>
+          <div class="ctas">
+            <a class="btn btn--hot" href="#contact" data-magnet><span data-i18n="g.cross">Пересечь горизонт</span></a>
+            <a class="btn btn--ghost" href="#" data-cv target="_blank" rel="noopener" data-magnet><span data-i18n="hero.cv">Резюме PDF</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="orbits" id="orbits"></div>
+    </section>
+
+    <!-- ============ PROJECTS: they fall in one by one ============ -->
+    <section class="fall" id="projects" aria-labelledby="projTitle">
+      <div class="fall__pin">
+        <div class="fall__head">
+          <h2 class="sec-title" id="projTitle" data-i18n="g.orbitsTitle">Орбиты</h2>
+          <p class="fall__hint" data-i18n="g.fallHint">Скролль: проекты по одному падают к центру.</p>
+          <ol class="fall__index" id="fallIndex"></ol>
+        </div>
+        <div class="fall__stage" id="fallStage"></div>
+      </div>
+    </section>
+
+    <!-- ============ KANATOBI: kana on orbit ============ -->
+    <section class="app" id="app" aria-labelledby="appTitle">
+      <div class="app__sys" aria-hidden="true">
+        <div class="ring" id="ring"></div>
+        <div class="phone">
+          <p class="phone__top"><b>Kana</b>tobi</p>
+          <p class="phone__lesson" data-i18n="app.mock.lesson">Хирагана · урок 3</p>
+          <i class="phone__bar"><i></i></i>
+          <div class="flash" id="flash"><b id="flashKana">あ</b><span id="flashRomaji">a</span></div>
+          <div class="opts" id="flashOpts"><span>ka</span><span class="is-right">a</span><span>sa</span><span>ta</span></div>
+        </div>
+      </div>
+      <div class="app__text">
+        <p class="tag"><i aria-hidden="true"></i><span data-i18n="app.status">Закрытое тестирование</span></p>
+        <h2 class="sec-title" id="appTitle">Kanatobi</h2>
+        <p class="app__sub" data-i18n="app.sub">Изучай японский</p>
+        <p class="app__desc" data-i18n="app.text"></p>
+        <div class="ctas">
+          <a class="btn btn--hot" href="#" data-link="telegram" target="_blank" rel="noopener" data-magnet><span data-i18n="app.cta">Узнать о релизе первым</span></a>
+          <p class="gplay"><small data-i18n="app.badge">Скоро в</small> <b>Google Play</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT: the event horizon ============ -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <figure class="lens" id="lens">
+        <canvas id="lensCv" aria-hidden="true"></canvas>
+        <img class="lens__img" id="lensImg" src="../../media/photos/028-l.webp" alt="Abrorov Shahriyor" width="1500" height="2000" loading="lazy" decoding="async">
+        <figcaption class="lens__cap" data-i18n="g.lensHint">Наведи на фото: свет огибает чёрную дыру.</figcaption>
+      </figure>
+      <div class="about__text">
+        <p class="about__kicker" data-i18n="g.horizon">Горизонт событий</p>
+        <h2 class="sec-title" id="aboutTitle">Shahriyor</h2>
+        <p class="about__p about__p--big" data-i18n="about.p1"></p>
+        <p class="about__p" data-i18n="about.p2"></p>
+        <p class="about__p" data-i18n="about.p3"></p>
+        <dl class="params">
+          <div><dt data-i18n="about.f.age">Возраст</dt><dd data-age>19 лет</dd></div>
+          <div><dt data-i18n="about.f.uni">Университет</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+          <div><dt data-i18n="about.f.stack">Стек</dt><dd>JS · Vue · Python · AI/ML</dd></div>
+          <div><dt>GitHub</dt><dd id="repoLine">32</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT: at the horizon ============ -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <h2 class="contact__title" id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+      <div class="contact__grid">
+        <div class="panel contact__form">
+          <form class="msg" id="msgForm" novalidate hidden>
+            <p class="msg__label" data-i18n="msg.label">Написать мне</p>
+            <p class="msg__note" data-i18n="msg.note"></p>
+            <div class="msg__row">
+              <label><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+              <label><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+            </div>
+            <label><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+            <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg__foot">
+              <button class="btn btn--hot msg__send" type="submit" data-magnet><span data-i18n="msg.send">Отправить</span></button>
+              <p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+        <div class="panel contact__links">
+          <p class="mail__label" data-i18n="contact.email">Почта</p>
+          <a class="mail" href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a>
+          <button class="btn btn--ghost btn--small" type="button" data-copy-email data-i18n="contact.copy">Копировать</button>
+          <ul class="socials">
+            <li><a href="#" data-link="telegram" target="_blank" rel="noopener" data-magnet>Telegram</a></li>
+            <li><a href="#" data-link="github" target="_blank" rel="noopener" data-magnet>GitHub</a></li>
+            <li><a href="#" data-link="instagram" target="_blank" rel="noopener" data-magnet>Instagram</a></li>
+            <li><a href="#" data-cv target="_blank" rel="noopener" data-magnet><span data-i18n="hero.cv">Резюме PDF</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="beyond" href="../../life.html">
+        <span class="beyond__label" data-i18n="g.beyond">За горизонтом</span>
+        <span class="beyond__title" data-i18n="pit.title">Вне кода: <em>F1, игры, аниме и жизнь.</em></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+      <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+      <span class="credit__name">Abrorov Shahriyor</span>
+      <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <span>© <span data-year>2026</span> SHA · Portfolio · r<sub>s</sub></span>
+  </footer>
+
+  <script src="../../assets/vendor/gsap.min.js?v=47da594c"></script>
+  <script src="../../assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
+  <script src="../../assets/vendor/lenis.min.js?v=79e3a064"></script>
+  <script src="../../assets/js/config.js?v=64bce844"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=0022825d"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=c9dc6362"></script>
+  <script src="../../assets/js/switch.js?v=d4201f94"></script>
+  <script src="main.js?v=2338e50c"></script>
+</body>
+</html>

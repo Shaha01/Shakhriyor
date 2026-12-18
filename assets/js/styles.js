@@ -20,7 +20,7 @@
     { id: "radio", path: "styles/radio/", ready: true, world: "retro", bg: "#3a2208", accent: "#ffb347",
       name: { ru: "Радио", en: "Radio", uz: "Radio" },
       line: { ru: "Ламповый приёмник: крутишь шкалу и ловишь проекты как станции.", en: "A valve radio: turn the dial and tune into projects like stations.", uz: "Lampali radio: shkalani bur va loyihalarni stansiyalar kabi tut." } },
-    { id: "blackhole", path: "styles/blackhole/", ready: false, world: "space", bg: "#05030a", accent: "#ff9a3c",
+    { id: "blackhole", path: "styles/blackhole/", ready: true, world: "space", bg: "#05030a", accent: "#ff9a3c",
       name: { ru: "Чёрная дыра", en: "Black hole", uz: "Qora tuynuk" },
       line: { ru: "Проекты летят по орбитам, а скролл затягивает внутрь.", en: "Projects fly on orbits, and scrolling pulls you inside.", uz: "Loyihalar orbitada uchadi, aylantirish esa ichkariga tortadi." } },
     { id: "oasis", path: "styles/oasis/", ready: false, world: "nature", bg: "#06201d", accent: "#7cf0b0",
