@@ -48,6 +48,10 @@
   };
   const locales = { ru: "ru-RU", en: "en-GB", uz: "uz-Latn-UZ" };
   const fmtDate = (iso, lang) => {
+    if (lang === "uz") { // browsers have no short Uzbek months and print "M11"
+      const d = new Date(iso);
+      return `${d.getDate()}-${["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"][d.getMonth()]} ${d.getFullYear()}`;
+    }
     try { return new Date(iso).toLocaleDateString(locales[lang], { day: "numeric", month: "short", year: "numeric" }); }
     catch (e) { return iso.slice(0, 10); }
   };

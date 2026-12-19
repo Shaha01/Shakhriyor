@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru" data-style="oasis">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../assets/js/styles.js?v=cc0bce80"></script>
+  <link data-engine href="engine.js?v=f2b5b33d">
+  <script>document.documentElement.classList.add("js");
+    // no WebGL 2, no unpacking in the browser or "less motion" → the same page over still pictures
+    (() => { const d = document.documentElement; let gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch (e) { /* blocked */ }
+      const flat = !gl || !("DecompressionStream" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches; if (gl) { const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); }
+      d.classList.add(flat ? "flat" : "live"); if (flat) return; d.classList.add("loading");
+      // everything heavy starts loading at once (three.js is imported by engine.js without a version, so the address must be the same)
+      for (const href of ["../../assets/vendor/three.min.js", document.querySelector("[data-engine]").href]) document.head.append(Object.assign(document.createElement("link"), { rel: "modulepreload", href }));
+      window.OASIS_DATA = fetch("data/island.bin"); window.OASIS_DATA.catch(() => {}); })();
+  </script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио в виде парящего острова: каждый проект растёт на нём своим растением.">
+  <meta name="theme-color" content="#071426">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="A portfolio that grows on a floating island">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/oasis-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071426'/%3E%3Cpath d='M32 52V30' stroke='%238ffbe6' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 34C14 34 11 22 11 14c14 0 21 7 21 20zm0 0c0-11 7-17 21-17 0 10-6 17-21 17z' fill='%238ffbe6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/vendor/fonts.css?v=0cc8c2da">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=24cc1e5d">
+  <link rel="stylesheet" href="style.css?v=2cc6cb04">
+</head>
+<body data-title="meta.title">
+  <noscript><p>Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- one canvas behind the page: the island, its plants, water, weather and those who live there -->
+  <canvas class="isle" id="isle" aria-hidden="true"></canvas>
+
+  <header class="bar" id="bar">
+    <a class="bar__name" href="#top"><span>Abrorov Shahriyor</span><span aria-hidden="true">SHA</span></a>
+    <nav class="bar__nav" aria-label="Menu">
+      <a href="#projects" data-i18n="nav.projects"></a><a href="#skills" data-i18n="o.skills"></a><a href="#about" data-i18n="nav.about"></a><a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="bar__right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button>
+      </div>
+      <button class="snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__on" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="snd__off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog" data-i18n-attr="aria-label:style.btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 4.5h10A2.5 2.5 0 0 1 20.5 7v10"/></svg><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <img class="still" src="still/top.webp" alt="" loading="lazy">
+      <div class="hero__text">
+        <h1 data-i18n="o.title"></h1>
+        <p class="hero__who"><b>Abrorov Shahriyor</b>, <span data-i18n="o.role"></span></p>
+        <p data-i18n="o.lead"></p>
+        <p class="row"><a class="btn" href="#projects" data-i18n="o.enter"></a><a class="btn btn--line" data-cv href="../../media/cv/Abrorov_Shahriyor_CV_RU.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Резюме PDF</a></p>
+      </div>
+    </section>
+
+    <!-- one pinned screen: the camera flies from plant to plant -->
+    <section class="work" id="projects" aria-labelledby="workTitle">
+      <div class="stage" id="stage"><h2 class="sr" id="workTitle" data-i18n="projects.title"></h2></div>
+    </section>
+
+    <section class="sec sec--l" id="app" aria-labelledby="appTitle">
+      <img class="still" src="still/app.webp" alt="" loading="lazy">
+      <div class="plate">
+        <h2 id="appTitle">Kanatobi</h2>
+        <p class="lead" data-i18n="app.sub"></p>
+        <p data-i18n="app.text"></p>
+        <div class="kana"><button class="kana__next" id="kana" type="button" data-i18n-attr="aria-label:o.kanaNext,title:o.kanaNext">か</button><p id="kanaSay" aria-live="polite"></p></div>
+        <p class="row"><a class="btn" href="#" data-link="telegram" target="_blank" rel="noopener" data-i18n="app.cta"></a></p>
+      </div>
+    </section>
+
+    <section class="sec sec--l" id="skills" aria-labelledby="skillsTitle">
+      <img class="still" src="still/skills.webp" alt="" loading="lazy">
+      <div class="plate">
+        <h2 id="skillsTitle" data-i18n="o.skills"></h2>
+        <p data-i18n="o.skillsHint"></p>
+        <div class="fruits" id="fruits"></div>
+        <p class="fruit-say" id="fruitSay" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="sec sec--r" id="about" aria-labelledby="aboutTitle">
+      <img class="still" src="still/about.webp" alt="" loading="lazy">
+      <div class="plate">
+        <h2 id="aboutTitle" data-i18n="about.title"></h2>
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <dl>
+          <div><dt data-i18n="about.f.age"></dt><dd data-age></dd></div>
+          <div><dt data-i18n="about.f.uni"></dt><dd data-i18n="about.f.uniValue"></dd></div>
+          <div><dt data-i18n="about.f.stack"></dt><dd>JS, Vue, Python, AI/ML</dd></div>
+          <div><dt>GitHub</dt><dd><a href="#" data-link="github" target="_blank" rel="noopener"><span data-repos>32</span> <span data-i18n="projects.repos"></span></a></dd></div>
+        </dl>
+        <p><a href="../../life.html" data-i18n="pit.title"></a></p>
+      </div>
+    </section>
+
+    <section class="sec sec--l" id="contact" aria-labelledby="contactTitle">
+      <img class="still" src="still/contact.webp" alt="" loading="lazy">
+      <div class="plate">
+        <h2 id="contactTitle" data-i18n="contact.title"></h2>
+        <p class="only-live" data-i18n="o.plant"></p>
+        <form class="msg" id="msgForm" novalidate hidden>
+          <label><span data-i18n="msg.name"></span><input id="fName" name="name" type="text" maxlength="80" autocomplete="name"></label>
+          <label><span data-i18n="msg.reply"></span><input id="fContact" name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+          <label class="msg__wide"><span data-i18n="msg.message"></span><textarea id="fMessage" name="message" rows="3" maxlength="2000" required></textarea></label>
+          <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg__foot">
+            <button class="btn" type="submit" data-i18n="msg.send"></button>
+            <p id="msgStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <p class="links">
+          <a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a>
+          <a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a>
+          <a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a>
+          <a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="end" id="end" aria-labelledby="endTitle">
+      <img class="still" src="still/end.webp" alt="" loading="lazy">
+      <h2 id="endTitle" data-i18n="o.end"></h2>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+      <span class="credit__label" data-i18n="footer.credit"></span>
+      <span class="credit__name">Abrorov Shahriyor</span>
+      <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <span class="footer__c">© <span data-year>2026</span> SHA · Portfolio</span>
+  </footer>
+
+  <div class="tags" id="tags"></div>
+
+  <!-- the time of day doubles as navigation -->
+  <nav class="day" id="day" data-i18n-attr="aria-label:o.day">
+    <b class="day__time" id="dayTime">23:40</b>
+    <div class="day__line" id="dayLine"><i></i></div>
+    <span class="day__cap" data-i18n="o.scroll"></span>
+  </nav>
+
+  <div class="seed" id="seed" role="status"><i></i><span data-i18n="o.load"></span></div>
+
+  <script src="../../assets/js/config.js?v=2ec0955f"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=a67c2355"></script>
+  <script src="../../assets/js/switch.js?v=98535c64"></script>
+  <script type="module" src="main.js?v=b710e085"></script>
+</body>
+</html>

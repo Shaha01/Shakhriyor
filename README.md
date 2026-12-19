@@ -40,7 +40,9 @@ Both pages share one stylesheet and one `assets/js/main.js`; every block in the 
 
 ## Self-hosted libraries
 
-GSAP, ScrollTrigger and Lenis live in `assets/vendor/`, fonts (Unbounded, Manrope, JetBrains Mono: latin, latin-ext, cyrillic) in `assets/vendor/fonts/`. The site makes no requests to third-party CDNs or Google Fonts. To update a library, replace the file and keep the name.
+GSAP, ScrollTrigger and Lenis live in `assets/vendor/`, fonts (Unbounded, Manrope, JetBrains Mono: latin, latin-ext, cyrillic) in `assets/vendor/fonts/`. The site makes no requests to third-party CDNs or Google Fonts. To update a library, replace the file and keep the name. `three.min.js` is an ES module build of three.js r187 with the passes the Oasis style needs (composer, bloom, output).
+
+The Oasis style (`styles/oasis/`) keeps its prepared island and clouds in `data/`, pictures for browsers without WebGL 2 or with reduced motion in `still/`, and asks `api.open-meteo.com` for the current weather in Tashkent (no key, no visitor data; without an answer the sky stays clear).
 
 ## Contact form → Telegram
 
