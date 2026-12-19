@@ -17,11 +17,12 @@ window.DotsShapes = function (N, order) {
 
   // portraits (bake.py): ink by day, two coloured lights by night; k: 0 ink, 1 first accent, 2 second accent, 3 faint
   const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), PAINT = [[0, 0, 0, 0], [255, 0, 0, 0], [255, 0, 0, 32], [0, 190, 190, 0]];
-  const CHIN = { "front-light": 685, "front-dark": 710, "turn-light": 710, "turn-dark": 685, "side-light": 665, "side-dark": 665 };
+  const CHIN = { "front-light": 675, "front-dark": 675, "turn-light": 710, "turn-dark": 685, "side-light": 665, "side-dark": 665 };
   const face = (name, mode) => keep(`${name}-${mode}`, () => fetch(`data/${name}-${mode}-${N / 1000}.json`).then((r) => { if (!r.ok) throw new Error(name + " " + r.status); return r.json(); }).then((j) => {
-    const xy = new Uint16Array(bytes(j.xy).buffer), z = bytes(j.z), k = j.k ? bytes(j.k) : null, s = blank();
-    for (let i = 0; i < N; i++) { s.p[3 * i] = xy[2 * i] / 65.535 - 500; s.p[3 * i + 1] = xy[2 * i + 1] / 65.535 - 1000; s.p[3 * i + 2] = (z[i] / 255 - .55) * 190; s.c.set(PAINT[k ? k[i] : 0], 4 * i); }
-    s.face = true; s.neck = CHIN[`${name}-${mode}`] - 1000; s.turn = name === "front" ? .62 : .4; s.rad = N > 3e4 ? 1.24 : 1.68; s.flow = mode === "light" ? .26 : .6;
+    const xy = new Uint16Array(bytes(j.xy).buffer), z = bytes(j.z), k = j.k ? bytes(j.k) : null, s = blank(), still = name === "front"; // looks straight ahead and never turns, so it is kept flat and true to the photo
+    for (let i = 0; i < N; i++) { s.p[3 * i] = xy[2 * i] / 65.535 - 500; s.p[3 * i + 1] = xy[2 * i + 1] / 65.535 - 1000; s.p[3 * i + 2] = (z[i] / 255 - .55) * (still ? 24 : 190); s.c.set(PAINT[k ? k[i] : 0], 4 * i);
+      if (still && !k) { const u = (s.p[3 * i] + 17) / 205, v = (s.p[3 * i + 1] + 530) / 235, q = Math.max(0, Math.min(1, (1.25 - Math.hypot(u, v)) / .3)); s.c[4 * i + 3] = q ? 33 + 14 * q : 0; } } // 33..47: skin, the colour wave goes round it
+    s.face = true; s.neck = CHIN[`${name}-${mode}`] - 1000; s.turn = still ? 0 : .4; s.rad = N > 3e4 ? 1.24 : 1.68; s.flow = mode === "light" ? (still ? .42 : .26) : .6;
     s.fit = (r) => ({ x: r.left + r.width / 2, y: r.bottom, k: Math.min(r.height / 955, r.width / (innerWidth <= 900 ? 820 : 900)) });
     return s;
   }));

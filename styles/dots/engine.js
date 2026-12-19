@@ -90,7 +90,7 @@ window.DotsEngine = function (cv, N, opt) {
     q += vec2(-way.y, way.x) * mid * (s.z - .5) * .5 + vec2(sin(s.w * 40. + w * 5.), cos(s.x * 40. + w * 4.)) * mid * 22.;
     vec3 c = mix(ca, paint(cB, n, B, rot, onB), e);
     // a soft band of colour keeps travelling over the shape; every dot returns to its own colour
-    float L = dot(c, vec3(.3, .59, .11)), ph = (B.x * .5 + B.y) * .00135 * (org.w > 0. ? 1. : org.z) - t * .17, pass = floor(ph + .25), band = smoothstep(.78, .99, .5 + .5 * sin(ph * 6.2832)) * flow * live * e;
+    float L = dot(c, vec3(.3, .59, .11)), ph = (B.x * .5 + B.y) * .00135 * (org.w > 0. ? 1. : org.z) - t * .17, pass = floor(ph + .25), band = smoothstep(.78, .99, .5 + .5 * sin(ph * 6.2832)) * flow * live * e * (1. - step(cB.a, .19) * smoothstep(.13, .182, cB.a));
     vec3 hue = mod(pass, 3.) < 2. ? a1 : a2, tint = org.w > 0. && cB.a < .19 ? mix(a1, mix(c, vec3(1.), .5), th) : duo(hue, L); // portraits: a blue wave by day, a gleam of their own colours by night
     c = mix(c, tint, band * mix(.74, .88, th));
     float calm = abs(cB.a - .56) < .36 ? .42 : 1., g; q = warp(q + drift(b.xy, s, mix(1.6, size.y * .42 * calm, e) * (1. + air * 1.5)) + (b.xy - org.xy) * air * .012 * e, g); c = mix(c, duo(a1, L), clamp(g * .7, 0., .85));

@@ -318,7 +318,7 @@
     if (!ready) return;
     const raw = (now - last) / 1000, dt = Math.min(.05, Math.max(.001, raw)); last = now; E.t += dt; if (E.gal >= 0) E.gal += dt;
     if (intro && E.t > introEnd) { intro = false; root.classList.remove("intro"); }
-    // the head follows the cursor; without one it sways by itself
+    // figures and side portraits follow the cursor or sway by themselves; the front portrait has turn 0 and stays still
     const r = cur.slot.getBoundingClientRect(), k = 1 - Math.exp(-5 * dt), use = on && E.t - movedAt < 6 ? 1 : 0; hold += (use - hold) * (1 - Math.exp(-2 * dt));
     const yaw = Math.sin(E.t * .55) * .13 * (1 - hold) + Math.max(-1, Math.min(1, (mx - r.left - r.width / 2) / (W * .42))) * .22 * hold, pitch = Math.sin(E.t * .41 + 1) * .035 * (1 - hold) + Math.max(-1, Math.min(1, (my - r.top - r.height * .45) / (H * .5))) * .12 * hold;
     const sh = E.shape; E.mixK = reduced ? 1 : Math.min(1, E.mixK + dt * 3.2); E.air = reduced ? (air.level(dt), 0) : air.level(dt);
