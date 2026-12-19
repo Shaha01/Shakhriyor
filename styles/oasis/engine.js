@@ -317,7 +317,10 @@ export async function createOasis({ canvas, base = "", low = false, commits = {}
       r.info.reset(); if (dirty > 0 || tick % 20 === 0) { r.shadowMap.needsUpdate = true; dirty--; } if (pace.level < 2 || tick % 2) mirror(); comp.render(dt); if (ms) adapt(ms);
     },
     day: () => E.day,
-    async ready() { resize(); if (r.compileAsync) await r.compileAsync(scene, cam); onProgress(1); },
+    async ready(view) { // everything heavy happens behind the seed: shaders are built for the buffer the glow is drawn in (not for the screen), then two hidden frames fill it
+      const rest = () => new Promise((ok) => setTimeout(ok, 30)); resize(); setCamera(view); light(api.hour); r.setRenderTarget(comp.readBuffer); const built = r.compileAsync(scene, cam); r.setRenderTarget(null); await built;
+      for (let i = 0; i < 2; i++) { await rest(); api.frame(0, view); } onProgress(1); await rest();
+    },
     dispose() { r.dispose(); },
   };
   return api;

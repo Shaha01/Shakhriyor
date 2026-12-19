@@ -271,7 +271,7 @@ if (root.classList.contains("live")) {
   const seed = $("#seed"), commits = {}, low = matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 700; list.forEach((x) => { if (x.p.commits) commits[x.plant.id] = x.p.commits; });
   try {
     const { createOasis } = await import($("[data-engine]").href), isle = await createOasis({ canvas, low, commits, data: window.OASIS_DATA, onProgress: (p) => seed.style.setProperty("--p", p.toFixed(2)) });
-    E = isle; measure(); applyWeather(); await document.fonts.load('700 190px "Kana"', "かなとび").catch(() => {}); E.setKana("か"); guests.forEach((g) => guestTag(E.plantGuest(g.h, true), g.n)); await E.ready();
+    E = isle; measure(); applyWeather(); await document.fonts.load('700 190px "Kana"', "かなとび").catch(() => {}); E.setKana("か"); guests.forEach((g) => guestTag(E.plantGuest(g.h, true), g.n)); await E.ready(stops[0].view);
     E.onHit = (s) => { if (current === 3) S.play("o-tock", s); }; E.onFlash = () => setTimeout(() => S.play("o-thunder"), 350);
     const i = location.hash ? stopOf(location.hash.slice(1)) : -1; if (i > 0) go(i); sy = scrollY; E.meadow = 0;
     if (sy < H * 0.2) { // the island grows while the camera rises over it
