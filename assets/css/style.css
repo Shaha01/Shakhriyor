@@ -381,6 +381,13 @@ em { font-style: normal; color: var(--neon); }
 .project__links a:first-child:hover { background: var(--neon); color: #fff; border-color: var(--neon); }
 .project__glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.10), transparent 40%); opacity: 0; transition: opacity .3s; }
 .project:hover .project__glare { opacity: 1; }
+/* an odd last card takes the whole row: picture on the left, text on the right */
+@media (min-width: 981px) {
+  .project:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
+  .project:last-child:nth-child(odd) .project__body { padding: 32px clamp(28px, 3.4vw, 56px); gap: 18px; }
+  .project:last-child:nth-child(odd) .project__top { flex-direction: column; gap: 8px; }
+  .project:last-child:nth-child(odd) .project__title { font-size: clamp(28px, 3.4vw, 48px); }
+}
 
 /* ---------- app ---------- */
 .app { background: linear-gradient(180deg, var(--bg), #08070c 40%, var(--bg)); overflow: hidden; }

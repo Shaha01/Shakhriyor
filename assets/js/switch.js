@@ -467,7 +467,8 @@
     hint.style.top = (r.bottom + 14) + "px";
     hint.style.setProperty("--ax", (r.left + r.width / 2 - left) + "px");
     btn.classList.add("is-hinted");
-    requestAnimationFrame(function () { hint.classList.add("is-on"); });
+    var el = hint; // a scroll may close the hint before the next frame
+    requestAnimationFrame(function () { el.classList.add("is-on"); });
     hintTimer = setTimeout(function () { hideHint(true); }, 11000);
     addEventListener("scroll", function once() { if (scrollY > 200) { hideHint(true); removeEventListener("scroll", once); } }, { passive: true });
   }

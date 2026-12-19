@@ -105,20 +105,6 @@ window.SITE = {
       demo: "https://shaha01.github.io/F1-Maps/",
       preview: "media/projects/f1-maps.webp",
     },
-    {
-      repo: "Monarch-IT-Team/monarch-portfolio",
-      title: "Monexarch",
-      lang: "Astro · Three.js",
-      tag: "TEAM · MONARCH IT",
-      art: "lime",
-      desc: {
-        ru: "Командный проект Monarch IT: сайт-визитка на Astro, TypeScript и Three.js со своими шейдерами. При прокрутке камера отдаляется от звезды до вселенной, есть генеративный звук, терминал и проекты, которые подтягиваются с GitHub. UZ/RU/EN.",
-        en: "A Monarch IT team project: a portfolio site on Astro, TypeScript and Three.js with custom shaders. Scrolling pulls the camera out from a star to the whole universe, with generative sound, a terminal and projects pulled from GitHub. UZ/RU/EN.",
-        uz: "Monarch IT jamoaviy loyihasi: Astro, TypeScript va o'z shaderlari bilan Three.js'da sayt-vizitka. Aylantirganda kamera yulduzdan butun koinotgacha uzoqlashadi, generativ ovoz, terminal va GitHub'dan olinadigan loyihalar bor. UZ/RU/EN.",
-      },
-      demo: "https://monarch-it-team.github.io/monarch-portfolio/",
-      preview: "media/projects/monarch.webp",
-    },
   ],
 
   /* Самые любимые аниме: показываются отдельным блоком в этом порядке.

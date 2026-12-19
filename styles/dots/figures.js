@@ -1,5 +1,5 @@
 /* ==========================================================
-   Six figures of dots, one per project. Every figure is a list of patches:
+   Five figures of dots, one per project. Every figure is a list of patches:
    a patch is a surface f(u, v) -> [x, y, z] with u, v in 0..1 and a colour.
    Dots are spread evenly over the area, so a figure needs no model file.
    Units: the figure is about 640 high; x right, y DOWN, z towards the viewer.
@@ -9,7 +9,7 @@
    ========================================================== */
 self.DotsFigures = (() => {
   "use strict";
-  const LIT = 192, GLOW = 64, RAIN = 1, TURN = 2, BALL = 3, BLINK = 4, RUN = 5, ORBIT = 8;
+  const LIT = 192, GLOW = 64, RAIN = 1, TURN = 2, BALL = 3, BLINK = 4, RUN = 5;
   const { PI, sin, cos, abs, max, min, hypot, sqrt, floor, pow, sign } = Math, TAU = PI * 2;
   const mix = (a, b, t) => a + (b - a) * t, blend = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)], clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
   let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -181,25 +181,6 @@ self.DotsFigures = (() => {
     return build(N, [parts, free(road)], { size: [1010, 470], mv: [-3.3 * M, 6.6 * M, .62, 0], spin: [-1.75 * M, 1.75 * M, H - .36 * M, -9], yaw: -1.05, tilt: .24, speed: .3, thick: .54, dy: 10 });
   }
 
-  /* ---------- Monexarch: a star and its planets ---------- */
-  function star(N) {
-    seed = 21; const parts = [], loose = [], push = (x, y, z, c, m) => loose.push([x, y, z, ...c, GLOW, m]);
-    parts.push(ball(0, 0, 0, 92, (u, v, p) => { const g = sin(p[0] * .07 + sin(p[1] * .09) * 2) * sin(p[1] * .08 + p[2] * .06) * .5 + .5; return [...blend([255, 138, 18], [255, 226, 112], g), GLOW, g > .7 ? BLINK : 0]; }, { hide: true, d: 2.2 }));
-    for (let i = 0; i < N * .05; i++) { const a = rnd() * TAU, b = Math.acos(rnd() * 2 - 1), r = 98 + 120 * pow(rnd(), 2.6), k = (r - 98) / 120; push(r * sin(b) * cos(a), r * cos(b), r * sin(b) * sin(a), blend([255, 190, 60], [255, 92, 40], k), BLINK); }
-    for (let i = 0; i < N * .03; i++) { const j = i % 4, a = j * PI / 2 + .5, long = j % 2 ? 176 : 250, r = 92 + long * pow(rnd(), 1.5), w = (1 - (r - 92) / long) * 7; push(r * cos(a) + (rnd() - .5) * w, r * sin(a) + (rnd() - .5) * w, (rnd() - .5) * w, [255, 186, 66], 0); }
-    // light comes from the star, so the bright side of a planet is baked in
-    const planet = (i, r, size, a, light, dark, mark) => {
-      const c = [r * cos(a), 0, r * sin(a)], l = [-cos(a), 0, -sin(a)];
-      parts.push(ball(...c, size, (u, v, p) => { const s = ((p[0] - c[0]) * l[0] + (p[2] - c[2]) * l[2]) / size, b = mark ? mark((p[1] - c[1]) / size) : 0; return [...blend(dark, blend(light, [255, 255, 255], b), clamp(s * .75 + .5)), GLOW]; }, { hide: true, m: ORBIT + i, d: 2.4 }));
-      const line = []; for (let k = 0, n = N * .0085 * (.7 + r / 460); k < n; k++) { const t = k / n * TAU, f = ((t - a) / TAU % 1 + 1) % 1; line.push([r * cos(t), 0, r * sin(t), ...blend([126, 112, 255], light, pow(f, 5)), GLOW, ORBIT + i]); } loose.push(...line);
-      return c;
-    };
-    planet(0, 186, 17, .4, [255, 150, 92], [120, 44, 40]); planet(1, 262, 26, 2.5, [96, 170, 255], [26, 42, 130], (y) => sin(y * 9) > .55 ? .4 : 0); planet(2, 350, 22, 4.4, [255, 92, 98], [110, 20, 50]);
-    const s = planet(3, 462, 40, 5.75, [240, 190, 120], [110, 64, 60], (y) => sin(y * 14) > .2 ? .28 : 0);
-    parts.push(patch((u, v) => { const r = mix(54, 84, v), a = u * TAU; return [s[0] + r * cos(a), r * sin(a) * .42, s[2] + r * sin(a) * .9]; }, (u, v) => abs(v - .56) < .07 ? null : blend([196, 140, 255], [255, 206, 150], v), { k: GLOW, m: ORBIT + 3, d: 2 }));
-    for (let i = 0; i < N * .03; i++) { const a = rnd() * TAU, r = 404 + (rnd() + rnd() - 1) * 24; push(r * cos(a), (rnd() - .5) * 16, r * sin(a), blend([150, 130, 200], [214, 190, 255], rnd()), ORBIT + 2); }
-    return build(N, [parts, free(loose)], { size: [1060, 600], yaw: 0, tilt: .44, speed: .12, thick: .4 });
-  }
-  return { reel, city, bat, cloud, car, star };
+  return { reel, city, bat, cloud, car };
 })();
 if (typeof window === "undefined") self.onmessage = (e) => { const s = self.DotsFigures[e.data.name](e.data.N); self.postMessage({ name: e.data.name, s }, [s.p.buffer, s.c.buffer, s.n.buffer]); };

@@ -195,6 +195,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .pj:nth-child(2) { grid-column: span 5; }
 .pj:nth-child(6) { grid-column: span 9; }
 .pj:nth-child(7) { grid-column: span 3; }
+.pj--more:nth-child(6) { grid-column: 1 / -1; }
 .pj .panel__in { display: flex; flex-direction: column; }
 .pj__media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: var(--bw) solid var(--ink); flex: none; }
 .pj:nth-child(6) .pj__media { aspect-ratio: 21 / 8; }

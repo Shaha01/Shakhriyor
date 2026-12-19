@@ -8,7 +8,7 @@
               deep: bool (3D figure with hidden surfaces);  spin, mv: numbers for the motions below }
    kind: 255 lit skin and cloth, 192 figure, 128 picture, 64 figure that glows by itself,
          0 theme colour (r = ink .. first accent), 32 the same with the second accent.
-   motion: 0 none, 1 rain, 2 turns round its axle, 3 bouncing ball, 4 twinkling, 5 runs along x, 8+i orbit number i.
+   motion: 0 none, 1 rain, 2 turns round its axle, 3 bouncing ball, 4 twinkling, 5 runs along x.
    Theme colours can fade into the ground: g = how faint the dot is, b = how faint it was; E.mixK 0..1 goes from b to g.
    Flight: A (screen position when the flight started) -> B (local place in the shape, follows its slot).
    ========================================================== */
@@ -47,7 +47,6 @@ window.DotsEngine = function (cv, N, opt) {
     else if (m < 3.5) b.z += mv.x * abs(sin(t * mv.z));
     else if (m < 4.5) on = mix(.45, 1., smoothstep(-.3, .3, sin(t * (.6 + s.x * 2.4) + s.z * 62.8)));
     else if (m < 5.5) { u = fract((b.x - mv.x) / mv.y - t * mv.z); b.x = mv.x + u * mv.y; on = smoothstep(0., .12, u) * (1. - smoothstep(.88, 1., u)); }
-    else { a = t * .95 / (1. + (m - 8.) * .6); c = cos(a); d = sin(a); b.xz = vec2(b.x * c + b.z * d, b.z * c - b.x * d); n.xz = vec2(n.x * c + n.z * d, n.z * c - n.x * d); }
     return b;
   }
   vec3 place(vec3 b) {
@@ -146,7 +145,6 @@ window.DotsEngine = function (cv, N, opt) {
     else if (m === 2) { const a = E.t * sp[3], c = Math.cos(a), d = Math.sin(a), ox = x < 0 ? sp[0] : sp[1], px = x - ox, py = y - sp[2]; x = ox + px * c + py * d; y = sp[2] + py * c - px * d; const k = nx * c + ny * d; ny = ny * c - nx * d; nx = k; }
     else if (m === 3) z += v[0] * Math.abs(Math.sin(E.t * v[2]));
     else if (m === 5) x = v[0] + fract((x - v[0]) / v[1] - E.t * v[2]) * v[1];
-    else if (m >= 8) { const a = E.t * .95 / (1 + (m - 8) * .6), c = Math.cos(a), d = Math.sin(a), k = x * c + z * d, q = nx * c + nz * d; z = z * c - x * d; x = k; nz = nz * c - nx * d; nx = q; }
     out[0] = x; out[1] = y; out[2] = z; out[3] = nx; out[4] = ny; out[5] = nz; return out;
   }
   // where every dot is right now (same maths as the shader, without the small drift)

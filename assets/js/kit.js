@@ -90,6 +90,7 @@
         demo: /^https?:\/\//i.test(p.demo || "") ? p.demo : "",
         code: "https://github.com/" + p.repo,
         stars: gh.stars == null ? null : gh.stars,
+        commits: gh.commits || null,
         pushed: gh.pushed || null,
         updated: gh.pushed ? fmtDate(gh.pushed) : "",
       };

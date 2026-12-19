@@ -21,7 +21,7 @@
   stage.insertAdjacentHTML("beforeend", K.projects().map((p) => `<h3 data-dot>${K.esc(p.title)}</h3>
     <div class="info"><p class="soft">${K.esc(p.lang)}</p><p data-desc></p><div class="row">${p.demo ? `<a class="btn" href="${K.esc(p.demo)}" target="_blank" rel="noopener" data-i18n="projects.demo"></a>` : ""}<a href="${K.esc(p.code)}" target="_blank" rel="noopener" data-i18n="projects.code"></a><button class="spin" type="button" data-i18n-attr="aria-label:d.spin,title:d.spin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>3D</button></div></div>`).join(""));
   const heads = $$("h3", stage), infos = $$(".info", stage), shotEl = $("#shot"), spins = $$(".spin", stage);
-  const FIGURES = { ciniphille: "reel", cyberpunk: "city", pingpong: "bat", weather: "cloud", "f1-maps": "car", monarch: "star" }, figureOf = (p) => FIGURES[(String(p.preview).match(/([^/]+)\.\w+$/) || [])[1]];
+  const FIGURES = { ciniphille: "reel", cyberpunk: "city", pingpong: "bat", weather: "cloud", "f1-maps": "car" }, figureOf = (p) => FIGURES[(String(p.preview).match(/([^/]+)\.\w+$/) || [])[1]];
 
   /* ---------- dock ---------- */
   const dock = $("#dock");
@@ -185,10 +185,10 @@
     nodes: [
       { id: "vue", name: "Vue", type: "skill", wide: [.21, .42], tall: [.34, .25] }, { id: "js", name: "JavaScript", type: "skill", wide: [.43, .56], tall: [.66, .37] }, { id: "three", name: "Three.js", type: "skill", wide: [.63, .3], tall: [.3, .63], tallUp: true },
       { id: "py", name: "Python", type: "skill", wide: [.83, .62], tall: [.6, .76] }, { id: "ai", name: "AI/ML", type: "learn", wide: [.93, .2], tall: [.86, .82] },
-      { work: 0, wide: [.07, .14], tall: [.14, .09] }, { work: 1, wide: [.09, .78], tall: [.17, .41] }, { work: 3, wide: [.32, .08], tall: [.64, .09] }, { work: 2, wide: [.35, .88], tall: [.87, .23] }, { work: 4, wide: [.57, .84], tall: [.84, .55] }, { work: 5, wide: [.76, .08], tall: [.16, .79] },
+      { work: 0, wide: [.07, .14], tall: [.14, .09] }, { work: 1, wide: [.09, .78], tall: [.17, .41] }, { work: 3, wide: [.32, .08], tall: [.64, .09] }, { work: 2, wide: [.35, .88], tall: [.87, .23] }, { work: 4, wide: [.57, .84], tall: [.84, .55] },
       { id: "bot", key: "d.bot", wide: [.72, .88], tall: [.36, .92] },
     ].map((n) => ({ type: "work", ...n })),
-    links: [[0, 5], [0, 6], [0, 7], [1, 0], [1, 8], [1, 9], [1, 2], [2, 9], [2, 10], [3, 11], [3, 4]],
+    links: [[0, 5], [0, 6], [0, 7], [1, 0], [1, 8], [1, 9], [1, 2], [2, 9], [3, 10], [3, 4]],
   };
   const skyEl = $("#sky"), tags = SKY.nodes.map((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = n.type; skyEl.append(b); return b; });
   let skyOn = null, skyAt = Infinity, skyTouched = false, skyTurn = 0;
