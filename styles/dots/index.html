@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru" data-style="dots">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../assets/js/styles.js?v=f3aa41b3"></script>
+  <script>document.documentElement.classList.add("js");
+    // the saved theme, else the one the device asks for; set before the first paint
+    (() => { const d = document.documentElement; let m; try { m = localStorage.getItem("dotsTheme"); } catch (e) { /* private mode */ }
+      d.dataset.mode = m === "dark" || m === "light" ? m : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (d.dataset.mode === "dark" && d.classList.contains("sw-arrive")) d.style.setProperty("--sw-c", "#090a0e");
+      if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("intro"); })();
+  </script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио из точек: одни и те же точки собираются в портрет, проекты и контакты.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="A portfolio made of dots">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/dots-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232440ff'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='44' cy='20' r='6'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Ccircle cx='20' cy='44' r='6'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/vendor/fonts.css?v=0cc8c2da">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=24cc1e5d">
+  <link rel="stylesheet" href="style.css?v=12020b5f">
+</head>
+<body data-title="meta.title">
+  <noscript><p>Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- one canvas behind the page: portraits, project shots, kana and headings are all drawn here -->
+  <canvas class="dots" id="dots" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="bar__name" href="#top" aria-label="Abrorov Shahriyor"><span>Abrorov Shahriyor</span><span>SHA</span></a>
+    <div class="bar__right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button>
+      </div>
+      <button class="mode" type="button" id="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="mode__sun"><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="3" r="1.3"/><circle cx="12" cy="21" r="1.3"/><circle cx="3" cy="12" r="1.3"/><circle cx="21" cy="12" r="1.3"/><circle cx="5.6" cy="5.6" r="1.3"/><circle cx="18.4" cy="5.6" r="1.3"/><circle cx="5.6" cy="18.4" r="1.3"/><circle cx="18.4" cy="18.4" r="1.3"/></g><path class="mode__moon" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg></button>
+      <button class="mode air" type="button" id="air" aria-pressed="false" data-i18n-attr="aria-label:d.air,title:d.air"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="1.7"/><circle cx="9.3" cy="7.5" r="1.7"/><circle cx="14.7" cy="16.5" r="1.7"/><circle cx="20" cy="12" r="1.7"/></svg></button>
+      <button class="snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__on" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="snd__off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog" data-i18n-attr="aria-label:style.btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 4.5h10A2.5 2.5 0 0 1 20.5 7v10"/></svg><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="slot hero__slot" data-form="front"><img class="slot__still by-day" src="still/front-light.webp" alt="" loading="lazy"><img class="slot__still by-night" src="still/front-dark.webp" alt="" loading="lazy"></div>
+      <h1 class="hero__name"><span data-dot="accent">Abrorov</span> <span data-dot="accent">Shahriyor</span></h1>
+      <p class="hero__a" data-i18n="d.role"></p>
+      <p class="hero__b"><span data-i18n="d.now"></span> <a data-cv href="../../media/cv/Abrorov_Shahriyor_CV_RU.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Резюме PDF</a></p>
+    </section>
+
+    <!-- one pinned screen: the dots rebuild the picture in place -->
+    <section class="work" id="projects" aria-labelledby="workTitle">
+      <div class="stage" id="stage">
+        <h2 class="sr" id="workTitle" data-i18n="projects.title"></h2>
+        <div class="slot shot" data-form="shot" id="shot"><a target="_blank" rel="noopener"><img alt="" decoding="async"></a></div>
+      </div>
+    </section>
+
+    <section class="pair" id="app" aria-labelledby="appTitle">
+      <div class="kana-box">
+        <div class="slot kana" data-form="kana"></div>
+        <div class="kana-row" id="kanaRow"></div>
+        <p class="kana-say" id="kanaSay" aria-live="polite"></p>
+      </div>
+      <div class="text">
+        <h2 id="appTitle" data-dot>Kanatobi</h2>
+        <p class="lead" data-i18n="app.sub"></p>
+        <p data-i18n="app.text"></p>
+        <a class="btn" href="#" data-link="telegram" target="_blank" rel="noopener" data-i18n="app.cta"></a>
+      </div>
+    </section>
+
+    <section class="pair" id="about" aria-labelledby="aboutTitle">
+      <div class="slot face" data-form="turn"><img class="slot__still by-day" src="still/turn-light.webp" alt="" loading="lazy"><img class="slot__still by-night" src="still/turn-dark.webp" alt="" loading="lazy"></div>
+      <div class="text">
+        <h2 id="aboutTitle" data-dot data-i18n="about.title"></h2>
+        <p class="lead" data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <dl>
+          <div><dt data-i18n="about.f.age"></dt><dd data-age></dd></div>
+          <div><dt data-i18n="about.f.uni"></dt><dd data-i18n="about.f.uniValue"></dd></div>
+          <div><dt data-i18n="about.f.stack"></dt><dd>JS, Vue, Python, AI/ML</dd></div>
+          <div><dt>GitHub</dt><dd><a href="#" data-link="github" target="_blank" rel="noopener"><span data-repos>32</span> <span data-i18n="projects.repos"></span></a></dd></div>
+        </dl>
+        <p><a href="../../life.html" data-i18n="pit.title"></a></p>
+      </div>
+    </section>
+
+    <!-- skills and the projects that use them; the labels are buttons, the stars are dots -->
+    <section class="skills" id="skills" data-stop="about" aria-labelledby="skillsTitle">
+      <h2 id="skillsTitle" data-dot data-i18n="d.skills"></h2>
+      <p data-i18n="d.skillsHint"></p>
+      <div class="slot sky" data-form="sky" id="sky"></div>
+    </section>
+
+    <section class="pair pair--last" id="contact" aria-labelledby="contactTitle">
+      <div class="slot face" data-form="side"><img class="slot__still by-day" src="still/side-light.webp" alt="" loading="lazy"><img class="slot__still by-night" src="still/side-dark.webp" alt="" loading="lazy"></div>
+      <div class="text">
+        <h2 id="contactTitle" data-dot data-i18n="contact.title"></h2>
+        <form class="msg" id="msgForm" novalidate hidden>
+          <div class="msg__row">
+            <label><span data-i18n="msg.name"></span><input id="fName" name="name" type="text" maxlength="80" autocomplete="name"></label>
+            <label><span data-i18n="msg.reply"></span><input id="fContact" name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+          </div>
+          <label><span data-i18n="msg.message"></span><textarea id="fMessage" name="message" rows="3" maxlength="2000" required></textarea></label>
+          <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg__foot">
+            <button class="btn" type="submit" data-i18n="msg.send"></button>
+            <p id="msgStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <p class="links">
+          <a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a>
+          <a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a>
+          <a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a>
+          <a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="end" id="end" data-stop="contact" aria-label="SHA">
+      <div class="slot end__sign" data-form="sign"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+      <span data-i18n="footer.credit"></span>
+      <span class="credit__name">Abrorov Shahriyor</span>
+      <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <span>© <span data-year>2026</span> SHA · Portfolio</span>
+  </footer>
+
+  <nav class="dock" id="dock" aria-label="Sections"></nav>
+
+  <script src="../../assets/js/config.js?v=64bce844"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=0022825d"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=c9dc6362"></script>
+  <script src="../../assets/js/switch.js?v=d4201f94"></script>
+  <script src="engine.js?v=b3e3796f"></script>
+  <script src="shapes.js?v=01f9c768"></script>
+  <script src="extras.js?v=96b25222"></script>
+  <script src="main.js?v=d6edd02b"></script>
+</body>
+</html>
