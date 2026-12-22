@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru" data-style="galaxy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../assets/js/styles.js?v=1af9c5aa"></script>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add("js");
+      try {
+        if (localStorage.getItem("mx-lite") === "1") r.classList.add("mx-lite");
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var hasArrival = window.STYLES && window.STYLES.arrival();
+        if (!hasArrival && !reduced && !localStorage.getItem("mx-intro")) {
+          r.classList.add("mx-intro");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Abrorov Shahriyor — Galaxy</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, AI & ML, студент TSUE. Космическое 3D-портфолио: от звезды до вселенной.">
+  <meta name="theme-color" content="#03040a">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Galaxy">
+  <meta property="og:description" content="Full Stack developer · AI & ML · TSUE student">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/galaxy-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303040a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e2c07c' stroke-width='1.8' stroke-opacity='.5'/%3E%3Cpath d='M32 14 L35 29 L50 32 L35 35 L32 50 L29 35 L14 32 L29 29 Z' fill='%23e2c07c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/fonts.css?v=0cc8c2da">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=24cc1e5d">
+  <link rel="stylesheet" href="style.css?v=d49c95e9">
+</head>
+<body data-title="meta.title">
+  <noscript><p style="padding:24px;color:#ece7dc">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html" style="color:#e2c07c">Portfolio</a></p></noscript>
+
+  <!-- ============ INTRO ============ -->
+  <div class="intro" id="intro">
+    <div class="intro__log" id="intro-log" aria-hidden="true"></div>
+    <div class="intro__bar" aria-hidden="true"><i></i></div>
+    <button class="intro__skip" id="intro-skip" type="button">
+      <span data-i18n="ui.skip">Пропустить</span> ↵
+    </button>
+    <div class="intro__flash" aria-hidden="true"></div>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scene-fallback" id="sceneFallback" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a class="brand" href="#hero" data-i18n-attr="aria-label:ui.home">
+      <svg class="brand__mark" width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <line x1="31.6" y1="9.8" x2="26.9" y2="8.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        <line x1="20.5" y1="8.9" x2="15.5" y2="12.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        <line x1="15.2" y1="16.4" x2="21.3" y2="21.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        <line x1="26.7" y1="26.4" x2="32.8" y2="31.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        <line x1="32.5" y1="35.9" x2="27.5" y2="39.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        <line x1="21.1" y1="39.8" x2="16.4" y2="38.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        <path d="M24 17.6 L24.8 23.2 L30.4 24 L24.8 24.8 L24 30.4 L23.2 24.8 L17.6 24 L23.2 23.2 Z" fill="currentColor" opacity="0.9"/>
+        <circle cx="35" cy="11" r="1.7" fill="currentColor"/>
+        <circle cx="23.5" cy="7" r="2.0" fill="currentColor"/>
+        <circle cx="12.5" cy="14" r="2.1" fill="currentColor"/>
+        <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        <circle cx="35.5" cy="34" r="2.1" fill="currentColor"/>
+        <circle cx="24.5" cy="41" r="2.0" fill="currentColor"/>
+        <circle cx="13" cy="37" r="1.7" fill="currentColor"/>
+      </svg>
+      <span class="brand__word">SHA</span>
+    </a>
+
+    <div class="readout" aria-hidden="true">
+      <span class="readout__val">1.0 × 10⁹</span>
+      <span class="readout__unit" data-i18n="rail.unit">м</span>
+      <span class="readout__sep">·</span>
+      <span class="readout__name" data-i18n="rail.l0">звезда</span>
+    </div>
+
+    <div class="controls">
+      <button class="ctl ctl--sound" type="button" data-sound-btn aria-pressed="false" data-i18n-attr="aria-label:ui.sound;title:ui.sound">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="ctl ctl--3d" type="button" data-three-btn aria-pressed="true" data-i18n-attr="aria-label:ui.lite;title:ui.lite">
+        3D
+      </button>
+      <span class="controls__sep" aria-hidden="true"></span>
+      <nav class="langs" data-i18n-attr="aria-label:ui.lang">
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="uz">UZ</button>
+      </nav>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog">
+        <i aria-hidden="true"></i><span data-i18n="style.btn">Стиль</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 0 · HERO ============ -->
+    <section id="hero" class="sec hero" data-level="0" data-fx="0.5" data-fy="0.4" data-fy-m="0.34">
+      <div class="wrap hero__inner">
+        <p class="eyebrow" data-hero data-i18n="gx.hero.eyebrow"></p>
+
+        <div class="hero__aside">
+          <p class="hero__lead" data-hero data-i18n="gx.hero.lead"></p>
+          <a class="scroll-hint" href="#about" data-hero>
+            <span class="scroll-hint__line" aria-hidden="true"></span>
+            <span data-i18n="gx.hero.scroll"></span>
+          </a>
+        </div>
+
+        <h1 class="hero__name" aria-label="Abrorov Shahriyor">
+          <span class="line" aria-hidden="true"><span class="line__inner">Abrorov</span></span>
+          <span class="line" aria-hidden="true"><span class="line__inner">Shahriyor</span></span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- ============ 1 · ABOUT ============ -->
+    <section id="about" class="sec about" data-level="1" data-fx="0.7">
+      <div class="wrap">
+        <div class="col">
+          <div class="dossier" data-reveal>
+            <div class="dossier__photo">
+              <img src="../../media/photos/022-s.webp" alt="Abrorov Shahriyor" width="168" height="168" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <p class="label" data-i18n="gx.about.label"></p>
+              <span class="dossier__name">Abrorov Shahriyor</span>
+            </div>
+          </div>
+
+          <h2 class="title" data-reveal data-i18n="gx.about.title"></h2>
+          <p class="body" data-reveal data-i18n="about.p1"></p>
+          <p class="body" data-reveal data-i18n="about.p2"></p>
+
+          <dl class="stats" data-reveal>
+            <div>
+              <dt data-i18n="about.f.age"></dt>
+              <dd><b data-age-num>19</b><span data-i18n="gx.age.unit"></span></dd>
+            </div>
+            <div>
+              <dt data-i18n="gx.about.coding"></dt>
+              <dd><b data-coding-years>5</b><span data-i18n="gx.year.unit"></span></dd>
+            </div>
+            <div>
+              <dt data-i18n="gx.about.disc"></dt>
+              <dd><b>10</b></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 1.18 · TRAJECTORY ============ -->
+    <section id="trajectory" class="sec traj" data-level="1.18" data-fx="0.3">
+      <div class="wrap">
+        <div class="col col--right">
+          <p class="label" data-reveal data-i18n="gx.traj.label"></p>
+          <h2 class="title title--md" data-reveal data-i18n="gx.traj.title"></h2>
+          <ol class="timeline">
+            <li class="tl" data-reveal>
+              <span class="tl__meta" data-i18n="gx.traj.0.meta"></span>
+              <div><h3 class="tl__title" data-i18n="gx.traj.0.title"></h3><p class="tl__text" data-i18n="gx.traj.0.text"></p></div>
+            </li>
+            <li class="tl" data-reveal>
+              <span class="tl__meta" data-i18n="gx.traj.1.meta"></span>
+              <div><h3 class="tl__title" data-i18n="gx.traj.1.title"></h3><p class="tl__text" data-i18n="gx.traj.1.text"></p></div>
+            </li>
+            <li class="tl" data-reveal>
+              <span class="tl__meta" data-i18n="gx.traj.2.meta"></span>
+              <div><h3 class="tl__title" data-i18n="gx.traj.2.title"></h3><p class="tl__text" data-i18n="gx.traj.2.text"></p></div>
+            </li>
+            <li class="tl" data-reveal>
+              <span class="tl__meta" data-i18n="gx.traj.3.meta"></span>
+              <div><h3 class="tl__title" data-i18n="gx.traj.3.title"></h3><p class="tl__text" data-i18n="gx.traj.3.text"></p></div>
+            </li>
+            <li class="tl" data-reveal>
+              <span class="tl__meta" data-i18n="gx.traj.4.meta"></span>
+              <div><h3 class="tl__title" data-i18n="gx.traj.4.title"></h3><p class="tl__text" data-i18n="gx.traj.4.text"></p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 · SKILLS ============ -->
+    <section id="skills" class="sec skills-sec" data-level="2" data-fx="0.73">
+      <div class="wrap">
+        <div class="col skills-col">
+          <p class="label" data-reveal data-i18n="gx.skills.label"></p>
+          <h2 class="title title--md" data-reveal data-i18n="gx.skills.title"></h2>
+          <p class="body" data-reveal data-i18n="gx.skills.intro"></p>
+          <ol class="skills" id="galaxySkills"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 · PROJECTS ============ -->
+    <section id="projects" class="sec projects" data-level="3" data-fx="0.3">
+      <div class="wrap">
+        <div class="col col--right projects-col">
+          <p class="label" data-reveal data-i18n="gx.proj.label"></p>
+          <h2 class="title title--md" data-reveal data-i18n="gx.proj.title"></h2>
+          <p class="body" data-reveal data-i18n="gx.proj.intro"></p>
+
+          <div class="cards" id="galaxyCards"></div>
+
+          <a class="more" href="#" data-link="github" target="_blank" rel="noopener" data-reveal>
+            <span data-i18n="projects.all"></span>
+            <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3.45 · KANATOBI (#app) ============ -->
+    <section id="app" class="sec app-sec" data-level="3.45" data-fx="0.65">
+      <div class="wrap">
+        <div class="app-grid">
+          <div class="col" data-reveal>
+            <p class="app-badge"><i aria-hidden="true"></i><span data-i18n="app.status"></span></p>
+            <p class="label" data-i18n="app.label"></p>
+            <h2 class="title title--md">Kanatobi</h2>
+            <p class="app-sub" data-i18n="app.sub"></p>
+            <p class="body" data-i18n="app.text"></p>
+            <div class="app-actions">
+              <a class="app-cta" href="#" data-link="telegram" target="_blank" rel="noopener">
+                <span data-i18n="app.cta"></span>
+                <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+                </svg>
+              </a>
+              <span class="app-gplay"><small data-i18n="app.badge"></small> <b>Google Play</b></span>
+            </div>
+          </div>
+
+          <div class="gphone" data-reveal aria-hidden="true">
+            <div class="gphone__screen">
+              <p class="gphone__top"><span><b>Kana</b>tobi</span><span style="font-size:11px;color:var(--gold)">★ 14</span></p>
+              <p class="gphone__lesson" data-i18n="app.mock.lesson"></p>
+              <i class="gphone__bar"><i></i></i>
+              <div class="gphone__kana"><b id="gxKana">あ</b><span id="gxRomaji">a</span></div>
+              <div class="gphone__opts" id="gxOpts"><span>ka</span><span class="is-right">a</span><span>sa</span><span>ta</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 · BRAND ============ -->
+    <section id="brand" class="sec mx" data-level="4" data-fx="0.64">
+      <div class="wrap">
+        <div class="col mx-col">
+          <p class="label" data-reveal data-i18n="gx.mx.label"></p>
+          <h2 class="mx-title" data-reveal>SHA</h2>
+          <p class="mx-sub" data-reveal data-i18n="gx.mx.sub"></p>
+          <p class="body" data-reveal data-i18n="gx.mx.p1"></p>
+          <p class="body" data-reveal data-i18n="gx.mx.p2"></p>
+          <p class="mx-caption" data-reveal>
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <line x1="31.6" y1="9.8" x2="26.9" y2="8.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+              <line x1="20.5" y1="8.9" x2="15.5" y2="12.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+              <line x1="15.2" y1="16.4" x2="21.3" y2="21.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+              <line x1="26.7" y1="26.4" x2="32.8" y2="31.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+              <line x1="32.5" y1="35.9" x2="27.5" y2="39.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+              <line x1="21.1" y1="39.8" x2="16.4" y2="38.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M24 17.6 L24.8 23.2 L30.4 24 L24.8 24.8 L24 30.4 L23.2 24.8 L17.6 24 L23.2 23.2 Z" fill="currentColor" opacity="0.9"/>
+              <circle cx="35" cy="11" r="1.7" fill="currentColor"/>
+              <circle cx="23.5" cy="7" r="2.0" fill="currentColor"/>
+              <circle cx="12.5" cy="14" r="2.1" fill="currentColor"/>
+              <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+              <circle cx="35.5" cy="34" r="2.1" fill="currentColor"/>
+              <circle cx="24.5" cy="41" r="2.0" fill="currentColor"/>
+              <circle cx="13" cy="37" r="1.7" fill="currentColor"/>
+            </svg>
+            <span data-i18n="gx.mx.caption"></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.12 · SIGNAL / CONTACT ============ -->
+    <section id="contact" class="sec signal" data-level="4.12" data-fx="0.5">
+      <div class="wrap">
+        <div class="col signal-col" id="signal">
+          <p class="label" data-reveal data-i18n="gx.sig.label"></p>
+          <h2 class="title" data-reveal data-i18n="gx.sig.title"></h2>
+          <p class="body" data-reveal data-i18n="gx.sig.intro"></p>
+          <div class="links">
+            <a class="link-row" href="#" data-link="telegram" target="_blank" rel="noopener" data-reveal>
+              <span class="link-row__label">Telegram</span>
+              <span class="link-row__value">@shakhriyorabrorov</span>
+              <svg class="link-row__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+            <div class="link-row" data-reveal>
+              <a style="display:contents" href="#" data-link="email">
+                <span class="link-row__label">Email</span>
+                <span class="link-row__value">shahriyorabrorovtech@gmail.com</span>
+              </a>
+              <button class="link-row__copy" type="button" data-copy-email data-i18n="contact.copy"></button>
+            </div>
+            <a class="link-row" href="#" data-link="github" target="_blank" rel="noopener" data-reveal>
+              <span class="link-row__label">GitHub</span>
+              <span class="link-row__value">Shaha01</span>
+              <svg class="link-row__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+            <a class="link-row" href="#" data-link="instagram" target="_blank" rel="noopener" data-reveal>
+              <span class="link-row__label">Instagram</span>
+              <span class="link-row__value">@shahriyor_abrorov</span>
+              <svg class="link-row__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+          </div>
+
+          <form class="signal-form" id="signal-form" novalidate hidden data-reveal>
+            <h3 class="signal-form__title" data-i18n="msg.label"></h3>
+            <p class="body" style="margin:-8px 0 22px;font-size:14px;color:var(--muted)" data-i18n="msg.note"></p>
+            <div class="signal-form__row">
+              <label class="field">
+                <span data-i18n="msg.name"></span>
+                <input name="name" type="text" autocomplete="name" maxlength="80">
+              </label>
+              <label class="field">
+                <span data-i18n="msg.reply"></span>
+                <input name="contact" type="text" autocomplete="email" maxlength="120" required>
+              </label>
+            </div>
+            <label class="field">
+              <span data-i18n="msg.message"></span>
+              <textarea name="message" rows="4" maxlength="2000" required></textarea>
+            </label>
+            <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="signal-form__foot">
+              <p class="signal-form__status" role="status" aria-live="polite"></p>
+              <button class="signal-form__send" type="submit">
+                <span data-i18n="msg.send"></span>
+                <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <a class="credit" href="../../index.html">
+      <span class="credit__label" data-i18n="gx.foot.credit"></span>
+      <span class="credit__name">Abrorov Shahriyor</span>
+      <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <button class="term-hint" type="button" data-terminal>
+      <kbd>~</kbd>
+      <span data-i18n="ui.terminal"></span>
+    </button>
+    <span>© <span data-year></span> ABROROV SHAHRIYOR · GALAXY</span>
+  </footer>
+
+  <!-- ============ SYSTEM PANEL (Project Focus) ============ -->
+  <div class="system" id="system" hidden>
+    <div class="system__backdrop" data-system-close></div>
+    <div class="system__panel" role="dialog" aria-modal="true" aria-label="Project details" tabindex="-1">
+      <button class="system__close" type="button" data-system-close data-i18n-attr="aria-label:sys.close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+      </button>
+      <div id="galaxySystemItems"></div>
+      <nav class="system__nav" aria-label="Projects">
+        <button class="system__step" type="button" data-system-step="-1" data-i18n-attr="aria-label:sys.prev">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span data-i18n="sys.prev"></span>
+        </button>
+        <span class="system__count" aria-live="polite"></span>
+        <button class="system__step" type="button" data-system-step="1" data-i18n-attr="aria-label:sys.next">
+          <span data-i18n="sys.next"></span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="../../assets/js/config.js?v=2ec0955f"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=a67c2355"></script>
+  <script src="../../assets/js/switch.js?v=98535c64"></script>
+  <script src="engine.js?v=6e840677"></script>
+  <script src="main.js?v=65ee34e4"></script>
+</body>
+</html>
