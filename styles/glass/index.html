@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" data-style="glass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../assets/js/styles.js?v=1af9c5aa"></script>
+  <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("glassNight") === "1") document.documentElement.classList.add("is-night"); } catch (e) {}</script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио, сквозь которое видно, как всё устроено.">
+  <meta name="theme-color" content="#e9edf0">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="Look through it: the interface outside, everything else inside">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/glass-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23eef1f3'/%3E%3Ccircle cx='21' cy='32' r='11' fill='%23ff8a12'/%3E%3Ccircle cx='46' cy='32' r='8' fill='%23ff8a12'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=7a0fb309">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=013c59d6">
+  <link rel="stylesheet" href="style.css?v=d1d667f9">
+</head>
+<body data-title="meta.title" class="is-boot">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- two sheets of WebGL around the page: the white relief under the text, the amber glass above it -->
+  <canvas class="sheet sheet--world" id="world" aria-hidden="true"></canvas>
+  <canvas class="sheet sheet--glass" id="glass" aria-hidden="true"></canvas>
+  <i class="dot" id="dot" aria-hidden="true"></i>
+  <i class="grip" id="grip" aria-hidden="true"></i>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" data-g data-pad="14" data-ink="logo"><span class="nav__full" data-i18n="n.who">Шахриёр Аброров</span><span class="nav__short" aria-hidden="true">SHA</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#projects" data-g data-ink="link" data-i18n="nav.projects">Проекты</a>
+      <a href="#app" data-g data-ink="link">Kanatobi</a>
+      <a href="#about" data-g data-ink="link" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-g data-ink="link" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="nav__tools">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" data-g data-ink="lang">RU</button><button type="button" data-lang="en" data-g data-ink="lang">EN</button><button type="button" data-lang="uz" data-g data-ink="lang">UZ</button>
+      </div>
+      <button class="snd" type="button" data-sound-toggle data-g data-ink="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5z"/><path class="snd__w" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="snd__x" d="M16 9.6l4.8 4.8M20.8 9.6 16 14.4"/></svg></button>
+      <button class="sky" id="sky" type="button" role="switch" aria-checked="false" data-i18n-attr="aria-label:n.sky,title:n.sky"><span class="sky__groove"><i></i></span></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog" data-g data-solid="9" data-ink="btn" data-code="@click=&quot;styles.open()&quot;"><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="name">
+      <h1 class="name" id="name" aria-label="Шахриёр Аброров"></h1>
+      <div class="hero__foot">
+        <div class="lead" data-ink="lead">
+          <p class="lead__main" data-i18n="n.lead">Full Stack-разработчик. Снаружи виден интерфейс, внутри я построил всё остальное.</p>
+          <p class="lead__sub" data-i18n="n.sub">Изучаю AI и машинное обучение, учусь в TSUE.</p>
+        </div>
+        <div class="ctas">
+          <a class="btn btn--dark" href="#projects" data-g data-solid="16" data-tone="1" data-ink="btn" data-code="href=&quot;#projects&quot;"><span data-i18n="hero.cta1">Смотреть проекты</span></a>
+          <a class="btn" href="#" data-cv target="_blank" rel="noopener" data-g data-solid="16" data-ink="btn" data-code="href={{ cv[lang] }}"><span data-i18n="n.cv">Резюме PDF</span></a>
+        </div>
+      </div>
+      <p class="hint" id="hint" aria-hidden="true"><span data-i18n="n.hint">Потяни каплю</span></p>
+    </section>
+  </main>
+
+  <script src="../../assets/vendor/gsap.min.js?v=47da594c"></script>
+  <script src="../../assets/vendor/lenis.min.js?v=79e3a064"></script>
+  <script src="../../assets/js/config.js?v=2ec0955f"></script>
+  <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=a67c2355"></script>
+  <script src="../../assets/js/switch.js?v=98535c64"></script>
+  <script src="code.js?v=1d4f67b1"></script>
+  <script src="shaders.js?v=75bbcb26"></script>
+  <script src="engine.js?v=1e43b001"></script>
+  <script src="drop.js?v=094db4e6"></script>
+  <script src="chime.js?v=1cb3443f"></script>
+  <script src="main.js?v=493637d3"></script>
+</body>
+</html>
