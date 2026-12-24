@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script src="../../assets/js/styles.js?v=1af9c5aa"></script>
+  <script src="../../assets/js/styles.js?v=7cc20c1a"></script>
   <script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("glassNight") === "1") document.documentElement.classList.add("is-night"); } catch (e) {}</script>
   <title>Abrorov Shahriyor — Full Stack-разработчик</title>
   <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио, сквозь которое видно, как всё устроено.">
@@ -16,9 +16,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23eef1f3'/%3E%3Ccircle cx='21' cy='32' r='11' fill='%23ff8a12'/%3E%3Ccircle cx='46' cy='32' r='8' fill='%23ff8a12'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=7a0fb309">
-  <link rel="stylesheet" href="../../assets/css/switch.css?v=013c59d6">
-  <link rel="stylesheet" href="style.css?v=d1d667f9">
+  <link rel="stylesheet" href="fonts/fonts.css?v=e3c9ff1b">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=415aaa30">
+  <link rel="stylesheet" href="style.css?v=757fff72">
 </head>
 <body data-title="meta.title" class="is-boot">
   <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
@@ -33,24 +33,54 @@
   <header class="nav" id="nav">
     <a class="nav__logo" href="#top" data-g data-pad="14" data-ink="logo"><span class="nav__full" data-i18n="n.who">Шахриёр Аброров</span><span class="nav__short" aria-hidden="true">SHA</span></a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#projects" data-g data-ink="link" data-i18n="nav.projects">Проекты</a>
-      <a href="#app" data-g data-ink="link">Kanatobi</a>
-      <a href="#about" data-g data-ink="link" data-i18n="nav.about">Обо мне</a>
-      <a href="#contact" data-g data-ink="link" data-i18n="nav.contact">Контакты</a>
+      <a href="#projects" data-go data-g data-ink="link" data-i18n="nav.projects">Проекты</a>
+      <a href="#app" data-go data-g data-ink="link">Kanatobi</a>
+      <a href="#about" data-go data-g data-ink="link" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-go data-g data-ink="link" data-i18n="nav.contact">Контакты</a>
     </nav>
     <div class="nav__tools">
       <div class="langs" role="group" aria-label="Language">
         <button type="button" data-lang="ru" data-g data-ink="lang">RU</button><button type="button" data-lang="en" data-g data-ink="lang">EN</button><button type="button" data-lang="uz" data-g data-ink="lang">UZ</button>
       </div>
       <button class="snd" type="button" data-sound-toggle data-g data-ink="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5z"/><path class="snd__w" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="snd__x" d="M16 9.6l4.8 4.8M20.8 9.6 16 14.4"/></svg></button>
+      <button class="win" id="win" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="winbox" data-g data-ink="icon" data-code="EYE" data-i18n-attr="aria-label:w.name,title:w.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.6h18v14.8H3zM9 9.4h6v5.2H9zM3 4.6l6 4.8M21 4.6l-6 4.8M3 19.4l6-4.8M21 19.4l-6-4.8"/></svg></button>
       <button class="sky" id="sky" type="button" role="switch" aria-checked="false" data-i18n-attr="aria-label:n.sky,title:n.sky"><span class="sky__groove"><i></i></span></button>
       <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog" data-g data-solid="9" data-ink="btn" data-code="@click=&quot;styles.open()&quot;"><span data-i18n="style.btn">Стиль</span></button>
+      <button class="burger" id="menuOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-solid="9" data-i18n-attr="aria-label:m.open"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg></span></button>
     </div>
   </header>
 
+  <!-- ============ MENU of narrow windows: menu.js. The drop runs out over the whole screen, this lies in its amber ============ -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:m.open" hidden>
+    <div class="menu__bar"><a class="nav__logo" href="#top"><span class="nav__full" data-i18n="n.who">Шахриёр Аброров</span><span class="nav__short" aria-hidden="true">SHA</span></a><button class="menu__x" id="menuClose" type="button" data-i18n-attr="aria-label:m.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <nav class="menu__list" aria-label="Sections">
+      <a href="#projects" data-go data-row data-i18n="nav.projects">Проекты</a>
+      <a href="#app" data-go data-row>Kanatobi</a>
+      <a href="#about" data-go data-row data-i18n="nav.about">Обо мне</a>
+      <a href="#path" data-go data-row data-i18n="m.styles">Другие стили</a>
+      <a href="#contact" data-go data-row data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <button class="menu__tilt" id="menuTilt" type="button" role="switch" aria-checked="false" data-row hidden><span class="menu__sw"><b></b></span><span data-i18n="w.name">Окно за экраном</span></button>
+    <div class="menu__foot" data-row>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <button class="menu__snd snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5z"/><path class="snd__w" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="snd__x" d="M16 9.6l4.8 4.8M20.8 9.6 16 14.4"/></svg><span data-i18n="m.sound">Звук</span></button>
+    </div>
+  </div>
+
+  <!-- ============ THE SCREEN AS A WINDOW: window.js. The camera is asked for only here, and its picture never leaves the page ============ -->
+  <div class="winbox" id="winbox" role="dialog" aria-labelledby="winname" hidden>
+    <button class="winbox__x" id="winclose" type="button" data-i18n-attr="aria-label:w.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="winname" data-i18n="w.name">Окно за экраном</h2>
+    <p data-i18n="w.text">Камера видит, где твоя голова, и комната поворачивается за тобой, как за настоящим окном.</p>
+    <figure class="winbox__see"><canvas id="winview" width="160" height="120" aria-hidden="true"></canvas><figcaption data-i18n="w.px">Это всё, что видит страница</figcaption></figure>
+    <p class="winbox__safe" data-i18n="w.safe">Видео остаётся на этой странице: никуда не отправляется и не сохраняется.</p>
+    <p class="winbox__say" id="winsay" role="status" aria-live="polite"></p>
+    <button class="winbox__go" id="wingo" type="button"><span>Включить камеру</span></button>
+  </div>
+
   <main id="top">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="hero" aria-labelledby="name">
+    <section class="stop hero" id="hero" aria-labelledby="name">
       <h1 class="name" id="name" aria-label="Шахриёр Аброров"></h1>
       <div class="hero__foot">
         <div class="lead" data-ink="lead">
@@ -64,10 +94,87 @@
       </div>
       <p class="hint" id="hint" aria-hidden="true"><span data-i18n="n.hint">Потяни каплю</span></p>
     </section>
-  </main>
 
-  <script src="../../assets/vendor/gsap.min.js?v=47da594c"></script>
-  <script src="../../assets/vendor/lenis.min.js?v=79e3a064"></script>
+    <!-- ============ PROJECTS: xray.js builds a pair of slabs for each one from config.js ============ -->
+    <div id="work" hidden></div>
+
+    <!-- ============ KANATOBI: kana.js. The drop becomes a glass phone with a tiny lesson; the four signs fly into the wall ============ -->
+    <section class="stop app" id="app" aria-labelledby="appTitle">
+      <div class="app__words">
+        <h2 class="relief relief--app" id="appTitle" aria-label="Kanatobi"></h2>
+        <div class="app__say">
+          <p class="app__sub" data-i18n="app.sub">Изучай японский</p>
+          <p class="app__text" data-i18n="app.text">Моё приложение для изучения японского языка. Сейчас проходит закрытое тестирование в Google Play — открытый релиз уже близко.</p>
+          <div class="app__go"><a class="btn btn--dark" href="#" data-link="telegram" target="_blank" rel="noopener" data-g data-solid="14" data-tone="1" data-ink="btn" data-code=":href=&quot;links.telegram&quot;"><span data-i18n="app.cta">Узнать о релизе первым</span></a></div>
+        </div>
+      </div>
+      <div class="phone" id="phone" role="group" data-i18n-attr="aria-label:k.lesson">
+        <p class="phone__top" data-i18n="app.mock.lesson">Хирагана · урок 3</p>
+        <p class="phone__sign" lang="ja" aria-live="polite">か</p>
+        <p class="phone__ask">Как читается?</p>
+        <div class="phone__opts"></div>
+      </div>
+    </section>
+
+    <!-- ============ INSIDE THE AMBER: dive.js. The drop rolls up to the camera and swallows it; the portrait is kept in the resin, skills are bubbles of air ============ -->
+    <section class="stop inner about" id="about" aria-labelledby="aboutTitle">
+      <div class="about__words">
+        <h2 id="aboutTitle" data-i18n="about.title">Код, скорость <em>и амбиции.</em></h2>
+        <p class="about__lead" data-i18n="about.p1">Я — Шахриёр, Full Stack-разработчик и студент TSUE из Узбекистана. Делаю веб-приложения целиком: интерфейс, логику, работу с API и деплой.</p>
+        <p class="about__more" data-i18n="about.p2">Пишу на JavaScript (Vue, Three.js) и Python. Сейчас изучаю AI и машинное обучение и готовлю к релизу своё приложение Kanatobi.</p>
+        <dl class="facts">
+          <div><dt data-i18n="about.f.age">Возраст</dt><dd data-age>19 лет</dd></div>
+          <div><dt data-i18n="about.f.uni">Университет</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+          <div><dt>GitHub</dt><dd><a href="#" data-link="github" target="_blank" rel="noopener"><span data-repos>32</span> <span data-i18n="v.repos">публичных репозиториев</span></a></dd></div>
+        </dl>
+        <p class="about__life"><a href="../../life.html" data-i18n="pit.title">Вне кода: <em>F1, игры, аниме и жизнь.</em></a></p>
+        <p class="about__say" id="skillSay" aria-live="polite"></p>
+      </div>
+      <div class="me" id="me" role="img" data-i18n-attr="aria-label:v.me"></div>
+      <ul class="skills" id="skills" data-i18n-attr="aria-label:v.skills"></ul>
+    </section>
+
+    <!-- ============ THE THREAD: the same dive; other styles of this site are the bubbles on it, worlds.js fills the list ============ -->
+    <section class="stop inner path" id="path" aria-labelledby="pathTitle">
+      <h2 id="pathTitle" data-i18n="v.path">Этот сайт в других стилях</h2>
+      <ol id="worlds"></ol>
+    </section>
+
+    <!-- ============ OUT OF THE AMBER, THE LAST WALL: contact.js. The guest writes a name into the plaster, the drop is the button that sends the message ============ -->
+    <section class="stop contact" id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+      <form class="msg" id="msgForm" novalidate>
+        <label class="guest" for="fName">
+          <span class="guest__label" data-i18n="c.name">Напиши своё имя прямо на стене</span>
+          <span class="guest__line">
+            <span class="guest__cast" aria-hidden="true"></span>
+            <input id="fName" name="name" type="text" maxlength="32" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+            <i class="guest__caret" aria-hidden="true"></i>
+          </span>
+        </label>
+        <div class="msg__row">
+          <label class="groove" data-code="&lt;input name=&quot;contact&quot;&gt;"><span data-i18n="msg.reply">Telegram или почта для ответа</span><input id="fContact" name="contact" type="text" maxlength="120" required autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label>
+          <label class="groove" data-code="&lt;textarea name=&quot;message&quot;&gt;"><span data-i18n="msg.message">Сообщение</span><textarea id="fMessage" name="message" rows="3" maxlength="2000" required></textarea></label>
+          <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="send" type="submit"><span data-i18n="msg.send">Отправить</span></button>
+        </div>
+        <p class="msg__say" id="msgStatus" role="status" aria-live="polite"></p>
+      </form>
+      <footer class="end">
+        <p class="end__links">
+          <span class="end__mail"><a href="#" data-link="email" data-g data-ink="link">shahriyorabrorovtech@gmail.com</a><button type="button" data-copy-email data-g data-ink="link"><span data-i18n="contact.copy">Копировать</span></button></span>
+          <a href="#" data-link="telegram" target="_blank" rel="noopener" data-g data-ink="link">Telegram</a>
+          <a href="#" data-link="github" target="_blank" rel="noopener" data-g data-ink="link">GitHub</a>
+          <a href="#" data-link="instagram" target="_blank" rel="noopener" data-g data-ink="link">Instagram</a>
+        </p>
+        <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener" data-g data-solid="9"><span class="credit__in"><span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span><span class="credit__name">Abrorov Shahriyor</span><span class="credit__stripes"><i></i><i></i><i></i></span></span></a>
+        <p class="end__c">© <span data-year>2026</span> SHA · Portfolio</p>
+      </footer>
+    </section>
+  </main>
+  <!-- in flight mode the sections stand still and this empty block gives the page its scroll length -->
+  <div class="track" id="track" aria-hidden="true"></div>
+
   <script src="../../assets/js/config.js?v=2ec0955f"></script>
   <script src="../../assets/js/i18n.js?v=cd4bdd8a"></script>
   <script src="../../assets/js/github.js?v=5f28f1eb"></script>
@@ -75,10 +182,23 @@
   <script src="../../assets/js/kit.js?v=a67c2355"></script>
   <script src="../../assets/js/switch.js?v=98535c64"></script>
   <script src="code.js?v=1d4f67b1"></script>
-  <script src="shaders.js?v=75bbcb26"></script>
-  <script src="engine.js?v=1e43b001"></script>
-  <script src="drop.js?v=094db4e6"></script>
-  <script src="chime.js?v=1cb3443f"></script>
-  <script src="main.js?v=493637d3"></script>
+  <script src="shaders.js?v=29aeadc5"></script>
+  <script src="engine.js?v=364ba25d"></script>
+  <script src="ink.js?v=f8d5589c"></script>
+  <script src="inside-data.js?v=c12f43fa"></script>
+  <script src="insides.js?v=df8fd8f6"></script>
+  <script src="drop.js?v=4d60760b"></script>
+  <script src="flight.js?v=6c3c9201"></script>
+  <script src="shatter.js?v=efa3a8f8"></script>
+  <script src="chime.js?v=b5f76607"></script>
+  <script src="xray.js?v=7e5f4df7"></script>
+  <script src="kana.js?v=be7e1dfa"></script>
+  <script src="deep.js?v=dd7c192b"></script>
+  <script src="worlds.js?v=baee0f89"></script>
+  <script src="dive.js?v=411ab0f9"></script>
+  <script src="contact.js?v=8b76d5fc"></script>
+  <script src="window.js?v=6a019cf3"></script>
+  <script src="menu.js?v=461559d9"></script>
+  <script src="main.js?v=9ba4a9b1"></script>
 </body>
 </html>

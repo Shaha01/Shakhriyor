@@ -1,7 +1,8 @@
 /* ==========================================================
    НАСКВОЗЬ · page
    The page outside is quiet and white. A drop of amber glass lives on it, and through the glass
-   you see what everything is made of. This file: texts, layout, the inner drawing, day and night, intro, input.
+   you see what everything is made of. This file: the first wall with the name, its inner drawing, day and night, intro, input.
+   Scrolling flies the camera from wall to wall: flight.js. Projects: xray.js, Kanatobi: kana.js, inside the drop: dive.js, the wall of the guest: contact.js, the screen as a window: window.js, the menu of narrow windows: menu.js.
    Data: KIT (config.js, i18n.js). Rendering: engine.js + shaders.js. Movement of the glass: drop.js. Sound: chime.js.
    ========================================================== */
 (() => {
@@ -51,11 +52,14 @@
      Engine
      --------------------------------------------------------- */
   const chime = window.GLASS_CHIME || (() => {}), ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, back = (t, s = 1.4) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
-  const cv = { world: $("#world"), glass: $("#glass") }, h1 = $("#name"), hero = $("#hero"), hint = $("#hint"), dot = $("#dot"), grip = $("#grip"), sky = $("#sky");
-  const E = G.supported() ? G.create({ world: cv.world, glass: cv.glass, lite: !K.env.finePointer }) : null;
-  const flat = () => { html.classList.add("is-flat"); html.classList.remove("is-gl", "fx"); body.classList.remove("is-boot"); }; // plain page without 3D: everything stays readable and works
-  const S = E && E.S, drop = E && G.createDrop(E, onGlass);
+  const cv = { world: $("#world"), glass: $("#glass") }, h1 = $("#name"), hero = $("#hero"), hint = $("#hint"), dot = $("#dot"), grip = $("#grip"), sky = $("#sky"), track = $("#track");
+  const roomy = () => innerHeight >= 540; // too little height for a wall on one screen: the plain page scrolls instead
+  const E = G.supported() && !reduced && roomy() ? G.create({ world: cv.world, glass: cv.glass, lite: !K.env.finePointer }) : null;
+  const flat = () => { if (view && view.cam.on) view.stop(); if (E) menu.quit(); html.classList.add("is-flat"); html.classList.remove("is-gl", "is-fly", "fx"); body.classList.remove("is-boot"); track.style.height = ""; let at = null; if (flight) { const s = flight.stops[flight.state.near]; app.quit(); contact.quit(); work.quit(); at = dive.plain() || (flight.pos > 0.5 && s ? s.el : null); flight.awake = false; flight.undress(); } fitPlain(); if (flight) { if (at) at.scrollIntoView({ block: at.matches("li") ? "center" : "start" }); } }; // plain page without 3D: everything stays readable and works, and you stay where you are
+  const fitPlain = () => { setName(); work.fitAll(); contact.fit(); };
+  const S = E && E.S, drop = E && G.createDrop(E, onGlass), flight = E && G.createFlight(E, track, onFlight), W0 = E && E.wall("top"); // W0: the first wall, the one with the name
   let night = html.classList.contains("is-night"), ready = false, live = false, act = null, paused = false, time = 0; // live: the page may be used; act: a running scene (intro, change of the name)
+  let tall = 70, dig = 46; // how high the letters stand, how deep their moulds are
 
   /* ---------------------------------------------------------
      The name: rows and size, then its relief
@@ -73,104 +77,83 @@
     h1.style.left = ((innerWidth - (w + 4) * size / 100) / 2 + size * 0.004).toFixed(1) + "px";
   }
   let N = null, M = null;
-  const SKY = { x: 0, y: 0, r: 11, sky: true, wait: 0 };
+  const SKY = { key: "sky", x: 0, y: 0, r: 11, wait: 0 };
   const carve = () => { setName(); const m = G.measureName(h1); return G.buildName(m, 1800).then((n) => ({ m, n })); }; // the relief is worked out in a side thread, nothing on the page stops meanwhile
   function relief(d, wait) { // wait: seconds before the beads fall into their places (0 = they are already there)
-    M = d.m; N = d.n;
-    E.setName(N, { x: h1.offsetLeft, y: h1.offsetTop + hero.offsetTop });
-    S.Tmax = clamp(N.size * 0.235, 26, 78); S.dig = S.Tmax * 0.66;
-    drop.setDots([...N.dots.map((d, i) => ({ x: d.x, y: d.y, r: d.r * 1.02, wait: wait ? wait + i * 0.13 : 0 })), { ...SKY, wait: live ? 0 : wait || 0 }]); skyBead();
+    M = d.m; N = d.n; tall = clamp(N.size * 0.235, 26, 78); dig = tall * 0.66;
+    E.setName(W0, N, { x: h1.offsetLeft, y: h1.offsetTop });
+    drop.setDots(W0, N.dots.map((d, i) => ({ x: d.x, y: d.y, r: d.r * 1.02, wait: wait ? wait + i * 0.13 : 0 }))); drop.setDots(null, [{ ...SKY, wait: live ? 0 : wait || 0 }]); skyBead();
   }
-  const level = (v) => { S.heights.fill(v); S.T = Math.max(v, 0.01); };
+  const level = (v) => { W0.heights.fill(v); W0.T = Math.max(v, 0.01); };
 
   /* ---------------------------------------------------------
      The inner drawing: what every element looks like from inside.
      Red channel: code, green: lines, labels and tags, blue: labels that turn dark on a flooded plate.
      --------------------------------------------------------- */
-  const inkCv = document.createElement("canvas"), ink = inkCv.getContext("2d");
-  const KEYWORD = /^(const|let|return|await|async|function|if|else|for|import|export|from|def|with|as|new|in|class|template|script|div|span|button|header|nav|uniform|vec[234]|float|int|name|run|uses|on|jobs|steps|display|position|transform|overflow|background|transition|border)$/;
-  function tint(src) { // one brightness per character: names, keywords, strings, signs
-    const out = new Uint8Array(src.length), re = /("[^"]*"|'[^']*'|#[0-9a-f]{3,8}\b|\b[\d.]+\b|[A-Za-z_$][\w$-]*|\s+|.)/g; let m;
-    while ((m = re.exec(src))) { const w = m[0], v = /^["'#\d]/.test(w) ? 214 : KEYWORD.test(w) ? 255 : /^[A-Za-z_$]/.test(w) ? 150 : 96; out.fill(v, m.index, m.index + w.length); }
-    return out;
-  }
-  function flow(src, x, y, w, h, fs) { // fills a box with running code on a strict character grid
-    src = src.replace(/\s+/g, " "); const c = ink; c.font = `500 ${fs}px "JetBrains Mono", monospace`; const cw = c.measureText("0").width, n = Math.ceil(w / cw), lh = fs * 1.36, T = tint(src);
-    for (let yy = y + fs, k = 0; yy < y + h + lh; yy += lh) for (let i = 0; i < n;) { const v = T[k]; let j = i, s = ""; while (j < n && T[k] === v) { s += src[k]; k = (k + 1) % src.length; j++; if (k === 0) break; } c.fillStyle = `rgb(${v},0,0)`; c.fillText(s, x + i * cw, yy); i = j; }
-  }
-  function tag(t, x, y, fs) { const c = ink; c.font = `600 ${fs}px "JetBrains Mono", monospace`; const w = c.measureText(t).width + fs * 1.1, h = fs * 1.72; c.fillStyle = "rgb(0,255,0)"; c.beginPath(); c.roundRect(x, y - h, w, h, 4); c.fill(); c.fillStyle = "#000"; c.fillText(t, x + fs * 0.55, y - fs * 0.52); return w; }
-  function callout(t, x, y, fs) { const c = ink, up = fs * 2.2; c.font = `500 ${fs}px "JetBrains Mono", monospace`; const w = c.measureText(t).width; c.strokeStyle = c.fillStyle = "rgb(0,235,0)"; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x, y - up); c.lineTo(x - fs * 0.6, y - up); c.stroke(); c.fillText(t, x - fs * 0.95 - w, y - up + fs * 0.34); }
-  const outline = (x, y, w, h, r, v = 230) => { ink.strokeStyle = `rgb(0,${v},0)`; ink.lineWidth = 1.4; ink.beginPath(); ink.roundRect(x, y, w, h, r); ink.stroke(); };
-  function paragraph(t, x, y, w, lh, max) { const c = ink; let l = "", n = 1; for (const k of t.split(" ")) { if (l && c.measureText(l + " " + k).width > w) { c.fillText(l, x, y); y += lh; l = "  " + k; if (++n > max) return; } else l = l ? l + " " + k : k; } c.fillText(l, x, y); }
+  const inkCv = document.createElement("canvas"), ink = inkCv.getContext("2d"), pen = G.pen(ink), { tag, callout, outline, paragraph } = pen;
 
   function drawInk() {
     const W = innerWidth, H = hero.offsetHeight, k = Math.min(W < 800 ? 3 : 2.2, 4096 / Math.max(W, H)), c = ink;
     inkCv.width = Math.round(W * k); inkCv.height = Math.round(H * k); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.textBaseline = "alphabetic"; c.globalCompositeOperation = "lighter";
-    const g = parseFloat(getComputedStyle(hero.querySelector(".hero__foot")).left) || 24, sc = scrollY, off = { x: h1.offsetLeft, y: h1.offsetTop };
+    const g = parseFloat(getComputedStyle(hero.querySelector(".hero__foot")).left) || 24, off = { x: h1.offsetLeft, y: h1.offsetTop };
     /* the grid the page is built on */
-    c.lineWidth = 1; c.strokeStyle = "rgb(0,64,0)"; c.beginPath(); const q = Math.max(24, Math.round(W / 36)); for (let x = g % q; x < W; x += q) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = 0; y < H; y += q) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke();
+    pen.grid(W, H, Math.max(24, Math.round(W / 36)), g);
     /* letters full of code */
     const keys = LAYERS[N.letters.length] || LAYERS[9], fs = clamp(N.size * 0.036, 6.5, 12.5);
     const lines = (y) => { c.setLineDash([7, 6]); c.strokeStyle = "rgb(0,140,0)"; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); c.setLineDash([]); };
     [...new Set(N.letters.map((l) => l.row))].forEach((y) => { lines(off.y + y); lines(off.y + y - N.size * 0.52); lines(off.y + y - N.size * 0.7); });
-    c.globalCompositeOperation = "source-over"; c.font = M.font; c.fillStyle = c.strokeStyle = "#000"; c.lineWidth = 5; c.lineJoin = "round"; M.letters.forEach((l) => { c.fillText(l.ch, off.x + l.x, off.y + l.y); c.strokeText(l.ch, off.x + l.x, off.y + l.y); }); c.globalCompositeOperation = "lighter"; // nothing but code inside the letters
-    N.letters.forEach((l, i) => {
-      const key = keys[i % keys.length], src = key === "glsl" ? E.glassSource.slice(E.glassSource.indexOf("void main(){\n  vec2 s")) : key === "html" ? $("#nav").outerHTML : window.GLASS_CODE[key].code;
-      flow(src, off.x + l.x0 - 2, off.y + l.y0 - 2, l.x1 - l.x0 + 4, l.y1 - l.y0 + 4, fs);
-    });
+    pen.letters(M, N, off.x, off.y, (i) => { const key = keys[i % keys.length]; return key === "glsl" ? E.glassSource.slice(E.glassSource.indexOf("void main(){\n  vec2 s")) : key === "html" ? $("#nav").outerHTML : window.GLASS_CODE[key].code; }, fs);
     c.globalCompositeOperation = "source-over";
     N.letters.forEach((l, i) => { const key = keys[i % keys.length], t = key === "glsl" ? "GLSL" : key === "html" ? "HTML" : window.GLASS_CODE[key].tag; callout(t, off.x + l.x1 - 1, off.y + l.y0, clamp(fs * 1.18, 8, 15)); });
     /* everything else: labels, links, handlers */
-    const F = (el) => { const s = getComputedStyle(el); return `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; };
-    $$("[data-ink]").forEach((el) => {
-      const r = el.getBoundingClientRect(); if (!r.width) return; const fixed = !!el.closest(".nav"), x = r.left, y = r.top + (fixed ? 0 : sc), kind = el.dataset.ink, code = (t, X, Y, s = 9.5) => { c.font = `500 ${s}px "JetBrains Mono", monospace`; c.fillStyle = "rgb(235,0,0)"; c.fillText(t, X, Y); };
-      if (kind === "lead") {
-        const s = clamp(r.width / 46, 9.5, 13); outline(x - 12, y - 14, r.width + 24, r.height + 26, 6); tag("<p data-i18n=\"n.lead\">", x - 12, y - 14, s * 0.92); c.fillStyle = "rgb(255,0,0)"; c.font = `500 ${s}px "JetBrains Mono", monospace`;
-        const L = ["ru", "en", "uz"]; paragraph(L.map((l) => `${l}: "${leadOf(l)}",`).join(" "), x, y + s, r.width, s * 1.5, Math.floor((r.height + 8) / (s * 1.5))); return;
-      }
-      if (kind === "icon") { outline(x + 4, y + 4, r.width - 8, r.height - 8, 6); code("SFX", x + r.width / 2 - 8.5, y + r.height / 2 + 3.4); return; }
-      const t = (kind === "logo" ? [...el.children].find((k) => k.offsetWidth) || el : el).textContent.trim(), cs = getComputedStyle(el), pad = parseFloat(cs.paddingLeft) || 0, fz = parseFloat(cs.fontSize); c.fillStyle = "rgb(0,255,0)"; c.font = F(el); c.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing; c.fillStyle = "rgb(0,255,255)";
-      const tw = c.measureText(t).width, up = kind === "btn" ? fz * 0.10 : 0; c.fillText(t, kind === "logo" ? x : x + (r.width - tw) / 2, y + r.height / 2 + fz * 0.35 - up); c.letterSpacing = "0px";
-      if (kind === "btn") { outline(x + 3, y + 3, r.width - 6, r.height - 6, (r.height - 6) / 2); c.font = "500 9px \"JetBrains Mono\", monospace"; const w = c.measureText(el.dataset.code).width; if (r.height > 50) code(el.dataset.code, x + (r.width - w) / 2, y + r.height - 9.5, 9); }
-      else if (kind === "link") { outline(x, y, r.width, r.height, 6, 150); code("<a>", x + 4, y - 3, 8.5); }
-      else if (kind === "logo") outline(x - 8, y, r.width + 16, r.height, 6, 150);
-      void pad;
+    $$(".nav [data-ink], .hero [data-ink]").forEach((el) => {
+      if (el.dataset.ink !== "lead") return pen.label(el, el.dataset.ink); const r = el.getBoundingClientRect(), x = r.left, y = r.top, s = clamp(r.width / 46, 9.5, 13); if (!r.width) return;
+      outline(x - 12, y - 14, r.width + 24, r.height + 26, 6); tag("<p data-i18n=\"n.lead\">", x - 12, y - 14, s * 0.92); c.fillStyle = "rgb(255,0,0)"; c.font = G.mono(s); paragraph(["ru", "en", "uz"].map((l) => `${l}: "${leadOf(l)}",`).join(" "), x, y + s, r.width, s * 1.5, Math.floor((r.height + 8) / (s * 1.5)));
     });
-    E.setInk(inkCv, { x: 0, y: hero.offsetTop, w: W, h: H });
+    E.setInk(W0, inkCv, { x: 0, y: 0, w: W, h: H });
   }
   const leadOf = (l) => ({ ru: "Full Stack-разработчик. Снаружи виден интерфейс, внутри я построил всё остальное.", en: "Full Stack developer. Outside you see the interface, inside I built everything else.", uz: "Full Stack dasturchi. Tashqarida interfeys ko'rinadi, ichidagi qolgan hammasini ham o'zim quraman." })[l];
 
   /* ---------------------------------------------------------
      Layout
      --------------------------------------------------------- */
-  let solids = [], lastW = 0, lastH = 0, footTop = 1e4;
+  let solids = [], lastW = 0, lastH = 0, footTop = 1e4, holeR = 200;
   const fit = () => { lastW = innerWidth; lastH = innerHeight; E.resize(lastW, cv.world.clientHeight || lastH); };
   let job = 0;
-  function layout(wait) { const my = ++job; return carve().then((d) => { if (my === job) apply(d, wait); }); } // only the newest one counts
+  function layout(wait) { const my = ++job; flight.undress(); return carve().then((d) => { if (my === job) apply(d, wait); }); } // only the newest one counts
   function apply(d, wait) {
-    const w = S.W, h = S.H; fit(); if (ready && (w !== S.W || h !== S.H)) drop.stretch(S.W / w, S.H / h); S.scroll = scrollY; nameMid = h1.offsetTop + h1.offsetHeight * 0.52; footTop = $(".hero__foot").getBoundingClientRect().top + scrollY; low = $(".ctas").getBoundingClientRect().top + scrollY - S.R * 1.34; relief(d, wait || 0); if (!act) level(S.Tmax); solids = $$("[data-solid]").map((el) => ({ el, z: 0, y: +el.dataset.solid, h: +el.dataset.solid, up: live ? 1 : 0, tone: +(el.dataset.tone || 0), fixed: !!el.closest(".nav") })); drawInk();
-    drop.path = homePath; drop.chase = (x, y) => y > 92 && y < hero.offsetHeight * 0.80 - scrollY;
+    const w = S.W, h = S.H; flight.undress(); fit(); if (ready && (w !== S.W || h !== S.H)) drop.stretch(S.W / w, S.H / h);
+    nameMid = h1.offsetTop + h1.offsetHeight * 0.52; footTop = $(".hero__foot").getBoundingClientRect().top; low = $(".ctas").getBoundingClientRect().top - S.R0 * 1.34; relief(d, wait || 0); if (!act) level(tall);
+    const [x0, y0, x1, y1] = N.box; first.door = { x: W0.at.x + (x0 + x1) / 2, y: W0.at.y + (y0 + y1) / 2 }; holeR = Math.min(S.W * 0.36, hero.offsetHeight * 0.27); Object.assign(W0.hole, first.door);
+    solids = []; collect($("#nav"), null); collect(hero, W0); work.layout(collect); app.layout(collect); dive.layout(); contact.layout(collect); drawInk(); menu.resize(); flight.measure(); if (ready) flight.sync();
   }
   let nameMid = 0, low = 1e4; // middle of the name; the lowest place where the drop does not cover the buttons
-  function homePath(t) { const w = S.W; return { x: w * (0.5 + (narrow() ? 0.20 : 0.27) * Math.sin(t * 0.21 + 0.9)), y: Math.min(nameMid + S.H * 0.075 * Math.sin(t * 0.37 + 0.4), E.onPlane(0, low, drop.m.z).y) - S.scroll, k: 1.5, c: 1.9 }; }
+  function homePath(t) { const w = S.W; return { x: w * (0.5 + (narrow() ? 0.20 : 0.27) * Math.sin(t * 0.21 + 0.9)), y: Math.min(nameMid + S.H * 0.075 * Math.sin(t * 0.37 + 0.4), E.onPlane(0, low, drop.m.z).y), k: 1.5, c: 1.9 }; }
 
-  /* raised buttons: sizes for the engine, and the label follows the lid of the block */
+  /* the first stop. Leaving it, the drop burns a hole into the wall, right through the letters */
+  const first = E && flight.add({ id: "top", el: hero, wall: W0, dwell: 0.16, size: 1, door: { x: 0, y: 0 }, lift: () => W0.T, path: homePath, chase: (x, y) => y > 92 && y < hero.offsetHeight * 0.80,
+    open(o, t) { const h = W0.hole; h.r = t > 0 ? holeR * smooth(0.07, 0.36, t) : 0; h.heat = smooth(0.03, 0.12, t) * (1 - 0.35 * smooth(0.34, 0.6, t)); } });
+  const glassy = E && G.createShatter(E, drop, (n, v, x) => chime(n, v, x / S.W)); if (E) drop.breaker = (m, ux, uy, v) => { glassy.burst(m, ux, uy, v); quake = 1; };
+  const work = G.createProjects({ E, drop, flight, host: $("#work"), chime, narrow, state: () => ({ time, live, night }) });
+  const app = G.createKana({ E, drop, flight, chime, narrow }), dive = G.createDive({ E, drop, flight, chime, narrow, app }), contact = G.createContact({ E, drop, flight, chime, narrow, dive }), view = E && G.createWindow({ E, chime }), menu = G.createMenu({ E, drop, flight, view, work, chime }); // view: the eye of the visitor, by the tilt of a phone or by a camera
+
+  /* raised buttons: sizes for the engine, and the label follows the lid of the block. Their places are measured once, at rest */
   let over = null, pressed = null;
+  function collect(root, wall) { $$("[data-solid]", root).forEach((el) => { const r = el.getBoundingClientRect(); if (r.width) solids.push({ el, wall, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, z: 0, lift: +el.dataset.solid, top: +el.dataset.solid, up: live ? 1 : 0, tone: +(el.dataset.tone || 0) }); }); }
   function placeSolids(dt) {
-    const out = []; if (!live) { S.solids = out; return; }
+    S.hud.length = 0; for (const w of S.walls) w.solids.length = 0; if (!live || dive.worlds.leaving) return;
     for (const s of solids) {
-      const r = s.el.getBoundingClientRect(); if (!r.width || r.bottom < -80 || r.top > S.H + 80) continue;
+      const far = s.wall ? s.wall.h : S.camZ; if (s.wall && (!s.wall.on || far > S.camZ * 4 || far < S.camZ * 0.1)) continue;
       if (s.up < 1) s.up = Math.min(1, s.up + dt / 0.85); const g = s.up < 1 ? spring(s.up) : 1, wide = s.up < 1 ? 1 - Math.pow(1 - clamp(s.up * 2.1), 4) : 1; // after the intro: a dot on the page grows into a pill and stands up
-      const want = pressed === s.el ? s.h * 0.34 : s.h; s.y += (want - s.y) * (1 - Math.exp(-dt * 26)); s.z = Math.max(0.3, s.y * g);
-      const x = r.left + r.width / 2, y = r.top + r.height / 2, k = s.z / S.camZ / (1 - s.z / S.camZ); s.el.style.setProperty("--px", ((x - S.camX) * k).toFixed(2) + "px"); s.el.style.setProperty("--py", ((y - S.camY) * k).toFixed(2) + "px");
+      const want = pressed === s.el ? s.top * 0.34 : s.top; s.lift += (want - s.lift) * (1 - Math.exp(-dt * 26)); s.z = Math.max(0.3, s.lift * g);
+      const k = s.z / Math.max(far - s.z, 1); s.el.style.setProperty("--px", ((s.x - S.camX) * k).toFixed(2) + "px"); s.el.style.setProperty("--py", ((s.y - S.camY) * k).toFixed(2) + "px");
       if (s.shown !== s.up) { s.shown = s.up; s.el.style.setProperty("--up", smooth(0.22, 0.6, s.up).toFixed(3)); }
-      const h = r.height * Math.min(1, wide * 1.6), w = Math.max(h, r.width * wide); out.push({ x, y, w, h, c: h / 2, z: s.z, tone: s.tone });
+      const h = s.h * Math.min(1, wide * 1.6), w = Math.max(h, s.w * wide); (s.wall ? s.wall.solids : S.hud).push({ x: s.x, y: s.y, w, h, c: h / 2, z: s.z, tone: s.tone });
     }
-    S.solids = out;
   }
   function hoverTarget() {
-    if (!over || !over.isConnected) return null; const r = over.getBoundingClientRect(), s = solids.find((q) => q.el === over); if (!r.width) return null;
-    return { t: { rect: r, px: +over.dataset.pad || (s ? 5 : 3), py: s ? 5 : 1, c: s ? 99 : 12, hz: s ? 8 : 6 }, z: s ? s.z : 0 };
+    if (!over || !over.isConnected || (S.inside && !over.closest("#nav"))) return null; const r = over.getBoundingClientRect(), s = solids.find((q) => q.el === over); if (!r.width) return null;
+    return { t: { rect: r, px: +over.dataset.pad || (s ? 5 : 3), py: s ? 5 : 1, c: s ? 99 : 12, hz: s ? 8 : 6, hud: !!over.closest("#nav") }, z: s ? s.z : 0 };
   }
 
   /* ---------------------------------------------------------
@@ -184,7 +167,7 @@
     if (!ready) return setSky(night ? 1 : 0);
     const from = nightT, to = night ? 1 : 0, t0 = time, len = (reduced ? 0.4 : 2.0) * Math.max(0.35, Math.abs(to - from)); turning = (t) => { const k = clamp((t - t0) / len); setSky(mix(from, to, k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)); if (k >= 1) turning = null; };
   }
-  function skyBead() { const d = drop && drop.dots().find((q) => q.sky); if (!d) return; const r = sky.getBoundingClientRect(); d.ax = r.left + r.width / 2 - 14 + nightT * 28 - S.nameAt.x; d.ay = r.top + r.height / 2 - S.nameAt.y + S.scroll; }
+  function skyBead() { const d = drop && drop.dots().find((q) => q.key === "sky"); if (!d) return; const r = sky.getBoundingClientRect(); d.ax = r.left + r.width / 2 - 14 + nightT * 28; d.ay = dive.worlds && dive.worlds.leaving ? -60 : r.top + r.height / 2; }
   sky.addEventListener("click", toggleSky);
 
   /* ---------------------------------------------------------
@@ -193,21 +176,21 @@
      --------------------------------------------------------- */
   const spring = (t) => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.exp(-6.2 * t) * Math.cos(9.4 * t); // lands with one soft bounce
   function reveal() { body.classList.remove("is-boot"); live = true; html.classList.toggle("fx", K.env.finePointer); }
-  function finish() { act = null; E.rush(false); S.melt.on = 0; level(S.Tmax); drop.path = homePath; drop.still = false; session.set("glassIntro", "1"); setTimeout(showHint, 900); }
+  function finish() { act = null; E.rush(false); S.melt.on = 0; level(tall); drop.path = lead; drop.still = false; wake(); session.set("glassIntro", "1"); setTimeout(showHint, 900); }
 
   function intro() {
-    drop.clear(); const L = N.letters, n = L.length, total = L.reduce((q, l) => q + l.area, 0), mid = (n - 1) / 2, x = S.W * 0.5, y = S.nameAt.y + L.reduce((q, l) => q + l.cy, 0) / n - S.scroll, order = L.map((l, i) => Math.abs(i - mid)), far = N.size * 0.13;
+    drop.clear(); const L = N.letters, n = L.length, total = L.reduce((q, l) => q + l.area, 0), mid = (n - 1) / 2, x = S.W * 0.5, y = W0.at.y + L.reduce((q, l) => q + l.cy, 0) / n, order = L.map((l, i) => Math.abs(i - mid)), far = N.size * 0.13;
     const POUR = [0.30, 1.62], gone = (i) => 1.74 + order[i] * 0.075, up = (i) => gone(i) + 0.30, end = 1.74 + mid * 0.075 + 0.30 + 0.95; let t = 0, prev = time, speed = 1, brewed = false, shown = false, poured = false; const rung = new Set();
-    drop.path = () => ({ x, y, k: 9, c: 5 }); drop.still = true; S.melt.on = 1; S.melt.far = far; S.melt.drain.fill(0);
+    drop.path = () => ({ x, y, k: 9, c: 5 }); drop.still = true; S.melt.on = 1; S.melt.wall = W0; S.melt.far = far; S.melt.drain.fill(0);
     act = (now) => {
       t += (now - prev) * speed; prev = now; const m = S.melt, pour = clamp((t - POUR[0]) / (POUR[1] - POUR[0]));
       if (!poured && t > POUR[0]) { poured = true; chime("pour"); }
-      m.bottom = -S.dig; m.front = -40 + (N.maxWay + 90) * (pour < 0.5 ? 2 * pour * pour : 1 - Math.pow(-2 * pour + 2, 2) / 2); m.top = mix(-S.dig * 0.50, 2.5, smooth(0.45, 1.75, t));
+      m.bottom = -dig; m.front = -40 + (N.maxWay + 90) * (pour < 0.5 ? 2 * pour * pour : 1 - Math.pow(-2 * pour + 2, 2) / 2); m.top = mix(-dig * 0.50, 2.5, smooth(0.45, 1.75, t));
       let top = 0; for (let i = 0; i < n; i++) {
-        const carve = smooth(0, 0.42, t - i * 0.028), k = clamp((t - up(i)) / 0.95); m.drain[i] = far * 1.25 * Math.pow(clamp((t - gone(i)) / 0.44), 1.5); S.heights[i] = k > 0 ? mix(-S.dig, S.Tmax, spring(k)) : -S.dig * carve; top = Math.max(top, S.heights[i]);
+        const carve = smooth(0, 0.42, t - i * 0.028), k = clamp((t - up(i)) / 0.95); m.drain[i] = far * 1.25 * Math.pow(clamp((t - gone(i)) / 0.44), 1.5); W0.heights[i] = k > 0 ? mix(-dig, tall, spring(k)) : -dig * carve; top = Math.max(top, W0.heights[i]);
         if (k > 0.12 && !rung.has(i)) { rung.add(i); chime("rise", i, L[i].cx / S.W); }
       }
-      S.T = Math.max(top, 0.01); if (!brewed && t > gone(Math.floor(mid)) - 0.02) { brewed = true; drop.brew(L.map((l, i) => ({ x: S.nameAt.x + l.cx, y: S.nameAt.y + l.cy - S.scroll, z: -6, share: l.area / total, t: (gone(i) - t) / speed + 0.10 })), x, y); }
+      W0.T = Math.max(top, 0.01); if (!brewed && t > gone(Math.floor(mid)) - 0.02) { brewed = true; drop.brew(L.map((l, i) => ({ x: W0.at.x + l.cx, y: W0.at.y + l.cy, z: -6, share: l.area / total, t: (gone(i) - t) / speed + 0.10 })), x, y); }
       S.pour = 1 - smooth(1.78, 2.25, t); E.rush(t > 1.7 && t < 3.0); if (t > gone(n - 1) + 0.5) m.on = 0; if (!shown && t > 2.55) { shown = true; reveal(); }
       if (t > end) finish();
     };
@@ -215,41 +198,57 @@
   }
   function shortIntro() { // coming back in the same visit: the letters grow, the drop falls in
     const n = N.letters.length, t0 = time, rung = new Set(); drop.m.z = 900; reveal(); chime("shed", 0.5);
-    act = (now) => { let top = 0; for (let i = 0; i < n; i++) { const k = clamp((now - t0 - 0.05 - i * 0.045) / 0.9); S.heights[i] = S.Tmax * spring(k); top = Math.max(top, S.heights[i]); if (k > 0.12 && !rung.has(i)) { rung.add(i); chime("rise", i, N.letters[i].cx / S.W); } } S.T = Math.max(top, 0.01); if (now - t0 > 0.95 + n * 0.045) finish(); };
+    act = (now) => { let top = 0; for (let i = 0; i < n; i++) { const k = clamp((now - t0 - 0.05 - i * 0.045) / 0.9); W0.heights[i] = tall * spring(k); top = Math.max(top, W0.heights[i]); if (k > 0.12 && !rung.has(i)) { rung.add(i); chime("rise", i, N.letters[i].cx / S.W); } } W0.T = Math.max(top, 0.01); if (now - t0 > 0.95 + n * 0.045) finish(); };
   }
+  const texts = () => { if (view) view.texts(); menu.texts(); work.texts(); app.texts(); dive.texts(); contact.texts(); };
   function rename() { // other language: the old letters sink, the new ones rise
-    if (!ready) return setName(); if (reduced || act) { layout(); return; }
-    let t0 = time, next = null, half = false; const h0 = S.Tmax; job++; carve().then((d) => { next = d; });
+    texts(); if (!ready) return fitPlain(); if (act || flight.pos > 0.01) { layout(); return; }
+    let t0 = time, next = null, half = false; const h0 = tall; job++; carve().then((d) => { next = d; });
     act = (now) => {
       let t = now - t0; if (!half) { const k = smooth(0, 0.24, t); level(h0 * (1 - k)); if (k < 1 || !next) return; half = true; t0 = now - 0.24; t = 0.24; apply(next, 0.42); level(0.01); return; }
-      const n = N.letters.length; let top = 0; for (let i = 0; i < n; i++) { S.heights[i] = S.Tmax * spring(clamp((t - 0.26 - i * 0.035) / 0.85)); top = Math.max(top, S.heights[i]); } S.T = Math.max(top, 0.01); if (t > 1.15 + n * 0.035) { act = null; level(S.Tmax); }
+      const n = N.letters.length; let top = 0; for (let i = 0; i < n; i++) { W0.heights[i] = tall * spring(clamp((t - 0.26 - i * 0.035) / 0.85)); top = Math.max(top, W0.heights[i]); } W0.T = Math.max(top, 0.01); if (t > 1.15 + n * 0.035) { act = null; level(tall); }
     };
   }
 
   /* ---------------------------------------------------------
      Frame
      --------------------------------------------------------- */
-  let last = 0;
+  let last = 0, sunX = -1.0, sunY = -0.86, quake = 0, cracked = 0;
   function tick(now) { requestAnimationFrame(tick); const raw = now - last; last = now; if (ready && !paused && !document.hidden && !window.NASKVOZ.hold) frame(raw); }
   function frame(raw) {
-    const dt = Math.min(0.045, Math.max(0.001, raw / 1000)), P = drop.ptr; time += dt; S.time = time; S.scroll = scrollY;
-    const px = P.mouse ? (P.x / S.W - 0.5) * 2 : Math.sin(time * 0.31) * 0.5, py = P.mouse ? (P.y / S.H - 0.5) * 2 : Math.cos(time * 0.24) * 0.4, e = 1 - Math.exp(-dt * 3.2), sway = reduced ? 0 : 1;
-    S.mx += (clamp(px, -1, 1) - S.mx) * e; S.my += (clamp(py, -1, 1) - S.my) * e; S.camX = S.W * (0.5 + 0.34 * S.mx * sway); S.camY = S.H * (0.5 + 0.40 * S.my * sway);
-    if (turning) turning(time); if (act) act(time); placeSolids(dt); skyBead();
-    const h = hoverTarget(); P.over = over; drop.update(dt, time, h && h.t, h ? h.z : 0); S.lamp = clamp(drop.m.grow * 1.1); S.hot += ((drop.busy() ? 0.10 : 0) - S.hot) * (1 - Math.exp(-dt * 9));
+    const dt = Math.min(0.045, Math.max(0.001, raw / 1000)), P = drop.ptr, v = view.step(dt), hand = 1 - v.k * (P.mouse ? 1 : 0.75); time += dt; S.time = time; S.camZ = S.camZ0 * mix(1, v.near, v.k); // hand: how much the mouse still leads the eye
+    const f = flight.step(dt), a = flight.stops[f.i], b = flight.stops[f.i + 1] || a;
+    const px = P.mouse ? (P.x / S.W - 0.5) * 2 : Math.sin(time * 0.31) * 0.5, py = P.mouse ? (P.y / S.H - 0.5) * 2 : Math.cos(time * 0.24) * 0.4, e = 1 - Math.exp(-dt * 3.2);
+    S.mx += (clamp(px, -1, 1) - S.mx) * e; S.my += (clamp(py, -1, 1) - S.my) * e; const eye = flight.aim({ x: S.W * (0.5 + 0.34 * S.mx * hand + v.x * v.k), y: S.H * (0.5 + 0.40 * S.my * hand) + S.W * v.y * v.k }), lx = mix(S.mx, clamp(v.x * 2.4, -1.2, 1.2), v.k), ly = mix(S.my, clamp(v.y * 2.4, -1.2, 1.2), v.k); S.camX = eye.x; S.camY = eye.y;
+    if (quake > 0.01) { quake *= Math.exp(-dt * 7.5); S.camX += Math.sin(time * 83) * quake * 17; S.camY += Math.sin(time * 71 + 1) * quake * 12; } else quake = 0;
+    if (S.level < 3) { const k = 1 - Math.exp(-dt * 1.7); sunX += (-1.0 + 0.24 * lx - sunX) * k; sunY += (-0.86 + 0.17 * ly - sunY) * k; if (Math.abs(sunX - S.sun[0]) + Math.abs(sunY - S.sun[1]) > 0.008) S.sun = [sunX, sunY]; } // the light moves a little with the visitor, and all shadows with it
+    if (turning) turning(time); if (act) act(time); S.lift = mix(a.lift(), b.lift(), smooth(0.25, 0.8, f.t)); S.R = S.R0 * mix(a.size, b.size, smooth(0.08, 0.5, f.t)); S.wide = smooth(0.1, 0.7, flight.pos); work.step(dt, time, f); app.step(dt, time); dive.step(dt, time); contact.step(dt, time); menu.step(dt); placeSolids(dt); skyBead();
+    const h = f.rest ? hoverTarget() : null; P.over = over; drop.update(dt, time, h && h.t, h ? h.z : 0);
+    const tn = drop.tense; if (tn > 0.5 && !glassy.on) chime("crack", 0.4, drop.m.x / S.W); glassy.crack(tn > 0.5 ? (tn - 0.5) * 2 : 0, drop.m); if (tn > 0.5 && tn > cracked + 0.09) { cracked = tn; chime("crack", tn, drop.m.x / S.W); } if (tn < 0.5) cracked = 0.5; glassy.step(dt, !f.rest);
+    S.lamp = clamp(drop.m.grow * 1.1); S.hot += ((drop.busy() ? 0.10 + 0.32 * tn : 0) - S.hot) * (1 - Math.exp(-dt * 9));
     if (P.mouse) { dot.style.transform = `translate(${P.x}px,${P.y}px)`; dot.classList.toggle("is-hold", live && !over && !!drop.hit(P.x, P.y)); dot.classList.toggle("is-in", live && !!over); }
-    if (html.classList.contains("is-touch")) { const p = E.onScreen(drop.m.x, drop.m.y, drop.m.z), d = drop.m.r * p.k * 1.7; grip.style.transform = `translate(${p.x - 5}px,${p.y - 5}px) scale(${(d / 10).toFixed(2)})`; }
-    followHint(); E.draw(); if (!turning) E.pace(raw, !!act);
+    if (html.classList.contains("is-touch")) { const p = E.onScreen(drop.m.x, drop.m.y, drop.m.z), d = S.inside || S.orb || S.phone ? 0 : drop.m.r * p.k * 1.7; grip.style.transform = `translate(${p.x - 5}px,${p.y - 5}px) scale(${(d / 10).toFixed(2)})`; } /* no drop to take, no handle in the way of the finger */
+    followHint(); flight.dress(); E.draw(); if (!turning && !S.shards && !S.cover) E.pace(raw, !!act);
   }
+
+  /* where the drop wants to be: around its stop, and in flight ahead of the camera, through the opening first */
+  function lead(t) {
+    const f = flight.state, a = flight.stops[f.i], q = a.path(t); if (!f.t) return q; const b = flight.stops[f.i + 1] || a; if (b.arc) return b.arc(f.t); const r = b.path(t), w = smooth(0, 0.16, f.t), v = smooth(0.56, 0.92, f.t);
+    return { x: mix(mix(q.x, a.door.x, w), r.x, v), y: mix(mix(q.y, a.door.y, w), r.y, v), z: -S.camZ * 0.34 * smooth(0.16, 0.44, f.t) * (1 - smooth(0.52, 0.94, f.t)), k: 64, c: 15, top: 3e4 };
+  }
+  let woken = false; function wake() { if (woken) return; if (html.classList.contains("is-flat") || !E.more || E.warm() || dive.warm()) return setTimeout(wake, 50); woken = flight.awake = true; work.load(); dive.load(); } // the flight begins when the intro is over and the hall behind the wall is built
+  function onFlight(name, i, x) { if (name === "arrive" && over && !over.closest("#nav") && !flight.stops[i].el.contains(over)) over = null; if (name === "arrive" || name === "leave") { work.on(name, i, x); app.on(name, i, x); contact.on(name, i, x); } if (name === "leave") { over = null; chime("fly", x > 0 ? 1 : 0); } if (name === "turn") { mark(i); grip.style.touchAction = i ? "pan-y" : "none"; } } // further down a finger that moves up or down always scrolls, sideways it takes the drop
+  if (E) drop.chase = (x, y) => { const s = flight.stops[flight.state.i]; return flight.state.rest && !!s.chase && s.chase(x, y); };
+  const mark = (i) => { const id = flight.stops[i].group || flight.stops[i].id; $$("[data-go]").forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + id))); };
 
   /* ---------------------------------------------------------
      Hint under the drop until it is touched for the first time
      --------------------------------------------------------- */
   let hintOn = 0; // 1 = shown while there is room for it, 2 = fading away
-  function followHint() { if (!hintOn) return; const p = E.onScreen(drop.m.x, drop.m.y, drop.m.z), w = hint.offsetWidth, y = Math.max(p.y + drop.m.r * p.k * 1.04 + 24 + S.scroll, narrow() ? h1.offsetTop + h1.offsetHeight + 12 : 0); hint.classList.toggle("is-on", hintOn === 1 && y < footTop - 30); hint.style.transform = `translate(${clamp(p.x - w / 2, 12, S.W - w - 12).toFixed(1)}px,${y.toFixed(1)}px)`; }
-  function showHint() { if (store.get("glassPulled") === "1" || act || paused) return; hintOn = 1; }
+  function followHint() { if (!hintOn) return; if (flight.pos) { hint.classList.remove("is-on"); return; } const p = E.onScreen(drop.m.x, drop.m.y, drop.m.z), w = hint.offsetWidth, y = Math.max(p.y + drop.m.r * p.k * 1.04 + 24, narrow() ? h1.offsetTop + h1.offsetHeight + 12 : 0); hint.classList.toggle("is-on", hintOn === 1 && y < footTop - 30); hint.style.transform = `translate(${clamp(p.x - w / 2, 12, S.W - w - 12).toFixed(1)}px,${y.toFixed(1)}px)`; }
+  function showHint() { if (store.get("glassPulled") === "1" || act || paused || flight.pos) return; hintOn = 1; }
   function hideHint() { store.set("glassPulled", "1"); hintOn = 2; setTimeout(() => { hintOn = 0; }, 600); }
-  function onGlass(name, v, x) { if (name === "grab" && hintOn === 1) hideHint(); if (live || name === "merge" || name === "dot") chime(name, v, x); }
+  function onGlass(name, v, x) { if (name === "grab" && hintOn === 1) hideHint(); if (name === "tap" && html.classList.contains("is-touch")) work.tap(); if (live || name === "merge" || name === "dot") chime(name, v, x); }
 
   /* ---------------------------------------------------------
      Input. A mouse is a bead of glass; a finger takes the drop by an invisible handle, so the page still scrolls elsewhere.
@@ -259,7 +258,7 @@
   if (E) {
     addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") { if (drop.busy()) drop.point(e.clientX, e.clientY, false); return; }
-      const P = drop.ptr; if (!P.mouse) { drop.bead.x = e.clientX; drop.bead.y = e.clientY; } drop.point(e.clientX, e.clientY, true); P.seen = time; html.classList.remove("is-touch"); showBead(true); if (!drop.busy() && live) aim(e.target);
+      const P = drop.ptr; if (!P.mouse) { drop.bead.x = e.clientX; drop.bead.y = e.clientY; } drop.point(e.clientX, e.clientY, true); P.seen = time; html.classList.remove("is-touch"); showBead(!(e.target.matches && e.target.matches("input,textarea,.guest *,.groove *"))); if (!drop.busy() && live && flight.state.rest) aim(e.target);
     }, { passive: true });
     addEventListener("pointerdown", (e) => {
       if (!ready || paused) return; if (act && act.hurry) return act.hurry();
@@ -269,41 +268,56 @@
     });
     const up = () => { pressed = null; drop.release(); html.classList.remove("is-grab"); };
     addEventListener("pointerup", up); addEventListener("pointercancel", up); addEventListener("blur", up);
-    addEventListener("mousedown", (e) => { if (drop.busy()) e.preventDefault(); }); // no text selection while the drop is in the hand
+    addEventListener("mousedown", (e) => { if (drop.busy()) e.preventDefault(); }); addEventListener("contextmenu", (e) => { if (e.target === grip) e.preventDefault(); }); // no text selection while the drop is in the hand
     document.documentElement.addEventListener("mouseleave", () => { showBead(false); over = null; drop.ptr.seen = -9; });
     ["keydown", "wheel"].forEach((n) => addEventListener(n, () => { if (act && act.hurry) act.hurry(); }, { passive: true }));
     document.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches("[data-g]:focus-visible")) { aim(e.target); drop.bead.on = live; } });
     document.addEventListener("focusout", () => { if (!drop.ptr.mouse) { over = null; drop.bead.on = false; } });
     document.addEventListener("sha:modal", (e) => { paused = !!e.detail; if (paused) { up(); over = null; showBead(false); } });
-    let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth === lastW && !K.env.finePointer && Math.abs(innerHeight - lastH) < 160) return; if (ready && !act) layout(); }, 140); });
+    let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(resized, 140); });
+    const typing = () => /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || ""); // the keyboard of a phone is not a new window
+    function resized() {
+      if (contact.held) return; if (lying && roomy()) { lying = false; return rise(); } if (html.classList.contains("is-flat")) return fitPlain(); if (innerWidth === lastW && !K.env.finePointer && (typing() || Math.abs(innerHeight - lastH) < 160)) return;
+      if (!roomy() && (ready || act)) return lie(); if (act) { rz = setTimeout(resized, 300); return; } if (ready) layout();
+    }
   }
 
   /* ---------------------------------------------------------
      Start
      --------------------------------------------------------- */
   function start() {
-    K.start(); skyLabel(); setSky(nightT); K.onLang(rename);
-    if (!E) { setName(); return flat(); }
-    html.classList.add("is-gl"); setName();
+    K.start(); skyLabel(); setSky(nightT); K.onLang(rename); try { history.scrollRestoration = "manual"; } catch (e) { /* ignore */ }
+    if (!E) { if (G.supported() && !reduced && !roomy()) { const w = innerWidth; let at = 0; addEventListener("scroll", () => { if (innerWidth === w) at = $$(".stop").filter((e) => e.getBoundingClientRect().top < innerHeight * 0.5).length - 1; }, { passive: true }); addEventListener("resize", () => { if (roomy()) { session.set("glassAt", String(Math.max(0, at))); location.reload(); } }); } texts(); flat(); document.fonts.load('800 100px "Onest"', "Шё Sh").then(fitPlain).catch(() => {}); let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitPlain, 140); }); return; } // a phone that was lying on its side is held upright now
+    html.classList.add("is-gl", "is-fly"); setName();
+    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], again = nav && /reload|back/.test(nav.type), [saved, inner] = again && session.get("glassAt") ? session.get("glassAt").split("@").map(Number) : [0, 0], link = flight.index(location.hash.slice(1)), at = again && session.get("glassAt") ? saved || 0 : Math.max(0, link); // where to begin: a link to a section, or the place left by a reload
+    addEventListener("pagehide", () => { const i = Math.round(flight.pos); session.set("glassAt", i + "@" + (flight.stops[i].marks ? flight.within(flight.stops[i]).toFixed(4) : 0)); });
     const fonts = Promise.all(['800 100px "Onest"', '500 20px "Onest"', '500 12px "JetBrains Mono"'].map((f) => document.fonts.load(f, "Шё Sh{"))).catch(() => {}), relieved = fonts.then(carve);
     const slow = setTimeout(() => { html.classList.add("is-wait"); body.classList.remove("is-boot"); }, 5000); // very slow GPU: show the plain page first
     Promise.all([relieved, E.ready()]).then(([d]) => {
-      clearTimeout(slow); const late = html.classList.contains("is-wait"), been = session.get("glassIntro") === "1", full = !reduced && !late && !been && scrollY < 40, brief = !reduced && !full; html.classList.remove("is-wait");
-      apply(d, full ? 2.35 : brief ? 0.55 : 0); drop.place(S.W * 0.5, h1.offsetTop + h1.offsetHeight * 0.5); if (full || brief) level(0);
-      E.draw(); return E.settled().then(() => { // the first picture costs the most: the scene starts when it is through
-        ready = true; html.dataset.ready = "1"; last = performance.now(); if (full) intro(); else if (brief) shortIntro(); else { reveal(); finish(); }
+      clearTimeout(slow); const late = html.classList.contains("is-wait"), been = session.get("glassIntro") === "1", full = !late && !been && !at, brief = !full && !at; html.classList.remove("is-wait");
+      apply(d, full ? 2.35 : brief ? 0.55 : 0); drop.place(S.W * 0.5, h1.offsetTop + h1.offsetHeight * 0.5); if (full || brief) level(0); else level(tall);
+      flight.place(0); flight.step(0.016); S.camX = S.W / 2; S.camY = S.H / 2; E.draw(); return E.settled().then(() => { // the first picture costs the most: the scene starts when it is through
+        const go = () => { ready = true; html.dataset.ready = "1"; last = performance.now(); if (full) intro(); else if (brief) shortIntro(); else { reveal(); finish(); } }, more = E.second(dive.build(), full ? 60 : brief ? 24 : 0);
+        if (!at) return go(); return more.then(() => Promise.all([work.load(), at >= dive.stop.i - 1 ? dive.load() : 0])).then(() => { woken = flight.awake = true; flight.place(at, inner); go(); }); // somebody comes straight to a section: build the hall first
       });
     }).catch((e) => { console.error(e); flat(); });
     requestAnimationFrame(tick);
   }
   /* the graphics driver may take the picture away (sleep, update, crash): show the plain page at once and draw everything anew when it comes back */
-  let reviving = 0;
+  let reviving = 0, lying = false; // lying: the window is too low for a wall, the plain page is on
+  const seat = () => { let i = 0, r = null; flight.stops.forEach((s, k) => { if (s.el.getBoundingClientRect().top < innerHeight * 0.5) i = k; }); if (flight.stops[i].id === "path") { const l = $$("#worlds li"), d = l.map((e) => { const q = e.getBoundingClientRect(); return Math.abs((q.top + q.bottom) / 2 - innerHeight / 2); }); r = d.indexOf(Math.min(...d)) / (l.length - 1); } return [i, r]; }; // where you are on the plain page
+  function rise() { // from the plain page back into the room, to the same place
+    const [at, r] = kept || seat(); kept = null; work.quit(); html.classList.remove("is-flat"); html.classList.add("is-gl", "is-fly"); act = null; turning = null; S.melt.on = 0; S.rush = false; setSky(night ? 1 : 0); reveal();
+    return layout().then(() => { drop.place(S.W * 0.5, S.H * 0.5); drop.path = lead; drop.still = false; ready = true; if (!woken) return wake(); flight.awake = true; flight.place(at, r); });
+  }
+  let kept = null, wide0 = 0; if (E) addEventListener("scroll", () => { if (lying && innerWidth === wide0) kept = seat(); }, { passive: true }); // remembered while the page still has its old width
+  function lie() { lying = true; wide0 = innerWidth; ready = false; live = true; showBead(false); flat(); kept = seat(); }
   function revive() {
-    if (E.gl.some((g) => g.isContextLost())) return; const fresh = G.create({ world: cv.world, glass: cv.glass, lite: !K.env.finePointer }, S); if (!fresh) return; Object.assign(E, fresh);
-    E.ready().then(() => { html.classList.remove("is-flat"); html.classList.add("is-gl"); act = null; turning = null; S.melt.on = 0; S.rush = false; setSky(night ? 1 : 0); reveal(); return layout(); }).then(() => { drop.place(S.W * 0.5, h1.offsetTop + h1.offsetHeight * 0.5); drop.path = homePath; drop.still = false; ready = true; }).catch(flat);
+    if (E.gl.some((g) => g.isContextLost())) return; const fresh = G.create({ world: cv.world, glass: cv.glass, lite: !K.env.finePointer }, S); if (!fresh) return; Object.defineProperties(E, Object.getOwnPropertyDescriptors(fresh));
+    E.ready().then(() => E.second(dive.build())).then(() => { app.load(true); contact.load(true); menu.load(true); return lying ? 0 : rise(); }).then(() => { work.load(true); dive.load(true); }).catch(flat);
   }
   if (E) [cv.world, cv.glass].forEach((c) => { c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); ready = false; live = true; showBead(false); flat(); }); c.addEventListener("webglcontextrestored", () => { clearTimeout(reviving); reviving = setTimeout(revive, 250); }); });
 
-  window.NASKVOZ = { E, drop, layout, setSky, toggleSky, frame, hold: false, get N() { return N; }, get act() { return act; } }; // for debugging
+  window.NASKVOZ = { E, drop, flight, work, app, dive, contact, view, menu, glassy, layout, setSky, toggleSky, frame, hold: false, get N() { return N; }, get act() { return act; } }; // for debugging
   start();
 })();

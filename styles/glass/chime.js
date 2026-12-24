@@ -29,9 +29,51 @@
     flood: (v, p) => L.tone({ f: 2093, f2: 2349, dur: 0.05, vol: 0.012, a: 0.004, rel: 0.04, pan: p }),
     pour: () => { L.noise({ dur: 1.5, vol: 0.035, type: "lowpass", f: 240, f2: 900, q: 2, a: 0.4, rel: 0.6 }); L.tone({ f: 98, f2: 196, dur: 1.5, vol: 0.035, a: 0.4, rel: 0.6 }); },
     rise: (v, p) => bell(SCALE[Math.min(10, 2 + v)], 0.040, 0.9, p),
+    fly: (v) => { L.noise({ dur: 1.5, vol: 0.05, type: "bandpass", f: v ? 180 : 700, f2: v ? 760 : 200, q: 0.7, a: 0.55, rel: 0.8 }); L.tone({ f: v ? 98 : 147, f2: v ? 147 : 98, dur: 1.2, vol: 0.022, a: 0.4, rel: 0.7 }); },
+    soak: (v, p) => { L.noise({ dur: 1.1, vol: 0.05, type: "lowpass", f: 260, f2: 1500, q: 3, a: 0.12, rel: 0.7, pan: p }); L.tone({ f: 131, f2: 262, dur: 0.9, vol: 0.05, a: 0.05, rel: 0.6, pan: p }); [392, 523.25, 659.25, 783.99].forEach((f, i) => bell(f, 0.034, 1.3, p, 0.22 + i * 0.11)); },
+    drain: (v, p) => { L.noise({ dur: 0.8, vol: 0.04, type: "lowpass", f: 1300, f2: 220, q: 3, a: 0.05, rel: 0.5, pan: p }); L.tone({ f: 262, f2: 131, dur: 0.7, vol: 0.045, a: 0.04, rel: 0.5, pan: p }); [783.99, 587.33, 392].forEach((f, i) => bell(f, 0.03, 1, p, i * 0.09)); },
+    wave: (v, p) => { const f = SCALE[3 + Math.floor(Math.random() * 6)]; bell(f, 0.012 + 0.012 * v, 0.5, p); },
+    cast: (v, p) => { L.noise({ dur: 0.9, vol: 0.05, type: "lowpass", f: 300, f2: 1100, q: 2.4, a: 0.08, rel: 0.6, pan: p }); L.tone({ f: 147, f2: 294, dur: 0.75, vol: 0.05, a: 0.04, rel: 0.5, pan: p }); [523.25, 783.99, 1174.66].forEach((f, i) => bell(f, 0.04, 1.4, p, 0.52 + i * 0.07)); },
+    right: (v, p) => { [0, 2, 4].forEach((k, i) => bell(SCALE[Math.min(10, 2 + v + k)], 0.055, 1.3, p, i * 0.075)); },
+    wrong: (v, p) => { bell(392, 0.055, 0.42, p); bell(369.99, 0.055, 0.5, p, 0.09); L.tone({ f: 110, f2: 82, dur: 0.18, vol: 0.05, a: 0.004, rel: 0.14, pan: p }); },
+    land: (v, p) => { bloop(200 + v * 34, 0.10, p); bell(SCALE[2 + v * 2], 0.07, 1.9, p, 0.03); },
+    chord: () => [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => bell(f, 0.05, 2.4, (i - 2.5) * 0.22, i * 0.085)),
+    /* the ball rolls over you and closes; and the way out */
+    dive: () => { L.noise({ dur: 2.0, vol: 0.075, type: "lowpass", f: 1500, f2: 130, q: 1.6, a: 0.25, rel: 1.3 }); L.tone({ f: 174.6, f2: 65.4, dur: 2.0, vol: 0.10, a: 0.18, rel: 1.3 }); [783.99, 587.33, 392, 293.66].forEach((f, i) => bell(f, 0.04, 1.8, (i - 1.5) * 0.3, 0.1 + i * 0.16)); for (let i = 0; i < 9; i++) bloop(170 + Math.random() * 330, 0.045, (Math.random() - 0.5) * 1.2, 0.55 + Math.random() * 1.1); },
+    surface: () => { L.noise({ dur: 1.5, vol: 0.06, type: "lowpass", f: 160, f2: 1900, q: 1.4, a: 0.5, rel: 0.7 }); L.tone({ f: 65.4, f2: 196, dur: 1.4, vol: 0.075, a: 0.3, rel: 0.8 }); [392, 523.25, 783.99, 1046.5].forEach((f, i) => bell(f, 0.035, 1.5, (i - 1.5) * 0.3, 0.5 + i * 0.12)); },
+    splash: () => { L.noise({ dur: 0.55, vol: 0.10, type: "bandpass", f: 900, f2: 3600, q: 0.7, a: 0.004, rel: 0.45 }); for (let i = 0; i < 11; i++) bloop(420 + Math.random() * 1100, 0.040, (Math.random() - 0.5) * 1.6, 0.02 + Math.pow(Math.random(), 1.6) * 0.8); [783.99, 1174.66, 1567.98].forEach((f, i) => bell(f, 0.032, 1.5, (i - 1) * 0.6, 0.05 + i * 0.09)); },
+    pop: (v, p) => { L.noise({ dur: 0.05, vol: 0.11, type: "bandpass", f: 1500 + 900 * (1.2 - v), q: 1.1, a: 0.001, rel: 0.045, pan: p }); bloop(260 + 260 * (1.2 - v), 0.13, p); for (let i = 0; i < 4; i++) bloop(500 + Math.random() * 700, 0.028, p + (Math.random() - 0.5) * 0.4, 0.05 + Math.random() * 0.28); bell(SCALE[3 + Math.round((1.2 - v) * 9)], 0.05, 1.5, p, 0.04); },
+    bead: (v, p) => { bell(SCALE[Math.min(10, 1 + v)], 0.075, 2.4, p); bell(SCALE[Math.min(10, 1 + v)] / 2, 0.05, 2.6, p, 0.02); bloop(150 + v * 22, 0.05, p); },
+    /* the bubbles on the thread: every world says hello in its own way. v: number of its scene, see worlds.js. Low notes, because the resin swallows the high ones */
+    lamp: (v, p) => { L.tone({ f: 330, dur: 0.16, vol: 0.055, a: 0.003, rel: 0.12, pan: p }); L.tone({ f: 660, dur: 0.10, vol: 0.022, a: 0.003, rel: 0.08, pan: p }); },
+    race: () => { [[92, 330], [138, 495]].forEach(([a, b], i) => L.tone({ f: a, f2: b, type: "sawtooth", dur: 2.1, vol: 0.042 - i * 0.014, lp: 900, a: 0.05, rel: 0.7 })); L.noise({ dur: 1.9, vol: 0.05, type: "bandpass", f: 260, f2: 1200, q: 0.9, a: 0.2, rel: 0.8 }); },
+    world: (v) => {
+      if (v === 2) { L.tone({ f: 108, f2: 46, dur: 0.75, vol: 0.20, a: 0.002, rel: 0.62 }); L.noise({ dur: 0.07, vol: 0.10, type: "lowpass", f: 900, q: 0.8, a: 0.001, rel: 0.06 }); L.tone({ f: 108, f2: 50, t: 0.24, dur: 0.6, vol: 0.12, a: 0.002, rel: 0.5 }); } // a big drum
+      else if (v === 3) { L.noise({ dur: 0.7, vol: 0.05, type: "bandpass", f: 420, f2: 1500, q: 5, a: 0.03, rel: 0.3 }); L.tone({ f: 640, f2: 330, dur: 0.55, vol: 0.022, a: 0.05, rel: 0.3 }); [330, 415.3, 493.9].forEach((f, i) => L.tone({ f, type: "triangle", t: 0.62 + i * 0.13, dur: 0.5, vol: 0.040, a: 0.01, rel: 0.42 })); } // between two stations
+      else if (v === 4) { L.tone({ f: 38, f2: 62, dur: 2.4, vol: 0.17, a: 0.9, rel: 1.2 }); L.tone({ f: 57.5, f2: 92, dur: 2.4, vol: 0.08, a: 0.9, rel: 1.2 }); L.noise({ dur: 2.2, vol: 0.055, type: "lowpass", f: 120, f2: 620, q: 1.8, a: 1.2, rel: 0.7 }); }
+      else if (v === 5) { for (let i = 0; i < 20; i++) L.tone({ f: 420 + ((i * 7) % 11) * 62, dur: 0.030, vol: 0.030, t: 0.02 + 1.45 * Math.pow(i / 20, 0.7), a: 0.001, rel: 0.026, pan: Math.sin(i * 2.4) * 0.8 * (1 - i / 20) }); bell(523.25, 0.05, 1.4, 0, 1.55); }
+      else if (v === 6) { [0, 0.34, 0.52, 1.1].forEach((t, i) => bloop([300, 390, 260, 440][i], 0.055, [-0.3, 0.2, 0, 0.4][i], t)); for (let i = 0; i < 9; i++) L.tone({ f: 980, dur: 0.022, vol: 0.014, t: 0.5 + Math.floor(i / 3) * 0.5 + (i % 3) * 0.055, a: 0.002, rel: 0.018, pan: 0.5 }); }
+      else if (v === 7) [261.6, 392, 523.25, 587.33, 783.99, 880].forEach((f, i) => L.tone({ f, dur: 2.2 - i * 0.1, vol: 0.026, t: i * 0.16, a: 0.35, rel: 1.4, pan: (i - 2.5) * 0.25 }));
+      else if (v === 8) for (let i = 0; i < 6; i++) bloop(120 + Math.random() * 160, 0.05, (Math.random() - 0.5) * 0.8, i * 0.17 + Math.random() * 0.08);
+    },
+    under: (v) => muffle(v),
+    /* a letter goes into the plaster: a dull knock and a breath of dust; a groove is full of amber */
+    press: (v, p) => { L.tone({ f: 118 + (v % 5) * 9, f2: 62, dur: 0.11, vol: 0.085, a: 0.002, rel: 0.09, pan: p }); L.noise({ dur: 0.07, vol: 0.045, type: "lowpass", f: 1500 + 500 * Math.random(), f2: 420, q: 0.8, a: 0.002, rel: 0.06, pan: p }); bell(SCALE[(v * 2 + 1) % 6] / 2, 0.012, 0.35, p, 0.01); },
+    level: (v, p) => { bloop(230 + v * 60, 0.05, p); bell(SCALE[5 + v * 2], 0.034, 1.1, p, 0.05); },
+    crack: (v, p) => { L.noise({ dur: 0.03, vol: 0.05 + 0.05 * v, type: "bandpass", f: 3800 + 2600 * Math.random(), q: 2.2, a: 0.001, rel: 0.026, pan: p }); bell(2093 + 900 * Math.random(), 0.018, 0.25, p); },
+    shatter: (v, p) => {
+      L.noise({ dur: 0.10, vol: 0.20, type: "highpass", f: 2400, q: 0.7, a: 0.001, rel: 0.09, pan: p }); L.noise({ dur: 0.55, vol: 0.09, type: "bandpass", f: 6200, f2: 3000, q: 0.8, a: 0.002, rel: 0.5, pan: p }); L.tone({ f: 130, f2: 58, dur: 0.22, vol: 0.10, a: 0.002, rel: 0.2, pan: p });
+      for (let i = 0; i < 15; i++) bell(1200 + Math.random() * 3300, 0.030 * Math.exp(-i * 0.09), 0.35 + Math.random() * 0.8, p + (Math.random() - 0.5) * 0.9, 0.01 + Math.pow(Math.random(), 1.7) * 0.75); },
     night: () => { [659.25, 523.25, 392].forEach((f, i) => bell(f, 0.055, 2.2, (i - 1) * 0.3, i * 0.16)); L.noise({ dur: 1.4, vol: 0.03, type: "lowpass", f: 1400, f2: 160, q: 1, a: 0.3, rel: 0.8 }); },
     day: () => { [392, 523.25, 783.99].forEach((f, i) => bell(f, 0.055, 1.8, (i - 1) * 0.3, i * 0.13)); L.noise({ dur: 1.1, vol: 0.025, type: "lowpass", f: 200, f2: 1800, q: 1, a: 0.3, rel: 0.6 }); },
   };
+  /* inside the amber everything sounds as if under water: a filter between the common output of the site and the speakers. It is put in on the first dive */
+  let sink = null;
+  function muffle(v) {
+    const c = L.ctx(), m = L.out(); if (!c || !m) return;
+    if (!sink) { if (!v) return; sink = c.createBiquadFilter(); sink.type = "lowpass"; sink.Q.value = 0.9; sink.frequency.value = 18000; const k = c.createDynamicsCompressor(); k.threshold.value = -14; k.ratio.value = 4; m.disconnect(); m.connect(sink); sink.connect(k); k.connect(c.destination); }
+    const t = c.currentTime; sink.frequency.cancelScheduledValues(t); sink.frequency.setValueAtTime(Math.max(300, sink.frequency.value), t); sink.frequency.exponentialRampToValueAtTime(v ? 1150 : 18000, t + (v ? 0.9 : 0.5));
+  }
   let pan = 0, arg = null;
   Object.keys(V).forEach((k) => SFX.register("g:" + k, () => V[k](arg, pan)));
   /* the common sounds of the site get the same material here */

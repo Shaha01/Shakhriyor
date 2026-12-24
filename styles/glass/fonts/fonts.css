@@ -1,4 +1,12 @@
-/* Onest (SIL Open Font License), variable, cyrillic + latin subsets */
+/* Onest and M PLUS 1p (SIL Open Font License). Onest: variable, cyrillic + latin subsets; M PLUS 1p: only the Japanese syllables for Kanatobi */
+@font-face {
+  font-family: "M PLUS 1p";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(m-plus-kana.woff2) format("woff2");
+  unicode-range: U+3041-307F, U+3081-308F, U+3091-3093;
+}
 @font-face {
   font-family: "Onest";
   font-style: normal;
