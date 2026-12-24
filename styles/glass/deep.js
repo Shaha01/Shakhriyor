@@ -168,6 +168,11 @@ vec3 oasis(vec2 v,vec2 w,float t,float l){
 vec3 galaxy(vec2 v,vec2 w,float t,float l){
   vec2 u=deepen(v,w,l+2.)*1.02; mat2 A=turn(-.646); vec2 p=u*A; p.y/=.60; p=turn(.34*sin(t*.11))*p; p.y*=.60; p=A*p; vec3 c=pic(p,l)*smoothstep(1.16,.94,max(abs(p.x),abs(p.y))); float s=max(c.r,max(c.g,c.b)); return c*(1.25+.5*smoothstep(.25,.9,s)*sin(t*3.+u.x*40.+u.y*31.))+vec3(1.,.72,.40)*exp(-dot(u,u)*16.)*.16; }
 
+// anime opening: speed lines beat behind the hero, on every beat the camera jumps a little closer
+vec3 opening(vec2 v,vec2 w,float T,float t,float l){
+  float b=fract(t*1.3333), hit=exp(-b*6.)*(T<0.?.35:1.), f=floor(t*10.); vec2 u=deepen(v,w,l+2.)*(1.-.035*hit); vec3 c=pic(u,l); float back=smoothstep(.45,.25,near(u,l+2.)); vec2 p=u-vec2(-.10,-.12); float R=length(p), A=atan(p.y,p.x)*9.55, i=floor(A), g=abs(fract(A)-.5)*2., on=step(.52,h1(i+f*7.)), len=.62+.30*h1(i*3.+f);
+  c=mix(c,vec3(1.),back*on*smoothstep(.55,.30,g)*smoothstep(len,len+.25,R)*(.45+.55*hit)); c+=back*vec3(.35,.10,.12)*hit*.5; if(T>=0.) c=mix(c,vec3(1.,.93,.80),.55*exp(-T*7.)); return c; }
+
 // styles that are not ready: a photograph in the developer, one picture grows out of another
 vec3 soon(vec2 v,float t,float n){
   float k=t/3.1, f=smoothstep(.50,1.,fract(k)); vec2 q=clamp(v*.47+.5+.022*vec2(sin(v.y*5.+t*1.3)+sin(v.y*9.-t*.9),sin(v.x*6.-t)+sin(v.x*8.+t*1.1)),.03,.97); vec3 L=vec3(.30,.55,.15); float a=mod(floor(k),n), b=mod(floor(k)+1.,n);
@@ -179,7 +184,7 @@ void main(){
   vec3 c=vec3(0.), spill=uGl.rgb*exp(-max(r-1.,0.)*4.4)*smoothstep(1.72,1.12,r)*mix(.26,.40,uN)*uB.y*(.75+.45*uA.y+.25*exp(-max(T,0.)*2.)*step(0.,T));
   if(in0>0.){
     float k=min(r/WIN,1.), s=dot(n,l), px=1./(WIN*sz), lod=max(0.,log2(256.*px)+b*5.); vec2 v=e/WIN*mix(.80+.20*k*k*k,1.,go)*(1.-.05*uA.y), w=clamp((uCam.xy-uIt.xy)/uCam.z*.42,-.5,.5)*(1.-go); px=max(px,b*1.2);
-    vec3 p=F==1?race(v,w,T,px):F==2?manga(v,w,T,t,lod):F==3?radio(v,w,T,t,lod,px):F==4?hole(v,w,t,lod):F==5?dots(v,w,T,lod):F==6?oasis(v,w,t,lod):F==7?galaxy(v,w,t,lod):F==8?soon(v,t,max(uF.x,1.)):lin(textureLod(uPic,clamp(vec2(v.x*.3125+.5,v.y*.5+.5),.004,.996),lod).rgb);
+    vec3 p=F==1?race(v,w,T,px):F==2?manga(v,w,T,t,lod):F==3?radio(v,w,T,t,lod,px):F==4?hole(v,w,t,lod):F==5?dots(v,w,T,lod):F==6?oasis(v,w,t,lod):F==7?galaxy(v,w,t,lod):F==8?soon(v,t,max(uF.x,1.)):F==9?opening(v,w,T,t,lod):lin(textureLod(uPic,clamp(vec2(v.x*.3125+.5,v.y*.5+.5),.004,.996),lod).rgb);
     if(go>0.&&F!=8){ vec2 u=(q-uF.xy)/uF.zw*.5+.5; p=mix(p,lin(textureLod(uBig,clamp(u,.001,.999),0.).rgb),smoothstep(.10,.75,go)*uGl.a); }
     p=mix(lin(soft(uIt.xy+e*uIt.z*2.2))*mix(1.10,1.35,uN),p,uB.y)*(1.-.40*pow(k,6.)*(1.-go));
     vec3 wall=lin(soft(uIt.xy-n*uIt.z*(1.2+2.2*(1.-r))))*mix(vec3(.86,.46,.16),vec3(.60),uN)+uGl.rgb*.07*uB.y; c=mix(wall,p,smoothstep(WIN+.4*(1.-WIN),WIN-.004,r));

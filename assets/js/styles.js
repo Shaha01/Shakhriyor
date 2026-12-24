@@ -38,6 +38,9 @@
     { id: "glass", path: "styles/glass/", ready: true, world: "tech", bg: "#e9edf0", accent: "#ff8a12",
       name: { ru: "Насквозь", en: "Through glass", uz: "Shisha orqali" },
       line: { ru: "Живая капля янтаря: сквозь неё видно, как всё устроено, а внутрь можно нырнуть.", en: "A living drop of amber: look through it to see how everything works, then dive inside.", uz: "Jonli qahrabo tomchisi: u orqali hammasi qanday tuzilgani ko'rinadi, ichiga sho'ng'isa ham bo'ladi." } },
+    { id: "opening", path: "styles/opening/", ready: true, world: "anime", bg: "#0b0712", accent: "#ff3148",
+      name: { ru: "Опенинг", en: "Anime opening", uz: "Anime opening" },
+      line: { ru: "Клип под свою музыку, а потом шесть серий: у каждого проекта свой жанр аниме.", en: "A clip to its own music, then six episodes: every project has its own anime genre.", uz: "O'z musiqasi ostida klip, keyin olti qism: har bir loyihaning o'z anime janri bor." } },
     { id: "core", path: "styles/core/", ready: false, world: "tech", bg: "#0b0e14", accent: "#2ad4ff",
       name: { ru: "Киберядро SHA-19", en: "Cybercore SHA-19", uz: "Kiberyadro SHA-19" },
       line: { ru: "Робот собирается по скроллу и следит за курсором.", en: "A robot assembles as you scroll and follows your cursor.", uz: "Robot aylantirganda yig'iladi va kursorni kuzatadi." } },
@@ -59,9 +62,6 @@
     { id: "garage", path: "styles/garage/", ready: false, world: "speed", bg: "#07070b", accent: "#1fd8ff",
       name: { ru: "Гараж", en: "Garage", uz: "Garaj" },
       line: { ru: "Машина на подиуме разбирается и собирается под каждый проект.", en: "A car on a turntable comes apart and rebuilds for each project.", uz: "Podiumdagi mashina har bir loyiha uchun qismlarga ajraladi va qayta yig'iladi." } },
-    { id: "opening", path: "styles/opening/", ready: false, world: "anime", bg: "#0a0a0a", accent: "#ff3b3b",
-      name: { ru: "Опенинг", en: "Anime opening", uz: "Anime opening" },
-      line: { ru: "Портфолио как опенинг аниме: ударные кадры и титры под бит.", en: "The portfolio as an anime opening: impact frames and credits on the beat.", uz: "Portfolio anime openingi kabi: zarbali kadrlar va bit ostida titrlar." } },
   ];
 
   var WORLDS = {

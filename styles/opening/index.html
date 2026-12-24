@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru" data-style="opening">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../assets/js/styles.js?v=303b6b02"></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио как аниме: опенинг и шесть серий.">
+  <meta name="theme-color" content="#0b0712">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="The portfolio as an anime: an opening and six episodes">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/opening-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0712'/%3E%3Cpath d='M22 14 L50 32 L22 50 Z' fill='%23ff3148'/%3E%3Cpath d='M12 14 h5 v36 h-5 Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/dela-gothic-one-400.woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=810d7c47">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=415aaa30">
+  <link rel="stylesheet" href="style.css?v=c930eea1">
+</head>
+<body data-title="meta.title">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <!-- the painted world: one canvas for every scene of the page and of the clip -->
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+  <!-- ============ THE CLIP ============ -->
+  <div class="clip" id="clip" role="region" data-i18n-attr="aria-label:o.play" hidden>
+    <canvas class="clip__art" id="clipArt" aria-hidden="true"></canvas>
+    <div class="clip__ui">
+      <button class="clip__btn" type="button" id="clipSound" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="clip__btn clip__skip" type="button" id="clipSkip"><span data-i18n="o.skip">Пропустить</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l9 7-9 7zM15 5h4v14h-4z"/></svg></button>
+    </div>
+    <i class="clip__line" id="clipLine" aria-hidden="true"></i>
+  </div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="top" id="topBar">
+    <a class="top__logo" href="#top" aria-label="Abrorov Shahriyor"><i aria-hidden="true"></i><b>SHA</b></a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#app">Kanatabi</a>
+      <a href="#about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="top__right">
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <button class="snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd__body" d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="7"/><rect x="3" y="13" width="8" height="7"/><rect class="on" x="13" y="13" width="8" height="7"/></svg><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ THE TITLE: the last frame of the clip ============ -->
+    <section class="ep ep--title" id="top" data-scene="burst" data-cx=".69" data-cy=".40" data-dwell="50">
+      <div class="stage">
+        <div class="title__man"><canvas class="actor" data-cast="star" aria-hidden="true"></canvas></div>
+        <div class="title__box">
+          <p class="title__kick" data-i18n="o.kick">Портфолио в шести сериях</p>
+          <h1 class="logo" aria-label="Abrorov Shahriyor">
+            <span class="logo__a" aria-hidden="true">ABROROV</span>
+            <span class="logo__s" id="logoS" aria-hidden="true"></span>
+            <span class="logo__jp" lang="ja" aria-hidden="true">シャフリヨル</span>
+          </h1>
+          <p class="title__role" data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</p>
+          <p class="title__go">
+            <button class="btn btn--hot btn--play" type="button" id="playClip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span><span data-i18n="o.play">Смотреть опенинг</span> <small>0:42</small></span></button>
+            <a class="btn" href="#projects"><span data-i18n="o.toeps">Сразу к сериям</span></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 1: racing ============ -->
+    <section class="ep ep--f1" id="projects" data-scene="road" data-cx=".53" data-p="Shaha01/F1-Maps" data-shot="f1">
+      <div class="stage">
+        <div class="f1__board"><div class="scr " data-clip></div><i></i><i></i></div>
+        <div class="f1__lane" id="lane"><canvas class="actor" data-cast="car" aria-hidden="true"></canvas></div>
+        <div class="f1__hud" aria-hidden="true"><svg class="f1__map" viewBox="0 0 200 120"><path class="f1__map-b" d="M18 78 C10 52 30 40 52 44 C74 48 78 30 96 22 C120 12 150 14 170 26 C190 38 186 58 166 60 C146 62 142 74 156 84 C168 94 158 108 138 106 C112 104 108 84 88 84 C68 84 66 102 46 102 C30 102 22 92 18 78 Z"/><path class="f1__map-f" id="lapPath" pathLength="1" d="M18 78 C10 52 30 40 52 44 C74 48 78 30 96 22 C120 12 150 14 170 26 C190 38 186 58 166 60 C146 62 142 74 156 84 C168 94 158 108 138 106 C112 104 108 84 88 84 C68 84 66 102 46 102 C30 102 22 92 18 78 Z"/><circle id="lapDot" r="5"/></svg><p class="f1__speed"><b id="speed">84</b><span data-i18n="o.kmh">км/ч</span></p><p class="f1__gear"><b id="gear">3</b><i id="rpm"></i></p></div>
+        <div class="f1__head"><p class="card"><b lang="ja">第一話</b><span data-i18n="o.e1">Последний поворот</span></p><h2 class="name f1__name" data-t="F1 Maps">F1 Maps</h2></div>
+        <div class="f1__say"><p class="subs" data-desc></p><p class="go"><a class="btn btn--hot" data-demo href="#" target="_blank" rel="noopener"><span data-i18n="projects.demo">Live demo</span></a><a class="btn" data-code href="#" target="_blank" rel="noopener"><span data-i18n="projects.code">Код</span></a></p></div>
+      </div>
+    </section>
+
+    <!-- ============ 2: a quiet drama in the rain ============ -->
+    <section class="ep ep--rain" data-scene="rainy" data-p="Shaha01/Weather-VUE" data-shot="weather">
+      <div class="stage">
+        <div class="rain__man"><canvas class="actor" data-cast="rain" aria-hidden="true"></canvas></div>
+        <p class="rain__jp" lang="ja" aria-hidden="true">雨のち、晴れ</p>
+        <div class="rain__head"><p class="card"><b lang="ja">第二話</b><span data-i18n="o.e2">Дождь, потом солнце</span></p><h2 class="name rain__name" data-t="SHA Weather">SHA Weather</h2></div>
+        <figure class="rain__photo"><div class="scr " data-clip></div><figcaption><b id="temp">+9°</b><span id="sky2" data-i18n="o.wet">дождь</span></figcaption></figure>
+        <div class="rain__say"><p class="subs" data-desc></p><p class="go"><a class="btn btn--hot" data-demo href="#" target="_blank" rel="noopener"><span data-i18n="projects.demo">Live demo</span></a><a class="btn" data-code href="#" target="_blank" rel="noopener"><span data-i18n="projects.code">Код</span></a></p></div>
+      </div>
+    </section>
+
+    <!-- ============ 3: black-and-white cinema ============ -->
+    <section class="ep ep--film" data-scene="cinema" data-p="Shaha01/CiniPhille" data-shot="cinema">
+      <div class="stage">
+        <div class="film__screen"><div class="scr " data-clip></div><i class="film__leader" aria-hidden="true"><b>3</b><b>2</b><b>1</b></i><p class="subs film__subs" data-desc></p></div>
+        <div class="film__man"><canvas class="actor" data-cast="film" aria-hidden="true"></canvas></div>
+        <div class="film__say"><p class="card"><b lang="ja">第三話</b><span data-i18n="o.e3">Последний сеанс</span></p><h2 class="name film__name" data-t="CiniPhille">CiniPhille</h2><p class="go"><a class="btn btn--hot" data-demo href="#" target="_blank" rel="noopener"><span data-i18n="projects.demo">Live demo</span></a><a class="btn" data-code href="#" target="_blank" rel="noopener"><span data-i18n="projects.code">Код</span></a></p></div>
+        <p class="film__jp" lang="ja" aria-hidden="true">最終上映</p>
+      </div>
+    </section>
+
+    <!-- ============ 4: neon ============ -->
+    <section class="ep ep--neon" data-scene="neon" data-p="Shaha01/Cyberpunk2077-VUE" data-shot="night">
+      <div class="stage">
+        <div class="neon__man"><canvas class="actor" data-cast="neon" aria-hidden="true"></canvas></div>
+        <div class="neon__head"><p class="card"><b lang="ja">第四話</b><span data-i18n="o.e4">Город не спит</span></p><h2 class="name neon__name" aria-label="Cyberpunk 2077"><span data-t="CYBERPUNK" aria-hidden="true">CYBERPUNK</span><span data-t="2077" aria-hidden="true">2077</span></h2></div>
+        <div class="neon__holo"><div class="scr " data-clip></div><i aria-hidden="true"></i></div>
+        <div class="neon__say"><p class="subs" data-desc></p><p class="go"><a class="btn btn--hot" data-demo href="#" target="_blank" rel="noopener"><span data-i18n="projects.demo">Live demo</span></a><a class="btn" data-code href="#" target="_blank" rel="noopener"><span data-i18n="projects.code">Код</span></a></p></div>
+        <p class="neon__jp" lang="ja" aria-hidden="true">眠らない街</p>
+      </div>
+    </section>
+
+    <!-- ============ 5: match point ============ -->
+    <section class="ep ep--pong" data-scene="sport" data-cx=".66" data-cy=".42" data-p="Shaha01/PingPong" data-shot="pong">
+      <div class="stage" id="court">
+        <div class="pong__head"><p class="card"><b lang="ja">第五話</b><span data-i18n="o.e5">Матч-пойнт</span></p><h2 class="name pong__name" aria-label="Ping Pong"><span aria-hidden="true" data-t="PING">PING</span><span aria-hidden="true" data-t="PONG">PONG</span></h2></div>
+        <div class="pong__man"><canvas class="actor" data-cast="pong" id="batman" aria-hidden="true"></canvas></div>
+        <p class="pong__score" aria-hidden="true"><b id="scoreA">14</b><i>:</i><b>13</b></p>
+        <div class="pong__shot"><div class="scr " data-clip></div></div>
+        <div class="pong__say"><p class="subs" data-desc></p><p class="go"><a class="btn btn--hot" data-demo href="#" target="_blank" rel="noopener"><span data-i18n="projects.demo">Live demo</span></a><a class="btn" data-code href="#" target="_blank" rel="noopener"><span data-i18n="projects.code">Код</span></a></p><p class="hint" data-i18n="o.hit">Нажми на экран: удар!</p></div>
+        <p class="pong__boom" id="boom" lang="ja" aria-hidden="true">パァン！</p>
+      </div>
+    </section>
+
+    <!-- ============ 6: the journey ============ -->
+    <section class="ep ep--kana" id="app" data-scene="summer" data-shot="kana">
+      <div class="stage" id="field">
+        <div class="kana__head"><p class="card"><b lang="ja">第六話</b><span data-i18n="o.e6">Путешествие по кане</span></p><p class="kana__jp" lang="ja" aria-hidden="true">かなたび</p><h2 class="name kana__name" data-t="Kanatabi">Kanatabi</h2></div>
+        <div class="kana__man"><canvas class="actor" data-cast="road" aria-hidden="true"></canvas></div>
+        <canvas class="kana__grass" id="grass" aria-hidden="true"></canvas>
+        <div class="kana__phone"><div class="scr" data-clip></div></div>
+        <div class="kana__say"><p class="subs" data-i18n="app.text"></p><p class="go"><a class="btn btn--hot" href="#" data-link="telegram" target="_blank" rel="noopener"><span data-i18n="app.cta">Узнать о релизе первым</span></a><span class="kana__soon"><small data-i18n="app.badge">Скоро в</small> <b>Google Play</b></span></p><p class="hint" data-i18n="o.catch">Ветер несёт кану. Нажми на знак, и он скажет, как читается.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ the character sheet ============ -->
+    <section class="ep ep--sheet" id="about" data-paper aria-labelledby="aboutTitle">
+      <div class="sheet">
+        <p class="sheet__tab"><b lang="ja">人物設定資料</b><span data-i18n="o.sheet">Лист персонажа</span></p>
+        <div class="sheet__turn" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+          <canvas class="actor" data-cast="front"></canvas><canvas class="actor" data-cast="side"></canvas><canvas class="actor" data-cast="back"></canvas>
+          <p class="note n1" data-i18n="o.n1">волосы назад, ветер есть всегда</p>
+          <p class="note n2" data-i18n="o.n2">поло с белым кантом</p>
+          <p class="note n3" lang="ja">正面</p><p class="note n4" lang="ja">横顔</p><p class="note n5" lang="ja">後姿</p>
+        </div>
+        <div class="sheet__text">
+          <h2 class="sheet__name" id="aboutTitle"><ruby>SHAHRIYOR<rt lang="ja">シャフリヨル</rt></ruby></h2>
+          <p class="sheet__p1" data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+          <p class="go"><a class="btn btn--ink" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a><a class="btn btn--line" href="#" data-link="github" target="_blank" rel="noopener"><span>GitHub</span></a></p>
+        </div>
+        <dl class="sheet__facts">
+          <div><dt data-i18n="about.f.age">Возраст</dt><dd data-age>19 лет</dd></div>
+          <div><dt data-i18n="about.f.uni">Университет</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+          <div><dt data-i18n="about.f.stack">Стек</dt><dd>JavaScript · Vue · Three.js · Python · AI / ML</dd></div>
+          <div><dt>GitHub</dt><dd><span data-repos>32</span> <span data-i18n="projects.repos">публичных репозиториев</span></dd></div>
+        </dl>
+        <ul class="sheet__faces" aria-hidden="true">
+          <li><canvas class="actor" data-cast="calm"></canvas><span data-i18n="o.f1">код заработал</span></li>
+          <li><canvas class="actor" data-cast="loud"></canvas><span data-i18n="o.f2">финиш гонки</span></li>
+          <li><canvas class="actor" data-cast="late"></canvas><span data-i18n="o.f3">«ещё одна серия»</span></li>
+        </ul>
+        <div class="sheet__ink" aria-hidden="true"><i style="--c:#271b26"></i><i style="--c:#f6c19c"></i><i style="--c:#c97a68"></i><i style="--c:#e08c35"></i><i style="--c:#1c1a25"></i><i style="--c:#f8f3ea"></i><i style="--c:#e0283a"></i></div>
+      </div>
+    </section>
+
+    <!-- ============ the ending ============ -->
+    <section class="ep ep--end" id="contact" data-scene="dusk" data-flow aria-labelledby="contactTitle">
+      <div class="stage">
+        <div class="end__man"><canvas class="actor" data-cast="dusk" aria-hidden="true"></canvas></div>
+        <div class="end__roll" aria-hidden="true"><div id="roll"></div></div>
+      </div>
+      <div class="end__flow">
+        <div class="end__box">
+          <h2 class="end__title" id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+          <form class="msg" id="msgForm" novalidate hidden>
+            <p class="msg__note" data-i18n="msg.note"></p>
+            <div class="msg__row">
+              <label><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+              <label><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+            </div>
+            <label><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+            <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg__foot"><button class="btn btn--hot" type="submit"><span data-i18n="msg.send">Отправить</span></button><p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p></div>
+          </form>
+          <div class="end__mail"><a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a><button class="copy" type="button" data-copy-email data-i18n="contact.copy">Копировать</button></div>
+          <ul class="end__links">
+            <li><a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a></li>
+          </ul>
+        </div>
+        <a class="end__next" href="../../life.html"><b lang="ja" aria-hidden="true">つづく</b><span data-i18n="o.next">Продолжение следует</span><small data-i18n="pit.title">Вне кода: <em>F1, игры, аниме и жизнь.</em></small></a>
+      </div>
+      <footer class="footer">
+        <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+          <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+          <span class="credit__name">Abrorov Shahriyor</span>
+          <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+        <span>© <span data-year>2026</span> SHA · Portfolio</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- rain, petals, sparks, the ball; and the white cut between two episodes -->
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ BOTTOM BAR: the player ============ -->
+  <nav class="tape" id="tape" data-i18n-attr="aria-label:o.tape">
+    <button class="tape__op" type="button" id="playClip2" data-i18n-attr="aria-label:o.play,title:o.play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>OP</button>
+    <p class="tape__now" id="tapeNow" aria-hidden="true"></p>
+    <ol class="tape__line" id="tapeLine"></ol>
+    <p class="tape__time" aria-hidden="true"><b id="tapeTime">00:00</b> / 24:00</p>
+  </nav>
+
+  <script src="../../assets/vendor/lenis.min.js?v=79e3a064"></script>
+  <script src="../../assets/js/config.js?v=8a5a8cef"></script>
+  <script src="../../assets/js/i18n.js?v=70452ceb"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=a67c2355"></script>
+  <script src="../../assets/js/switch.js?v=d301deff"></script>
+  <script src="ink.js?v=4b8e6476"></script>
+  <script src="hero.js?v=454ceb40"></script>
+  <script src="props.js?v=181edf25"></script>
+  <script src="cast.js?v=5c4e2a89"></script>
+  <script src="sky.js?v=ed7bd00a"></script>
+  <script src="clip.js?v=9bef67c9"></script>
+  <script src="main.js?v=b2e0f1e0"></script>
+</body>
+</html>

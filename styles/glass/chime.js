@@ -55,6 +55,7 @@
       else if (v === 6) { [0, 0.34, 0.52, 1.1].forEach((t, i) => bloop([300, 390, 260, 440][i], 0.055, [-0.3, 0.2, 0, 0.4][i], t)); for (let i = 0; i < 9; i++) L.tone({ f: 980, dur: 0.022, vol: 0.014, t: 0.5 + Math.floor(i / 3) * 0.5 + (i % 3) * 0.055, a: 0.002, rel: 0.018, pan: 0.5 }); }
       else if (v === 7) [261.6, 392, 523.25, 587.33, 783.99, 880].forEach((f, i) => L.tone({ f, dur: 2.2 - i * 0.1, vol: 0.026, t: i * 0.16, a: 0.35, rel: 1.4, pan: (i - 2.5) * 0.25 }));
       else if (v === 8) for (let i = 0; i < 6; i++) bloop(120 + Math.random() * 160, 0.05, (Math.random() - 0.5) * 0.8, i * 0.17 + Math.random() * 0.08);
+      else if (v === 9) { L.noise({ dur: 0.5, vol: 0.06, type: "bandpass", f: 300, f2: 2600, q: 1.2, a: 0.3, rel: 0.12 }); [0.42, 0.79].forEach((t, i) => { L.tone({ f: 132, f2: 44, t, dur: 0.4, vol: 0.18 - i * 0.05, a: 0.002, rel: 0.34 }); [293.7, 440, 587.3].forEach((f) => L.tone({ f: f * (i ? 1.189 : 1), type: "triangle", t, dur: i ? 0.9 : 0.3, vol: 0.030, a: 0.004, rel: i ? 0.7 : 0.2 })); }); } // speed lines and two hits of the band
     },
     under: (v) => muffle(v),
     /* a letter goes into the plaster: a dull knock and a breath of dust; a groove is full of amber */
