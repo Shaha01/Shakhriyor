@@ -44,7 +44,7 @@
   <link rel="preload" as="image" href="styles/studio/calm.webp">
   <link rel="preload" as="font" type="font/woff2" href="styles/studio/fonts/playfair-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="styles/studio/fonts/golos-cyrillic.woff2" crossorigin>
-  <link rel="stylesheet" href="styles/studio/style.css?v=60a6c4ad">
+  <link rel="stylesheet" href="styles/studio/style.css?v=3544d2f6">
   <link rel="stylesheet" href="assets/css/switch.css?v=415aaa30">
   <!-- with WebGL2 the page stands still over one canvas; without it, or when less motion is asked for, it is a plain page -->
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl");</script>
@@ -65,6 +65,7 @@
       <a href="#projects" data-i18n="nav.projects">Проекты</a>
       <a href="#about" data-i18n="nav.about">Обо мне</a>
       <a href="#contact" data-i18n="nav.contact">Контакты</a>
+      <button class="styles" type="button" data-style-open aria-haspopup="dialog" data-i18n="style.btn">Стиль</button>
       <div class="langs" role="group" data-i18n-attr="aria-label:st.lang"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
     </nav>
   </header>
@@ -73,7 +74,10 @@
     <section class="hero"><div class="in">
       <h1><span>Abrorov</span> <span>Shahriyor</span></h1>
       <p data-i18n="st.hero">Full Stack-разработчик из Ташкента. Делаю веб-приложения целиком: от интерфейса до деплоя.</p>
-      <div class="langs" role="group" data-i18n-attr="aria-label:st.lang"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <div class="tools">
+        <div class="langs" role="group" data-i18n-attr="aria-label:st.lang"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+        <button class="styles" type="button" data-style-open aria-haspopup="dialog" data-i18n="style.btn">Стиль</button>
+      </div>
     </div></section>
 
     <!-- main.js puts the project screens here: assets/js/config.js, field "studio" -->
