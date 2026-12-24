@@ -50,8 +50,8 @@
       "gx.traj.3.title": "Поступление в TSUE",
       "gx.traj.3.text": "Ташкентский государственный экономический университет — совмещаю учёбу с разработкой собственных проектов.",
       "gx.traj.4.meta": "Сейчас",
-      "gx.traj.4.title": "AI / ML и Kanatobi",
-      "gx.traj.4.text": "Изучаю искусственный интеллект и машинное обучение, готовлю к открытому релизу приложение Kanatobi в Google Play.",
+      "gx.traj.4.title": "AI / ML и Kanatabi",
+      "gx.traj.4.text": "Изучаю искусственный интеллект и машинное обучение, готовлю к открытому релизу приложение Kanatabi в Google Play.",
 
       "gx.skills.label": "03 · Окрестности",
       "gx.skills.title": "Десять дисциплин. Одна гравитация.",
@@ -68,7 +68,7 @@
       "gx.skills.4.text": "REST API, интеграции с внешними сервисами, релеи и деплой.",
       "gx.skills.5.name": "AI & ML",
       "gx.skills.5.text": "Изучение моделей машинного обучения, нейросетей и практических AI-пайплайнов.",
-      "gx.skills.6.name": "Mobile · Kanatobi",
+      "gx.skills.6.name": "Mobile · Kanatabi",
       "gx.skills.6.text": "Разработка мобильного приложения для изучения японского языка и подготовка к релизу.",
       "gx.skills.7.name": "UI/UX & Motion",
       "gx.skills.7.text": "GSAP, микровзаимодействия, типографика и внимание к деталям.",
@@ -146,8 +146,8 @@
       "gx.traj.3.title": "Joined TSUE",
       "gx.traj.3.text": "Tashkent State University of Economics — balancing university studies with building products.",
       "gx.traj.4.meta": "Now",
-      "gx.traj.4.title": "AI / ML & Kanatobi",
-      "gx.traj.4.text": "Exploring artificial intelligence and machine learning while preparing Kanatobi for Google Play release.",
+      "gx.traj.4.title": "AI / ML & Kanatabi",
+      "gx.traj.4.text": "Exploring artificial intelligence and machine learning while preparing Kanatabi for Google Play release.",
 
       "gx.skills.label": "03 · Neighbourhood",
       "gx.skills.title": "Ten disciplines. One gravity.",
@@ -164,7 +164,7 @@
       "gx.skills.4.text": "REST APIs, third-party integrations, relays and deployment.",
       "gx.skills.5.name": "AI & ML",
       "gx.skills.5.text": "Studying machine learning models, neural networks and practical AI workflows.",
-      "gx.skills.6.name": "Mobile · Kanatobi",
+      "gx.skills.6.name": "Mobile · Kanatabi",
       "gx.skills.6.text": "Building a Japanese learning mobile app and preparing its public launch.",
       "gx.skills.7.name": "UI/UX & Motion",
       "gx.skills.7.text": "GSAP, micro-interactions, typography and attention to detail.",
@@ -242,8 +242,8 @@
       "gx.traj.3.title": "TDIU ga o‘qishga kirish",
       "gx.traj.3.text": "Toshkent davlat iqtisodiyot universiteti — o‘qish va shaxsiy loyihalarni birga olib borish.",
       "gx.traj.4.meta": "Hozir",
-      "gx.traj.4.title": "AI / ML va Kanatobi",
-      "gx.traj.4.text": "Sun’iy intellekt va mashinaviy o‘qitishni o‘rganish hamda Kanatobi ilovasini Google Play reliziga tayyorlash.",
+      "gx.traj.4.title": "AI / ML va Kanatabi",
+      "gx.traj.4.text": "Sun’iy intellekt va mashinaviy o‘qitishni o‘rganish hamda Kanatabi ilovasini Google Play reliziga tayyorlash.",
 
       "gx.skills.label": "03 · Atrof",
       "gx.skills.title": "O‘nta yo‘nalish. Bitta tortishish.",
@@ -260,7 +260,7 @@
       "gx.skills.4.text": "REST API, tashqi xizmatlar bilan integratsiya va deploy.",
       "gx.skills.5.name": "AI & ML",
       "gx.skills.5.text": "Mashinaviy o‘qitish modellari, neyrotarmoqlar va amaliy AI yechimlar.",
-      "gx.skills.6.name": "Mobile · Kanatobi",
+      "gx.skills.6.name": "Mobile · Kanatabi",
       "gx.skills.6.text": "Yapon tilini o‘rganish uchun mobil ilova yaratish va relizga tayyorlash.",
       "gx.skills.7.name": "UI/UX & Motion",
       "gx.skills.7.text": "GSAP, mikro-animatsiyalar, tipografika va detallarga e’tibor.",
@@ -405,7 +405,7 @@
     statusEl.innerHTML = KIT.t(key) + (withMail ? ' <a href="mailto:' + KIT.esc(KIT.links.email) + '" style="text-decoration:underline">' + KIT.esc(KIT.links.email) + "</a>" : "");
   });
 
-  /* ------------------------------------------------ Kanatobi phone loop */
+  /* ------------------------------------------------ Kanatabi phone loop */
   if (!KIT.env.reduced) {
     var kanaList = [
       ["あ", "a", ["ka", "a", "sa", "ta"], 1],
@@ -796,7 +796,7 @@
     ["[0.000] cpu0: shahriyor online", ""],
     ["[0.012] memory: 10 disciplines mapped", ""],
     ["[0.027] mount /dev/tsue-2025", "ok"],
-    ["[0.041] modules: vue python threejs ai-ml kanatobi", ""],
+    ["[0.041] modules: vue python threejs ai-ml kanatabi", ""],
     ["[0.058] link github.com/Shaha01", "ok"],
     ["[0.073] init galaxy", "final"],
   ];

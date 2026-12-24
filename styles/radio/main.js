@@ -37,7 +37,7 @@
       "r.st.air": "Эфир",
       "r.st.host": "Ведущий",
       "r.onair": "В эфире",
-      "r.rds": "Пишу на Vue и Three.js, изучаю AI и ML|Kanatobi уже на закрытом тесте в Google Play|За Red Bull и Макса — всегда|После кода: CS2, шахматы и аниме",
+      "r.rds": "Пишу на Vue и Three.js, изучаю AI и ML|Kanatabi уже на закрытом тесте в Google Play|За Red Bull и Макса — всегда|После кода: CS2, шахматы и аниме",
       "r.rdsNext": "Следующая строка",
       "r.listen": "Слушать проекты",
       "r.country": "Узбекистан",
@@ -61,7 +61,7 @@
       "r.st.air": "On air",
       "r.st.host": "Host",
       "r.onair": "On air",
-      "r.rds": "I write Vue and Three.js and I'm learning AI and ML|Kanatobi is already in closed testing on Google Play|Red Bull and Max, always|After code: CS2, chess and anime",
+      "r.rds": "I write Vue and Three.js and I'm learning AI and ML|Kanatabi is already in closed testing on Google Play|Red Bull and Max, always|After code: CS2, chess and anime",
       "r.rdsNext": "Next line",
       "r.listen": "Tune in to the projects",
       "r.country": "Uzbekistan",
@@ -85,7 +85,7 @@
       "r.st.air": "Efir",
       "r.st.host": "Boshlovchi",
       "r.onair": "Efirda",
-      "r.rds": "Vue va Three.js'da yozaman, AI va ML o'rganyapman|Kanatobi Google Play'da yopiq testda|Red Bull va Maks — doim|Koddan keyin: CS2, shaxmat va anime",
+      "r.rds": "Vue va Three.js'da yozaman, AI va ML o'rganyapman|Kanatabi Google Play'da yopiq testda|Red Bull va Maks — doim|Koddan keyin: CS2, shaxmat va anime",
       "r.rdsNext": "Keyingi satr",
       "r.listen": "Loyihalarni tinglash",
       "r.country": "O'zbekiston",
@@ -606,9 +606,9 @@
   }
 
   /* ---------------------------------------------------------
-     Kanatobi: the cassette
+     Kanatabi: the cassette
      --------------------------------------------------------- */
-  const KANA = [["あ", "a"], ["か", "ka"], ["さ", "sa"], ["た", "ta"], ["な", "na"], ["ひ", "hi"], ["み", "mi"], ["よ", "yo"], ["る", "ru"], ["ん", "n"], ["カ", "ka"], ["ト", "to"], ["ビ", "bi"], ["ロ", "ro"], ["ネ", "ne"]];
+  const KANA = [["あ", "a"], ["か", "ka"], ["さ", "sa"], ["た", "ta"], ["な", "na"], ["ひ", "hi"], ["み", "mi"], ["よ", "yo"], ["る", "ru"], ["ん", "n"], ["カ", "ka"], ["タ", "ta"], ["ビ", "bi"], ["ロ", "ro"], ["ネ", "ne"]];
   let kanaIdx = 0, deckVisible = false, deckProg = 0, reelSpin = 0, reelBoost = 0;
   const reels = [$("#reelL"), $("#reelR")];
   function nextKana() {
@@ -892,7 +892,7 @@
       gsap.from(".fine__st", { opacity: 0, duration: 0.3, stagger: 0.06, ease: "steps(3)", scrollTrigger: { trigger: ".fine", start: "top 90%", once: true } });
     }
 
-    // Kanatobi
+    // Kanatabi
     ScrollTrigger.create({ trigger: ".deck", start: "top bottom", end: "bottom top", onUpdate: (s) => { deckProg = s.progress; } });
     if (!reduced) {
       gsap.from(cassBody, { y: 90, rotateX: 55, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".deck", start: "top 75%", once: true, onEnter: () => setTimeout(() => SFX.play("r-clunk"), 500) } });

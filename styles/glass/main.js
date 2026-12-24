@@ -2,7 +2,7 @@
    НАСКВОЗЬ · page
    The page outside is quiet and white. A drop of amber glass lives on it, and through the glass
    you see what everything is made of. This file: the first wall with the name, its inner drawing, day and night, intro, input.
-   Scrolling flies the camera from wall to wall: flight.js. Projects: xray.js, Kanatobi: kana.js, inside the drop: dive.js, the wall of the guest: contact.js, the screen as a window: window.js, the menu of narrow windows: menu.js.
+   Scrolling flies the camera from wall to wall: flight.js. Projects: xray.js, Kanatabi: kana.js, inside the drop: dive.js, the wall of the guest: contact.js, the screen as a window: window.js, the menu of narrow windows: menu.js.
    Data: KIT (config.js, i18n.js). Rendering: engine.js + shaders.js. Movement of the glass: drop.js. Sound: chime.js.
    ========================================================== */
 (() => {

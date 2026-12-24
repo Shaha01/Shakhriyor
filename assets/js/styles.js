@@ -1,6 +1,6 @@
 /* ==========================================================
    Style registry: every look of the portfolio.
-   Loaded in <head> of index.html, life.html and styles/<id>/index.html.
+   Loaded in <head> of index.html (Studio, the main style), racing.html, life.html and styles/<id>/index.html.
    On the home page it sends a returning visitor straight to the style they picked last time.
    ready: false → the style shows in the menu as "coming soon".
    ========================================================== */
@@ -11,7 +11,10 @@
   var root = me ? me.src.replace(/assets\/js\/styles\.js(\?.*)?$/, "") : "";
 
   var LIST = [
-    { id: "f1", path: "", ready: true, world: "speed", bg: "#050506", accent: "#ff2a3d",
+    { id: "studio", path: "", ready: true, world: "main", bg: "#c4c4c3", accent: "#d9342b",
+      name: { ru: "Студия", en: "Studio", uz: "Studiya" },
+      line: { ru: "Коротко о главном: портрет в студии, а за спиной экран с проектами.", en: "The short version: a studio portrait with the projects on a screen behind.", uz: "Qisqa va aniq: studiyadagi portret, orqada esa loyihalar ekrani." } },
+    { id: "f1", path: "racing.html", ready: true, world: "speed", bg: "#050506", accent: "#ff2a3d",
       name: { ru: "Гонки", en: "Racing", uz: "Poyga" },
       line: { ru: "Стартовые огни, телеметрия и трасса вместо полосы прокрутки.", en: "Start lights, telemetry and a race track instead of a scrollbar.", uz: "Start chiroqlari, telemetriya va aylantirish chizig'i o'rnida trassa." } },
     { id: "manga", path: "styles/manga/", ready: true, world: "anime", bg: "#ffffff", accent: "#e3171e",
@@ -62,6 +65,7 @@
   ];
 
   var WORLDS = {
+    main: { ru: "Основной стиль", en: "Main style", uz: "Asosiy uslub" },
     speed: { ru: "Скорость", en: "Speed", uz: "Tezlik" },
     anime: { ru: "Аниме", en: "Anime", uz: "Anime" },
     games: { ru: "Игры", en: "Games", uz: "O'yinlar" },
@@ -86,18 +90,21 @@
   var html = document.documentElement;
   var current = html.getAttribute("data-style") || "f1";
 
+  // the saved choice; the key was "style" while Racing was the home page, so everyone starts from Studio once
+  var KEY = "style.v2", HOME = "studio";
+
   // file:// has no directory index, so local previews need the file name
   function href(s) {
     var p = root + s.path;
-    return location.protocol === "file:" ? p + "index.html" : p;
+    return location.protocol === "file:" && !/\.html$/.test(p) ? p + "index.html" : p;
   }
 
   /* ---------- home page: jump to the saved style ---------- */
   if (html.hasAttribute("data-style-home")) {
     var q = /[?&]style=([a-z0-9]+)/.exec(location.search);
-    if (q && byId[q[1]] && byId[q[1]].ready) store.set("style", q[1]);
-    var want = store.get("style");
-    if (want && want !== "f1" && byId[want] && byId[want].ready) {
+    if (q && byId[q[1]] && byId[q[1]].ready) store.set(KEY, q[1]);
+    var want = store.get(KEY);
+    if (want && want !== HOME && byId[want] && byId[want].ready) {
       html.style.background = byId[want].bg;
       html.style.visibility = "hidden";
       location.replace(href(byId[want]) + location.hash);
@@ -124,13 +131,13 @@
     root: root,
     current: current,
     href: href,
-    saved: function () { return store.get("style") || "f1"; },
+    saved: function () { return store.get(KEY) || HOME; },
     /* where the visitor came from, if they arrived through the menu (a style may run its own intro with it) */
     arrival: function () { return arrive; },
     go: function (id, from) {
       var s = byId[id];
       if (!s || !s.ready) return false;
-      store.set("style", id);
+      store.set(KEY, id);
       session.set("styleArrive", JSON.stringify({ id: id, from: current, at: Date.now(), x: from && from.x, y: from && from.y }));
       location.href = href(s);
       return true;

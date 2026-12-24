@@ -1,7 +1,7 @@
 /* ==========================================================
    НАСКВОЗЬ · kana
-   Kanatobi stands on the end wall of the hall. The drop is cast into a glass phone, and the phone gives a tiny lesson:
-   four signs, か な と び, together the name of the app. A right answer sends the glass sign flying out of the phone,
+   Kanatabi stands on the end wall of the hall. The drop is cast into a glass phone, and the phone gives a tiny lesson:
+   four signs, か な た び, together the name of the app. A right answer sends the glass sign flying out of the phone,
    it turns in the air, lands in its mould in the wall and fills it with amber.
    The phone and the signs are drawn by the engine (shaders.js: PHONE, SIGN), the screen of the phone is drawn here.
    Real buttons lie under the glass, so the lesson works with a keyboard, a screen reader and without 3D as well.
@@ -16,8 +16,8 @@
     uz: { "k.lesson": "Mini-dars: nomni yig'ing", "k.ask": "Qanday o'qiladi?", "k.done": "Nom yig'ildi", "k.again": "Yana bir bor" },
   });
   /* sign, how it reads (Russian, Latin), three wrong answers */
-  const SIGNS = [["か", "ка", "ka", [["са", "sa"], ["та", "ta"], ["ха", "ha"]]], ["な", "на", "na", [["ма", "ma"], ["ра", "ra"], ["ва", "wa"]]], ["と", "то", "to", [["со", "so"], ["ко", "ko"], ["но", "no"]]], ["び", "би", "bi", [["пи", "pi"], ["хи", "hi"], ["ри", "ri"]]]];
-  const TITLE = "Kanatobi", KANA = SIGNS.map((s) => s[0]).join(""), FIRST = TITLE.length;
+  const SIGNS = [["か", "ка", "ka", [["са", "sa"], ["та", "ta"], ["ха", "ha"]]], ["な", "на", "na", [["ма", "ma"], ["ра", "ra"], ["ва", "wa"]]], ["た", "та", "ta", [["са", "sa"], ["ка", "ka"], ["ха", "ha"]]], ["び", "би", "bi", [["пи", "pi"], ["хи", "hi"], ["ри", "ri"]]]];
+  const TITLE = "Kanatabi", KANA = SIGNS.map((s) => s[0]).join(""), FIRST = TITLE.length;
   const back = (t, s = 1.5) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2), inOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
 
   window.GLASS.createKana = function (X) {
@@ -95,7 +95,7 @@
       const q = pad(), r = q.s / 2; if (!done) { c.strokeStyle = col(105, 0, 0); c.setLineDash([5 * u, 5 * u]); c.beginPath(); c.moveTo(q.x - r, q.y); c.lineTo(q.x + r, q.y); c.moveTo(q.x, q.y - r); c.lineTo(q.x, q.y + r); c.stroke(); c.setLineDash([]); } c.strokeStyle = col(150, 0, 0); c.beginPath(); c.roundRect(q.x - r, q.y - r, q.s, q.s, 14 * u); c.stroke(); // the paper every kana is learnt on
       { const e = done ? 0.9 : smooth(0.2, 0.8, born), g = c.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 1.15); g.addColorStop(0, col(80 * e, 0, 34 * e)); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, q.y - r * 1.2, W, r * 2.4); }
       c.textAlign = "center"; c.font = font(14.5 * u, 550); c.fillStyle = col(0, 200, 0);
-      if (done) { c.font = `800 ${(46 * u).toFixed(1)}px "M PLUS 1p", sans-serif`; c.fillStyle = col(120, 0, 150); c.fillText(KANA, W / 2, q.y + 6 * u); c.font = font(15 * u, 650); c.fillStyle = col(0, 245, 0); c.fillText("Kanatobi", W / 2, q.y + 34 * u); c.font = font(14.5 * u, 550); c.fillStyle = col(0, 200, 0); }
+      if (done) { c.font = `800 ${(46 * u).toFixed(1)}px "M PLUS 1p", sans-serif`; c.fillStyle = col(120, 0, 150); c.fillText(KANA, W / 2, q.y + 6 * u); c.font = font(15 * u, 650); c.fillStyle = col(0, 245, 0); c.fillText("Kanatabi", W / 2, q.y + 34 * u); c.font = font(14.5 * u, 550); c.fillStyle = col(0, 200, 0); }
       c.fillText(K.t(done ? "k.done" : "k.ask"), W / 2, (spots[0] ? spots[0].y : H * 0.68) - 15 * u);
       spots.forEach((s, i) => {
         if (done && i) return; const wd = done ? wide : s.w, x = done ? X0 : s.x, m = mark && mark.k === i ? mark : null, off = btns[i].disabled, yes = m && m.ok ? 1 : 0, f = m && !off ? 1 : hover === i ? 0.42 : 0; c.beginPath(); c.roundRect(x + 1, s.y + 1, wd - 2, s.h - 2, Math.min(s.h * 0.34, 17 * u));

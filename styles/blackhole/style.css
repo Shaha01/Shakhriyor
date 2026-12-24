@@ -183,7 +183,7 @@ html:not(.gl-live) .bh-glow { display: none; }
 .card__links a:hover { background: var(--hot); color: #1c0d02; box-shadow: 0 0 24px -4px rgba(255, 154, 60, .8); }
 .card__meta { font-size: 12.5px; color: var(--muted); }
 
-/* ---------- Kanatobi ---------- */
+/* ---------- Kanatabi ---------- */
 .app { position: relative; z-index: 1; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: calc(var(--nav) + 40px) var(--side) 80px; }
 .app__sys { position: relative; height: min(640px, 80svh); display: grid; place-items: center; }
 .ring { position: absolute; inset: 0; pointer-events: none; }

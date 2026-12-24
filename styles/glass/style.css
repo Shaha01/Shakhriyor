@@ -182,7 +182,7 @@ ul { padding: 0; list-style: none; }
 .fx .has-inside .pj__screen { cursor: none; }
 .pj__screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#amber); }
 
-/* ---------- Kanatobi: words on the end wall, a glass phone in front of it ---------- */
+/* ---------- Kanatabi: words on the end wall, a glass phone in front of it ---------- */
 .app { --ph: min(74svh, 700px, 46vw); display: grid; grid-template-columns: minmax(0, 44rem) auto; gap: clamp(36px, 7vw, 130px); align-items: center; justify-content: center; padding: 84px calc(var(--gutter) + clamp(20px, 4.6vw, 72px)) 40px var(--gutter); } /* the phone hangs in front of the wall and looks bigger than its place: it needs room at the edge */
 .app__words { display: flex; flex-direction: column; min-width: 0; }
 .relief--app { line-height: 1; }

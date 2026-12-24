@@ -33,7 +33,10 @@ window.SITE = {
 
   /* Проекты добавляются вручную: карточки показываются в том порядке, в котором записаны.
      Поля: repo (владелец/имя на GitHub), title, lang, tag, art (запасной фон без превью: cinema | cyber | ember | lime | ice),
-     desc (ru/en/uz), demo (ссылка на live demo), preview (картинка/анимированный SVG 16:10 из media/projects). */
+     desc (ru/en/uz), demo (ссылка на live demo), preview (картинка/анимированный SVG 16:10 из media/projects).
+     studio: то же для главной («Студия»): order (порядок), короткий текст ru/en/uz, clip (запись экрана 1280×800 без звука, 6–8 с:
+     styles/studio/shots/<clip>.mp4 и кадр из неё <clip>.webp), gel (цвет света [r, g, b] от 0 до 1).
+     Без studio проект встаёт после остальных, с desc, картинкой preview и белым светом. */
   projects: [
     {
       repo: "Shaha01/CiniPhille",
@@ -48,6 +51,10 @@ window.SITE = {
       },
       demo: "https://shaha01.github.io/CiniPhille",
       preview: "media/projects/ciniphille.webp",
+      studio: { order: 3, clip: "cinema", gel: [0.80, 0.30, 0.05],
+        ru: "Каталог фильмов и сериалов на живых данных TMDB, с трейлерами и избранным.",
+        en: "A catalogue of films and series on live TMDB data, with trailers and favourites.",
+        uz: "TMDB jonli ma'lumotlari asosida filmlar va seriallar katalogi, treylerlar va sevimlilar bilan." },
     },
     {
       repo: "Shaha01/Cyberpunk2077-VUE",
@@ -62,6 +69,10 @@ window.SITE = {
       },
       demo: "https://shaha01.github.io/Cyberpunk2077-VUE/",
       preview: "media/projects/cyberpunk.webp",
+      studio: { order: 4, clip: "night", gel: [0.62, 0.55, 0.02],
+        ru: "Фан-сайт по игре: районы Найт-Сити, персонажи и хронология.",
+        en: "A fan site for the game: Night City districts, characters and the timeline.",
+        uz: "O'yin bo'yicha fan-sayt: Night City tumanlari, personajlar va xronologiya." },
     },
     {
       repo: "Shaha01/PingPong",
@@ -76,6 +87,10 @@ window.SITE = {
       },
       demo: "https://shaha01.github.io/PingPong",
       preview: "media/projects/pingpong.webp",
+      studio: { order: 5, clip: "pong", gel: [0.34, 0.07, 0.80],
+        ru: "Пинг-понг в браузере: с компьютером, вдвоём или онлайн, до 15 очков.",
+        en: "Ping pong in the browser: against the computer, a friend or online, first to 15.",
+        uz: "Brauzerda ping-pong: kompyuterga qarshi, ikki kishi yoki onlayn, 15 ochkogacha." },
     },
     {
       repo: "Shaha01/Weather-VUE",
@@ -90,6 +105,10 @@ window.SITE = {
       },
       demo: "https://shaha01.github.io/Weather-VUE/",
       preview: "media/projects/weather.webp",
+      studio: { order: 2, clip: "weather", gel: [0.03, 0.20, 0.70],
+        ru: "Погода для любого города, прогноз на 8 дней, живые дождь, снег и гроза.",
+        en: "Weather for any city, an 8-day forecast, live rain, snow and storms.",
+        uz: "Istalgan shahar ob-havosi, 8 kunlik prognoz, jonli yomg'ir, qor va momaqaldiroq." },
     },
     {
       repo: "Shaha01/F1-Maps",
@@ -104,6 +123,10 @@ window.SITE = {
       },
       demo: "https://shaha01.github.io/F1-Maps/",
       preview: "media/projects/f1-maps.webp",
+      studio: { order: 1, clip: "f1", gel: [0.80, 0.035, 0.03],
+        ru: "Трассы Формулы-1 сезона 2026 в 3D, с настоящим рельефом и симуляцией круга.",
+        en: "The 2026 Formula 1 circuits in 3D, with real elevation and a simulated lap.",
+        uz: "Formula-1 2026 mavsumi trassalari 3D'da: haqiqiy relyef va aylana simulyatsiyasi." },
     },
   ],
 

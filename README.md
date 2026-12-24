@@ -2,22 +2,28 @@
 
 Personal site: **https://shaha01.github.io/Shakhriyor/**
 
-Static site without a build step: HTML, CSS and vanilla JavaScript with GSAP (scroll animations) and Lenis (smooth scroll). Three languages: RU, EN, UZ.
+Static site without a build step: HTML, CSS and vanilla JavaScript. Three languages: RU, EN, UZ. The home page is the Studio style; the same portfolio also exists in other styles, opened with "Other styles" at the bottom of the page.
 
 ## Pages
 
 | Page | What's on it |
 | --- | --- |
-| `index.html` | Work: hero, projects, the Kanatobi app, about, contacts, CV |
+| `index.html` | Home, the Studio style: a studio portrait, projects on the LED wall behind it, the Kanatabi app, about, contacts, CV, the "Write to me" form |
+| `racing.html` | The same content in the Racing style (the home page until December 2026) |
+| `styles/<id>/index.html` | The same content in every other style, see `styles/README.md` |
 | `life.html` | Personal ("Pit stop"): Formula 1, CS2 clips, Forza garage, chess replays, anime list, photos, music |
 
-Both pages share one stylesheet and one `assets/js/main.js`; every block in the script checks that its markup exists on the current page.
+`racing.html` and `life.html` share one stylesheet and one `assets/js/main.js` (GSAP and Lenis); every block in the script checks that its markup exists on the current page.
+
+The Studio page has its own script and styles in `styles/studio/`: WebGL2 without libraries, photos `calm.webp` / `smile.webp` with maps of their edges (`-rim`), project films and stills in `shots/`. Without WebGL2 or with reduced motion the same file shows a plain page made with CSS.
+
+The visitor's choice of style is kept in `localStorage` (`style.v2`); `index.html` sends them to that style. `/?style=studio` always opens the home page.
 
 ## Where to edit content
 
 | File | Contents |
 | --- | --- |
-| `assets/js/config.js` | Links, projects, favourite anime, CV paths, chess user |
+| `assets/js/config.js` | Links, projects, favourite anime, CV paths, chess user. In a project, `studio` sets its order, film, light colour and one short sentence for the home page |
 | `assets/js/i18n.js` | All texts in three languages |
 | `assets/js/media.js` | Photo / video lists (`media/<folder>/<id>-s.webp`, `-l.webp`) |
 | `assets/js/anime.js` | Anime ratings exported from Anixart (generated) |
@@ -36,11 +42,12 @@ Both pages share one stylesheet and one `assets/js/main.js`; every block in the 
 | `python -I tools/bump-version.py .` | Adds `?v=<hash>` to css/js links in every page (also done by the workflow) |
 | `python -I tools/github-data.py .` | Regenerates `assets/js/github.js` |
 | `node tools/cv/build.mjs .` | Builds the CV PDFs (RU / EN / UZ) into `media/cv/` with headless Chrome |
-| `python -I tools/og-image.py .` | Redraws the link-preview cards `media/og.jpg` and `media/og-life.jpg` (1200×630, needs Pillow) |
+| `node tools/studio-shots.mjs .` | Shoots the home page with headless Chrome: the link-preview card `media/og.jpg` (1200×630) and the pictures of Studio for the style menu |
+| `python -I tools/og-image.py .` | Redraws the link-preview card of the personal page, `media/og-life.jpg` (1200×630, needs Pillow) |
 
 ## Self-hosted libraries
 
-GSAP, ScrollTrigger and Lenis live in `assets/vendor/`, fonts (Unbounded, Manrope, JetBrains Mono: latin, latin-ext, cyrillic) in `assets/vendor/fonts/`. The site makes no requests to third-party CDNs or Google Fonts. To update a library, replace the file and keep the name. `three.min.js` is an ES module build of three.js r187 with the passes the Oasis style needs (composer, bloom, output).
+GSAP, ScrollTrigger and Lenis live in `assets/vendor/`, fonts (Unbounded, Manrope, JetBrains Mono: latin, latin-ext, cyrillic) in `assets/vendor/fonts/`, the fonts of Studio (Golos Text, Playfair) in `styles/studio/fonts/`. The site makes no requests to third-party CDNs or Google Fonts. To update a library, replace the file and keep the name. `three.min.js` is an ES module build of three.js r187 with the passes the Oasis style needs (composer, bloom, output).
 
 The Oasis style (`styles/oasis/`) keeps its prepared island and clouds in `data/`, pictures for browsers without WebGL 2 or with reduced motion in `still/`, and asks `api.open-meteo.com` for the current weather in Tashkent (no key, no visitor data; without an answer the sky stays clear).
 

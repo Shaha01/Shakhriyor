@@ -1,4 +1,5 @@
-"""Рисует карточки для превью ссылок (Telegram, WhatsApp, соцсети): media/og.jpg и media/og-life.jpg, 1200x630.
+"""Рисует карточку для превью ссылки на life.html (Telegram, WhatsApp, соцсети): media/og-life.jpg, 1200x630.
+Карточку главной страницы media/og.jpg снимает tools/studio-shots.mjs.
 
 Запуск: python -I tools/og-image.py <папка сайта>   (нужен Pillow)
 Шрифты берутся из системных Arial Black / Consolas (Windows); на других системах поменяй FONT_* ниже.
@@ -14,7 +15,6 @@ FONT_DISPLAY = r"C:\Windows\Fonts\ariblk.ttf"
 FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
 
 CARDS = {
-    "og.jpg": (["ABROROV", "SHAHRIYOR"], "FULL STACK DEVELOPER", "learning AI & ML  /  TSUE"),
     "og-life.jpg": (["PIT", "STOP"], "OUTSIDE OF CODE", "F1  /  games  /  anime  /  music"),
 }
 

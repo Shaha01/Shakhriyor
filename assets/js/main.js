@@ -1,6 +1,6 @@
 /* ==========================================================
    ABROROV SHAHRIYOR — main.js
-   One script for both pages: index.html (work) and life.html (personal).
+   One script for both pages: racing.html (work, the Racing style) and life.html (personal).
    Every block checks that its markup is on the current page.
    ========================================================== */
 (() => {
@@ -1161,7 +1161,7 @@
   }
 
   /* ---------------------------------------------------------
-     Kanatobi phone mock
+     Kanatabi phone mock
      --------------------------------------------------------- */
   const KANA = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんアイウエオカキクケコサシスセソ";
   const rain = $("#kanaRain");

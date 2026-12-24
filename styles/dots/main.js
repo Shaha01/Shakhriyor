@@ -10,9 +10,9 @@
   const reduced = K.env.reduced, root = document.documentElement;
 
   K.addStrings({
-    ru: { "d.role": "Full Stack разработчик. Собираю веб-приложения целиком.", "d.now": "Изучаю AI и ML, учусь в TSUE.", "d.start": "Начало", "d.dark": "Включить тёмную тему", "d.light": "Включить светлую тему", "d.trace": "Обведи знак мышкой", "d.traceTouch": "Обведи знак пальцем", "d.kanaAll": "かなとび читается «Канатоби». Название собрано!", "d.skills": "Навыки", "d.skillsHint": "Выбери навык: загорятся проекты, где я его использую.", "d.bot": "Telegram-бот", "d.learn": "изучаю", "d.thanks": "Спасибо", "d.open": "Открыть", "d.air": "Фоновый звук", "d.spin": "3D-фигура" },
-    en: { "d.role": "Full Stack developer. I build web apps end to end.", "d.now": "Learning AI and ML, studying at TSUE.", "d.start": "Start", "d.dark": "Switch to the dark theme", "d.light": "Switch to the light theme", "d.trace": "Trace the sign with the mouse", "d.traceTouch": "Trace the sign with your finger", "d.kanaAll": "かなとび reads “Kanatobi”. You spelled the name!", "d.skills": "Skills", "d.skillsHint": "Pick a skill to light up the projects that use it.", "d.bot": "Telegram bot", "d.learn": "learning", "d.thanks": "Thank you", "d.open": "Open", "d.air": "Background sound", "d.spin": "3D figure" },
-    uz: { "d.role": "Full Stack dasturchi. Veb-ilovalarni to'liq yarataman.", "d.now": "AI va ML o'rganaman, TSUE talabasiman.", "d.start": "Boshi", "d.dark": "Qorong'i mavzuni yoqish", "d.light": "Yorug' mavzuni yoqish", "d.trace": "Belgini sichqoncha bilan chizing", "d.traceTouch": "Belgini barmoq bilan chizing", "d.kanaAll": "かなとび “Kanatobi” deb o'qiladi. Nomi yig'ildi!", "d.skills": "Ko'nikmalar", "d.skillsHint": "Ko'nikmani tanlang: u ishlatilgan loyihalar yonadi.", "d.bot": "Telegram bot", "d.learn": "o'rganyapman", "d.thanks": "Rahmat", "d.open": "Ochish", "d.air": "Fon ovozi", "d.spin": "3D shakl" },
+    ru: { "d.role": "Full Stack разработчик. Собираю веб-приложения целиком.", "d.now": "Изучаю AI и ML, учусь в TSUE.", "d.start": "Начало", "d.dark": "Включить тёмную тему", "d.light": "Включить светлую тему", "d.trace": "Обведи знак мышкой", "d.traceTouch": "Обведи знак пальцем", "d.kanaAll": "かなたび читается «Канатаби». Название собрано!", "d.skills": "Навыки", "d.skillsHint": "Выбери навык: загорятся проекты, где я его использую.", "d.bot": "Telegram-бот", "d.learn": "изучаю", "d.thanks": "Спасибо", "d.open": "Открыть", "d.air": "Фоновый звук", "d.spin": "3D-фигура" },
+    en: { "d.role": "Full Stack developer. I build web apps end to end.", "d.now": "Learning AI and ML, studying at TSUE.", "d.start": "Start", "d.dark": "Switch to the dark theme", "d.light": "Switch to the light theme", "d.trace": "Trace the sign with the mouse", "d.traceTouch": "Trace the sign with your finger", "d.kanaAll": "かなたび reads “Kanatabi”. You spelled the name!", "d.skills": "Skills", "d.skillsHint": "Pick a skill to light up the projects that use it.", "d.bot": "Telegram bot", "d.learn": "learning", "d.thanks": "Thank you", "d.open": "Open", "d.air": "Background sound", "d.spin": "3D figure" },
+    uz: { "d.role": "Full Stack dasturchi. Veb-ilovalarni to'liq yarataman.", "d.now": "AI va ML o'rganaman, TSUE talabasiman.", "d.start": "Boshi", "d.dark": "Qorong'i mavzuni yoqish", "d.light": "Yorug' mavzuni yoqish", "d.trace": "Belgini sichqoncha bilan chizing", "d.traceTouch": "Belgini barmoq bilan chizing", "d.kanaAll": "かなたび “Kanatabi” deb o'qiladi. Nomi yig'ildi!", "d.skills": "Ko'nikmalar", "d.skillsHint": "Ko'nikmani tanlang: u ishlatilgan loyihalar yonadi.", "d.bot": "Telegram bot", "d.learn": "o'rganyapman", "d.thanks": "Rahmat", "d.open": "Ochish", "d.air": "Fon ovozi", "d.spin": "3D shakl" },
   });
 
   /* ---------- projects on one pinned screen ---------- */
@@ -25,7 +25,7 @@
 
   /* ---------- dock ---------- */
   const dock = $("#dock");
-  const stops = [{ id: "top", key: "d.start" }, ...K.projects().map((p, i) => ({ id: "projects", frame: i, name: p.title })), { id: "app", name: "Kanatobi" }, { id: "about", key: "nav.about" }, { id: "contact", key: "nav.contact" }];
+  const stops = [{ id: "top", key: "d.start" }, ...K.projects().map((p, i) => ({ id: "projects", frame: i, name: p.title })), { id: "app", name: "Kanatabi" }, { id: "about", key: "nav.about" }, { id: "contact", key: "nav.contact" }];
   dock.innerHTML = stops.map((s) => `<a href="#${s.id}"${s.frame === 0 || s.id === "app" ? ' class="gap"' : ""}><b></b></a>`).join("");
   const links = $$("a", dock), stepH = () => (work.offsetHeight - stage.offsetHeight) / Math.max(1, count - 1);
   links.forEach((a, i) => a.addEventListener("click", (e) => {
@@ -142,8 +142,8 @@
   shotEl.addEventListener("click", () => { if (ready && view === "fig") open(); });
   spins.forEach((b) => b.addEventListener("click", () => { if (!ready) return; if (view === "fig") open(); else { show("fig"); aim({ sound: true }); manual = true; } }));
 
-  /* ---------- Kanatobi: か な と び, the visitor lights a sign up by tracing it ---------- */
-  const KANA = [["か", "ка", "ka"], ["な", "на", "na"], ["と", "то", "to"], ["び", "би", "bi"]], BRUSH = 46, kanaEl = $(".kana"), rowEl = $("#kanaRow"), sayEl = $("#kanaSay");
+  /* ---------- Kanatabi: か な た び, the visitor lights a sign up by tracing it ---------- */
+  const KANA = [["か", "ка", "ka"], ["な", "на", "na"], ["た", "та", "ta"], ["び", "би", "bi"]], BRUSH = 46, kanaEl = $(".kana"), rowEl = $("#kanaRow"), sayEl = $("#kanaSay");
   let kanaN = 0, kanaAt = Infinity, trace = { on: false, lit: 0, seen: 0 }, next = Infinity, praise = ""; const got = new Set();
   rowEl.innerHTML = KANA.map((k) => `<button type="button"><b lang="ja">${k[0]}</b><span></span></button>`).join("");
   const kanaScale = () => Math.min(kanaEl.clientWidth, kanaEl.clientHeight) / 600, read = (k) => k[K.lang() === "ru" ? 1 : 2];

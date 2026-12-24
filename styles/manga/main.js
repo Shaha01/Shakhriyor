@@ -30,7 +30,7 @@
       "m.cover.band": "Глава 1. Full Stack-разработчик из TSUE",
       "m.cover.open": "Открыть том",
       "m.ch1": "Глава 1. Full Stack-разработчик из TSUE",
-      "m.bubble": "Пишу на Vue и Three.js, изучаю AI и ML!|Kanatobi уже на закрытом тесте в Google Play!|За Red Bull и Макса — всегда!|После кода — CS2, шахматы и аниме.",
+      "m.bubble": "Пишу на Vue и Three.js, изучаю AI и ML!|Kanatabi уже на закрытом тесте в Google Play!|За Red Bull и Макса — всегда!|После кода — CS2, шахматы и аниме.",
       "m.bubble.more": "Следующая реплика",
       "m.read": "Читать проекты",
       "m.country": "Узбекистан",
@@ -44,7 +44,7 @@
       "m.cover.band": "Chapter 1. A Full Stack developer from TSUE",
       "m.cover.open": "Open the volume",
       "m.ch1": "Chapter 1. A Full Stack developer from TSUE",
-      "m.bubble": "I write Vue and Three.js and I'm learning AI and ML!|Kanatobi is already in closed testing on Google Play!|Red Bull and Max, always!|After code: CS2, chess and anime.",
+      "m.bubble": "I write Vue and Three.js and I'm learning AI and ML!|Kanatabi is already in closed testing on Google Play!|Red Bull and Max, always!|After code: CS2, chess and anime.",
       "m.bubble.more": "Next line",
       "m.read": "Read the projects",
       "m.country": "Uzbekistan",
@@ -58,7 +58,7 @@
       "m.cover.band": "1-bob. TSUE'dan Full Stack dasturchi",
       "m.cover.open": "Tomni ochish",
       "m.ch1": "1-bob. TSUE'dan Full Stack dasturchi",
-      "m.bubble": "Vue va Three.js'da yozaman, AI va ML o'rganyapman!|Kanatobi Google Play'da yopiq testda!|Red Bull va Maks — doim!|Koddan keyin: CS2, shaxmat va anime.",
+      "m.bubble": "Vue va Three.js'da yozaman, AI va ML o'rganyapman!|Kanatabi Google Play'da yopiq testda!|Red Bull va Maks — doim!|Koddan keyin: CS2, shaxmat va anime.",
       "m.bubble.more": "Keyingi gap",
       "m.read": "Loyihalarni o'qish",
       "m.country": "O'zbekiston",
@@ -228,9 +228,9 @@
   }
 
   /* ---------------------------------------------------------
-     Kanatobi: falling kana and a flash card
+     Kanatabi: falling kana and a flash card
      --------------------------------------------------------- */
-  const KANA = [["あ", "a"], ["か", "ka"], ["さ", "sa"], ["た", "ta"], ["な", "na"], ["ひ", "hi"], ["み", "mi"], ["よ", "yo"], ["る", "ru"], ["ん", "n"], ["カ", "ka"], ["ト", "to"], ["ビ", "bi"], ["ロ", "ro"], ["ネ", "ne"]];
+  const KANA = [["あ", "a"], ["か", "ka"], ["さ", "sa"], ["た", "ta"], ["な", "na"], ["ひ", "hi"], ["み", "mi"], ["よ", "yo"], ["る", "ru"], ["ん", "n"], ["カ", "ka"], ["タ", "ta"], ["ビ", "bi"], ["ロ", "ro"], ["ネ", "ne"]];
   const rain = $("#kanaRain");
   if (rain && !reduced) {
     for (let i = 0; i < 18; i++) {
@@ -488,7 +488,7 @@
       }
     });
 
-    // Kanatobi stamp + phone
+    // Kanatabi stamp + phone
     ScrollTrigger.create({ trigger: ".p-phone", start: "top 85%", end: "bottom 10%", onToggle: (s) => { phoneVisible = s.isActive; } });
     if (!reduced) {
       gsap.set("#hanko", { opacity: 0 });

@@ -2285,7 +2285,7 @@ html.mx-system body {
 
 
 /* ==========================================================================
-   Galaxy style additions: style switcher button, Kanatobi (#app), portrait
+   Galaxy style additions: style switcher button, Kanatabi (#app), portrait
    ========================================================================== */
 
 .stylebtn {
@@ -2338,7 +2338,7 @@ html.mx-system body {
   object-position: center top;
 }
 
-/* ---------- Kanatobi (#app) ---------- */
+/* ---------- Kanatabi (#app) ---------- */
 .app-sec .app-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

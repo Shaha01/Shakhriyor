@@ -444,6 +444,7 @@
     setTimeout(function () { h.remove(); }, 400);
   }
   function showHint() {
+    if (html.hasAttribute("data-no-hint")) return; // the main page stays quiet: its link to the menu is in the footer
     var ready = ST.list.filter(function (s) { return s.ready; }).length;
     var force = /[?&]hint\b/.test(location.search);
     var seen = false;

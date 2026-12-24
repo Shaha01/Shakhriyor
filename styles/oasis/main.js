@@ -12,19 +12,19 @@ K.addStrings({
   ru: {
     "o.title": "Моя<br>экосистема", "o.role": "Full Stack разработчик из Ташкента.", "o.lead": "Каждый проект здесь живой. Чем больше коммитов, тем выше он растёт.", "o.enter": "Войти в оазис", "o.scroll": "Скролл = время суток", "o.day": "Время суток и разделы", "o.load": "Остров просыпается", "o.start": "Остров", "o.dawn": "Рассвет",
     "o.skills": "Навыки", "o.skillsHint": "На этом дереве зреют мои навыки.", "o.skillsPick": "Выбери плод, и засветятся проекты, где я его использую.", "o.learn": "изучаю", "o.s.vue": "На Vue сделаны {list}.", "o.s.js": "JavaScript работает в каждом проекте на острове.", "o.s.three": "На Three.js работают {list} и сам этот остров.", "o.s.py": "На Python написан мой Telegram-бот со статистикой. На остров он не помещается.", "o.s.ai": "Этот плод ещё зреет: сейчас изучаю AI и машинное обучение.",
-    "o.kanaNext": "Следующий знак", "o.kana": "{k} читается «{r}». Нажми на духа: он покажет следующий знак.", "o.kanaAll": "かなとび читается «Канатоби». Название собрано!", "o.plant": "Напиши мне, и на поляне вырастет цветок с твоим именем.", "o.planted": "Твой цветок уже растёт.", "o.guest": "Гость", "o.end": "Светает. Заходи ещё.", "o.by": "и",
+    "o.kanaNext": "Следующий знак", "o.kana": "{k} читается «{r}». Нажми на духа: он покажет следующий знак.", "o.kanaAll": "かなたび читается «Канатаби». Название собрано!", "o.plant": "Напиши мне, и на поляне вырастет цветок с твоим именем.", "o.planted": "Твой цветок уже растёт.", "o.guest": "Гость", "o.end": "Светает. Заходи ещё.", "o.by": "и",
     "o.w.now": "Сейчас", "o.w.rain": "Дождь", "o.w.snow": "Снег", "o.w.fog": "Туман", "o.w.line": "В Ташкенте {t}, {w}. На острове так же.", "o.w.none": "Погода из Ташкента не пришла. Выбери сам.", "o.w.own": "Погоду выбираешь ты. В Ташкенте сейчас {t}, {w}.", "o.w.clear": "ясно", "o.w.cloud": "облачно", "o.w.rainy": "дождь", "o.w.snowy": "снег", "o.w.foggy": "туман", "o.w.storm": "гроза",
   },
   en: {
     "o.title": "My<br>ecosystem", "o.role": "Full Stack developer from Tashkent.", "o.lead": "Every project here is alive. The more commits it has, the taller it grows.", "o.enter": "Enter the oasis", "o.scroll": "Scroll = time of day", "o.day": "Time of day and sections", "o.load": "The island is waking up", "o.start": "Island", "o.dawn": "Dawn",
     "o.skills": "Skills", "o.skillsHint": "My skills ripen on this tree.", "o.skillsPick": "Pick a fruit to light up the projects that use it.", "o.learn": "learning", "o.s.vue": "{list} are built with Vue.", "o.s.js": "JavaScript runs in every project on the island.", "o.s.three": "{list} and this very island run on Three.js.", "o.s.py": "My Telegram stats bot is written in Python. It did not fit on the island.", "o.s.ai": "This fruit is still ripening: I'm learning AI and machine learning now.",
-    "o.kanaNext": "Next sign", "o.kana": "{k} reads “{r}”. Tap the spirit and it shows the next sign.", "o.kanaAll": "かなとび reads “Kanatobi”. You spelled the name!", "o.plant": "Write to me and a flower with your name will grow in the meadow.", "o.planted": "Your flower is already growing.", "o.guest": "Guest", "o.end": "It's getting light. Come back soon.", "o.by": "and",
+    "o.kanaNext": "Next sign", "o.kana": "{k} reads “{r}”. Tap the spirit and it shows the next sign.", "o.kanaAll": "かなたび reads “Kanatabi”. You spelled the name!", "o.plant": "Write to me and a flower with your name will grow in the meadow.", "o.planted": "Your flower is already growing.", "o.guest": "Guest", "o.end": "It's getting light. Come back soon.", "o.by": "and",
     "o.w.now": "Now", "o.w.rain": "Rain", "o.w.snow": "Snow", "o.w.fog": "Fog", "o.w.line": "Tashkent: {t}, {w}. The island has the same weather.", "o.w.none": "The weather from Tashkent did not arrive. Pick your own.", "o.w.own": "You control the weather. Tashkent right now: {t}, {w}.", "o.w.clear": "clear", "o.w.cloud": "cloudy", "o.w.rainy": "rain", "o.w.snowy": "snow", "o.w.foggy": "fog", "o.w.storm": "thunderstorm",
   },
   uz: {
     "o.title": "Mening<br>ekotizimim", "o.role": "Toshkentlik Full Stack dasturchi.", "o.lead": "Bu yerda har bir loyiha tirik. Kommitlar qancha ko'p bo'lsa, u shuncha baland o'sadi.", "o.enter": "Vohaga kirish", "o.scroll": "Skroll = kun vaqti", "o.day": "Kun vaqti va bo'limlar", "o.load": "Orol uyg'onmoqda", "o.start": "Orol", "o.dawn": "Tong",
     "o.skills": "Ko'nikmalar", "o.skillsHint": "Bu daraxtda ko'nikmalarim pishadi.", "o.skillsPick": "Mevani tanlang: u ishlatilgan loyihalar yonadi.", "o.learn": "o'rganyapman", "o.s.vue": "{list} Vue'da qilingan.", "o.s.js": "JavaScript oroldagi har bir loyihada ishlaydi.", "o.s.three": "{list} va shu orolning o'zi Three.js'da ishlaydi.", "o.s.py": "Statistika yuritadigan Telegram botim Python'da yozilgan. U orolga sig'madi.", "o.s.ai": "Bu meva hali pishmoqda: hozir AI va mashinali o'rganishni o'rganyapman.",
-    "o.kanaNext": "Keyingi belgi", "o.kana": "{k} «{r}» deb o'qiladi. Ruhni bosing: u keyingi belgini ko'rsatadi.", "o.kanaAll": "かなとび «Kanatobi» deb o'qiladi. Nomi yig'ildi!", "o.plant": "Menga yozing, maysazorda ismingiz bilan gul o'sib chiqadi.", "o.planted": "Gulingiz allaqachon o'smoqda.", "o.guest": "Mehmon", "o.end": "Tong otmoqda. Yana keling.", "o.by": "va",
+    "o.kanaNext": "Keyingi belgi", "o.kana": "{k} «{r}» deb o'qiladi. Ruhni bosing: u keyingi belgini ko'rsatadi.", "o.kanaAll": "かなたび «Kanatabi» deb o'qiladi. Nomi yig'ildi!", "o.plant": "Menga yozing, maysazorda ismingiz bilan gul o'sib chiqadi.", "o.planted": "Gulingiz allaqachon o'smoqda.", "o.guest": "Mehmon", "o.end": "Tong otmoqda. Yana keling.", "o.by": "va",
     "o.w.now": "Hozir", "o.w.rain": "Yomg'ir", "o.w.snow": "Qor", "o.w.fog": "Tuman", "o.w.line": "Toshkentda {t}, {w}. Orolda ham shunday.", "o.w.none": "Toshkent ob-havosi kelmadi. O'zingiz tanlang.", "o.w.own": "Ob-havoni siz tanlaysiz. Toshkentda hozir {t}, {w}.", "o.w.clear": "ochiq havo", "o.w.cloud": "bulutli", "o.w.rainy": "yomg'ir", "o.w.snowy": "qor", "o.w.foggy": "tuman", "o.w.storm": "momaqaldiroq",
   },
 });
@@ -73,7 +73,7 @@ function pickSkill(i) {
 $$("button", fruits).forEach((b, i) => b.addEventListener("click", () => pickSkill(i)));
 
 /* ---------- the spirit spells the name of the app ---------- */
-const KANA = [["か", "ка", "ka"], ["な", "на", "na"], ["と", "то", "to"], ["び", "би", "bi"]], kanaBtn = $("#kana"), kanaSay = $("#kanaSay"); let kana = 0;
+const KANA = [["か", "ка", "ka"], ["な", "на", "na"], ["た", "та", "ta"], ["び", "би", "bi"]], kanaBtn = $("#kana"), kanaSay = $("#kanaSay"); let kana = 0;
 const sayKana = () => { const [k, ru, la] = KANA[kana]; kanaSay.textContent = kana === 3 ? K.t("o.kanaAll") : K.t("o.kana", { k, r: K.lang() === "ru" ? ru : la }); };
 function nextKana() {
   kana = (kana + 1) % 4; kanaBtn.textContent = KANA[kana][0]; sayKana(); K.sfx.play(kana === 3 ? "o-chord" : "o-hop", kana);
@@ -150,7 +150,7 @@ document.addEventListener("click", (e) => {
   e.preventDefault(); const id = a.getAttribute("href").slice(1); go(a.dataset.stop ? +a.dataset.stop : stopOf(id)); history.replaceState(null, "", id === "top" ? location.pathname + location.search : "#" + id); K.sfx.play("o-fly");
 });
 stage.addEventListener("focusin", (e) => { const i = cards.indexOf(e.target.closest(".pj")); if (E && i >= 0 && !cards[i].classList.contains("is-on")) requestAnimationFrame(() => go(i + 1)); }); // after the browser's own scrolling
-const dayLine = $("#dayLine"), dot = $("i", dayLine), dayTime = $("#dayTime"), dayNames = [() => K.t("o.start"), ...list.map((x) => () => x.p.title), () => "Kanatobi", () => K.t("o.skills"), () => K.t("nav.about"), () => K.t("nav.contact"), () => K.t("o.dawn")];
+const dayLine = $("#dayLine"), dot = $("i", dayLine), dayTime = $("#dayTime"), dayNames = [() => K.t("o.start"), ...list.map((x) => () => x.p.title), () => "Kanatabi", () => K.t("o.skills"), () => K.t("nav.about"), () => K.t("nav.contact"), () => K.t("o.dawn")];
 dayLine.insertAdjacentHTML("beforeend", dayNames.map((_, i, a) => `<a href="#${i === 0 ? "top" : i <= N ? "projects" : sections[i - N - 1][0]}" data-stop="${i}" style="left:${i / (a.length - 1) * 100}%"><b></b></a>`).join(""));
 const dayLinks = $$("a", dayLine);
 
@@ -160,7 +160,7 @@ function pin(id, label, stop) {
   const el = document.createElement("button"); el.type = "button"; el.className = "tag"; tags.append(el); pins.push({ id, el, label, stop });
   el.addEventListener("click", () => { go(stop); K.sfx.play("o-fly"); }); el.addEventListener("pointerenter", () => { if (E) E.hot = id; }); el.addEventListener("pointerleave", () => { if (E) E.hot = null; });
 }
-list.forEach(({ p, plant }, i) => pin(plant.id, () => p.title, i + 1)); pin("sprout", () => "Kanatobi", N + 1); pin("skills", () => K.t("o.skills"), N + 2);
+list.forEach(({ p, plant }, i) => pin(plant.id, () => p.title, i + 1)); pin("sprout", () => "Kanatabi", N + 1); pin("skills", () => K.t("o.skills"), N + 2);
 function guestTag(flower, name) {
   const el = document.createElement("span"), p = { guest: flower, el, label: () => name || K.t("o.guest") }; el.className = "tag tag--guest"; el.style.setProperty("--c", "#" + flower.color.getHexString()); el.textContent = p.label(); tags.append(el); p.w = el.offsetWidth; p.h = el.offsetHeight; pins.push(p);
 }
@@ -271,7 +271,7 @@ if (root.classList.contains("live")) {
   const seed = $("#seed"), commits = {}, low = matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 700; list.forEach((x) => { if (x.p.commits) commits[x.plant.id] = x.p.commits; });
   try {
     const { createOasis } = await import($("[data-engine]").href), isle = await createOasis({ canvas, low, commits, data: window.OASIS_DATA, onProgress: (p) => seed.style.setProperty("--p", p.toFixed(2)) });
-    E = isle; measure(); applyWeather(); await document.fonts.load('700 190px "Kana"', "かなとび").catch(() => {}); E.setKana("か"); guests.forEach((g) => guestTag(E.plantGuest(g.h, true), g.n)); await E.ready(stops[0].view);
+    E = isle; measure(); applyWeather(); await document.fonts.load('700 190px "Kana"', "かなたび").catch(() => {}); E.setKana("か"); guests.forEach((g) => guestTag(E.plantGuest(g.h, true), g.n)); await E.ready(stops[0].view);
     E.onHit = (s) => { if (current === 3) S.play("o-tock", s); }; E.onFlash = () => setTimeout(() => S.play("o-thunder"), 350);
     const i = location.hash ? stopOf(location.hash.slice(1)) : -1; if (i > 0) go(i); sy = scrollY; E.meadow = 0;
     if (sy < H * 0.2) { // the island grows while the camera rises over it

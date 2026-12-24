@@ -1,6 +1,6 @@
 /* ==========================================================
    НАСКВОЗЬ · dive
-   Behind Kanatobi the page swallows you: the drop rolls up to the camera, a window opens in it, and you are inside the amber.
+   Behind Kanatabi the page swallows you: the drop rolls up to the camera, a window opens in it, and you are inside the amber.
      about   the portrait, kept in the resin like a leaf, and bubbles with skills: push them, burst them
      path    a thread runs through the other styles of this site, each lives in its own bubble (worlds.js); scrolling moves you along it
    The pictures of the inside are drawn by deep.js. Labels and texts are ordinary HTML, so everything can be read, selected,
@@ -49,7 +49,7 @@
       lis.forEach((e, i) => { const s = spots[i], b = e.children[0].style; b.left = (s.x - Rb - s.L).toFixed(1) + "px"; b.top = (s.y - Rb - s.T).toFixed(1) + "px"; b.width = b.height = (Rb * 2).toFixed(1) + "px"; });
     }
 
-    /* ---------- the drop swallows the camera. x: 0 = in front of Kanatobi, 1 = in front of the portrait ---------- */
+    /* ---------- the drop swallows the camera. x: 0 = in front of Kanatabi, 1 = in front of the portrait ---------- */
     const T0 = 0.05, T1 = 0.42; let ball = null, was = 0, pushed = false, iced = false;
     function ballStep(dt, x) {
       const k = clamp((x - T0) / (T1 - T0)); if (S.phone) { if (x < 0.20) return; app.quit(); }

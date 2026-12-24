@@ -734,9 +734,9 @@ void main(){
   fallIndex.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) goFall(+b.dataset.i); });
 
   /* ---------------------------------------------------------
-     Kanatobi: kana on orbit around the phone
+     Kanatabi: kana on orbit around the phone
      --------------------------------------------------------- */
-  const KANA = [["あ", "a"], ["か", "ka"], ["さ", "sa"], ["た", "ta"], ["な", "na"], ["は", "ha"], ["ま", "ma"], ["や", "ya"], ["ら", "ra"], ["わ", "wa"], ["ん", "n"], ["カ", "ka"], ["ナ", "na"], ["ト", "to"], ["ビ", "bi"], ["ロ", "ro"]];
+  const KANA = [["あ", "a"], ["か", "ka"], ["さ", "sa"], ["た", "ta"], ["な", "na"], ["は", "ha"], ["ま", "ma"], ["や", "ya"], ["ら", "ra"], ["わ", "wa"], ["ん", "n"], ["カ", "ka"], ["ナ", "na"], ["タ", "ta"], ["ビ", "bi"], ["ロ", "ro"]];
   const ring = $("#ring"), sys = $(".app__sys");
   ring.innerHTML = KANA.map(([k]) => `<span>${k}</span>`).join("");
   const ringEls = $$("span", ring);
