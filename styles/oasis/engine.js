@@ -299,9 +299,11 @@ export async function createOasis({ canvas, base = "", low = false, commits = {}
   }
 
   /* ---------- keeps the frame rate: first fewer pixels, then fewer blades ---------- */
-  const pace = { sum: 0, n: 0, skip: 50, level: 0, good: 0 };
-  function adapt(ms) { if (pace.skip-- > 0 || ms > 250) return; pace.sum += ms; if (++pace.n < 45) return; const avg = pace.sum / pace.n; pace.sum = pace.n = 0; if (avg > 90 && pace.level === 6) pace.lost = true; if (avg > 21 && pace.level < 6) { pace.level++; pace.good = 0; apply(); } else if (avg < 12.5 && pace.level > 0 && ++pace.good > 8 && !pace.hold) { pace.level--; pace.good = 0; pace.hold = true; apply(); } }
-  function apply() { const l = pace.level; size.scale = [1, 0.85, 0.72, 0.62, 0.55, 0.48, 0.42][l]; blade.instanceCount = Math.round(blade.userData.max * [1, 1, 0.8, 0.65, 0.5, 0.4, 0.3][l]); pace.skip = 20; resize(); }
+  const pace = { sum: 0, ms: [], skip: 8, level: 0, good: 0, bad: 0 };
+  function adapt(ms) { // the middle frame of the last 0.7 s decides, so a single stall changes nothing; while the island grows it does not go below level 2
+    if (pace.skip-- > 0 || ms > 250) return; pace.sum += ms; pace.ms.push(ms); if (pace.ms.length < 45 && pace.sum < 700) return; const mid = pace.ms.sort((a, b) => a - b)[pace.ms.length >> 1]; pace.sum = 0; pace.ms = [];
+    pace.bad = mid > 90 && pace.level === 6 ? pace.bad + 1 : 0; if (pace.bad > 5) pace.lost = true; if (mid > 21 && pace.level < (time < 5 ? 2 : 6)) { pace.level++; pace.good = 0; apply(); } else if (mid < 12.5 && pace.level > 0 && ++pace.good > 8 && !pace.hold) { pace.level--; pace.good = 0; pace.hold = true; apply(); } }
+  function apply() { const l = pace.level; size.scale = [1, 0.85, 0.72, 0.62, 0.55, 0.48, 0.42][l]; blade.instanceCount = Math.round(blade.userData.max * [1, 1, 0.8, 0.65, 0.5, 0.4, 0.3][l]); pace.skip = 8; resize(); }
 
   const api = {
     hour: 23.6, grow: Object.fromEntries(PLANTS.map((p) => [p, 1])), open: {}, shown: {}, seeds: 1, hot: null, hotSkill: -1, meadow: 99, plants, places: D.places, isle, cam, scene, sun, renderer: r, guests, wx, pace, info: r.info, onHit: null, onFlash: null,
