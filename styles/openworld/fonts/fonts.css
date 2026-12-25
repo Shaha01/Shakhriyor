@@ -1,0 +1,5 @@
+/* subsets of Google Fonts (all under the SIL Open Font License), made by design/openworld/fonts.py */
+@font-face { font-family: 'Sofia Sans Extra Condensed'; font-style: normal; font-weight: 800; font-display: swap; src: url(sofia-sans-extra-condensed-800.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(sofia-sans-500.woff2) format('woff2'); }
+@font-face { font-family: 'Sofia Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(sofia-sans-700.woff2) format('woff2'); }
+@font-face { font-family: 'Zen Maru Gothic'; font-style: normal; font-weight: 900; font-display: swap; src: url(zen-maru-gothic-900.woff2) format('woff2'); }

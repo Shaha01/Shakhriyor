@@ -57,6 +57,8 @@ The Tunnel style (`styles/tunnel/`) turns scrolling into a throttle: `engine.js`
 
 The Neural net style (`styles/neural/`) trains a real network of 256 neurons in a Web Worker (`brain.js`): from the coordinates of a point it learns the colour of the portrait and of every project screen; `scene.js` draws the weights and answers of that same network with WebGL 2. The hiragana reader on the Kanatabi stop is a second small network, trained beforehand (`kana.bin`). Fonts: Commissioner and Noto Sans JP (SIL Open Font License).
 
+The Open world style (`styles/openworld/`) is a small driving game in a Tashkent built by code with three.js (`world.js`, `geo.js`, `shaders.js`, the plan of the city in `city.js`): scrolling drives along the route, "Take the wheel" gives the car to the visitor. It asks `api.open-meteo.com` for the temperature in Tashkent, like Oasis. Pictures for browsers without WebGL 2 or with reduced motion are in `still/`; after a change of the modules `engine.js` imports, update their `?v=` too.
+
 ## Contact form → Telegram
 
 The "Write to me" form is hidden until `contact.endpoint` is set in `assets/js/config.js`. It posts JSON to `/api/contact` of the owner's Telegram bot (a separate private project, `statsbot/contact.py`), which holds the token, rate-limits and filters spam, and forwards the message to a private channel. The bot answers `200` ok, `400` empty fields, `429` too many messages, `502` Telegram unavailable; the page shows a matching message in the visitor's language. The bot's README describes the HTTPS address (Caddy exposes only this one path).

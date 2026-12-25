@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru" data-style="openworld">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../assets/js/styles.js?v=135bcbb9"></script>
+  <link data-engine href="engine.js?v=ddf12ae9">
+  <script>
+    /* live = the 3D city; flat = the same page over still pictures (reduced motion, no WebGL 2) */
+    (function (h) {
+      var gl = false; try { var g = document.createElement("canvas").getContext("webgl2"); gl = !!g; if (g && g.getExtension("WEBGL_lose_context")) g.getExtension("WEBGL_lose_context").loseContext(); } catch (e) { /* no WebGL */ }
+      var live = gl && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.STYLE_WAITS = true; h.className += " js " + (live ? "live loading" : "flat");
+      if (live) ["../../assets/vendor/three.min.js", document.querySelector("[data-engine]").href].forEach(function (u) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = u; document.head.appendChild(l); });
+    })(document.documentElement);
+  </script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио как игра: ночной Ташкент, машина и шесть миссий.">
+  <meta name="theme-color" content="#120a24">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="The portfolio as a game: Tashkent at night, a car and six missions">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/openworld-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d47b8'/%3E%3Cpath fill='%23ffb238' d='M32 8l7 9.900 12-2-2 12L58 32l-9 5 2 12-12-2-7 9-7-9-12 2 2-12-9-5 9-5-2-12 12 2z'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/sofia-sans-extra-condensed-800.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/sofia-sans-500.woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=51d8cc82">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=415aaa30">
+  <link rel="stylesheet" href="style.css?v=47dc089a">
+</head>
+<body data-title="meta.title">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 1l4.600 4 6-.4.4 6L31 16l-4 5.400-.4 6-6-.4L16 31l-4.600-4-6 .4-.4-6L1 16l4-5.400.4-6 6 .4z"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12.500"/><path d="M4 14.500c7-2.500 17-2.500 24 0M13 18l-3 9M19 18l3 9"/></g><circle cx="16" cy="16" r="3.600" fill="currentColor"/></symbol>
+    <symbol id="i-map" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round" d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3zM12 5v19M20 8v19"/></symbol>
+    <symbol id="i-up" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3l11 12h-7v14h-8V15H5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" d="M7 7l18 18M25 7L7 25"/></symbol>
+  </svg>
+
+  <canvas class="city" id="city" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="bar">
+    <a class="plate-no" href="#top" data-go="top" aria-label="Abrorov Shahriyor"><i>01</i><b><span data-age-num>19</span> SHA</b></a>
+    <button class="lvl" type="button" data-map>
+      <span class="lvl__star"><svg aria-hidden="true"><use href="#i-star"/></svg><b data-age-num>19</b></span>
+      <span class="lvl__txt"><span data-i18n="w.level">Уровень</span><i class="lvl__bar"><i id="xp"></i></i></span>
+    </button>
+    <nav class="nav" data-i18n-attr="aria-label:w.mapTitle">
+      <a href="#projects" data-go="f1" data-i18n="nav.projects">Проекты</a>
+      <a href="#app" data-go="kana">Kanatabi</a>
+      <a href="#about" data-go="about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-go="contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="bar__right">
+      <button class="ib ib--map" type="button" data-map data-i18n-attr="aria-label:w.mapKey,title:w.mapKey"><svg aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="w.map">Карта</span></button>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <button class="ib snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w" d="M16 9.500a3.500 3.500 0 0 1 0 5M18.500 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg></button>
+      <button class="ib ib--style" type="button" data-style-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13l5 5-5 5H3z"/><path d="M7 12h6"/></svg><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main id="road">
+    <section class="hero" id="top">
+      <div class="hero__in">
+        <div class="town">
+          <h1><span>Abrorov</span> <span>Shahriyor</span></h1>
+          <p data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</p>
+        </div>
+        <p class="hero__lead" data-i18n="w.lead"></p>
+        <p class="hero__acts">
+          <button class="btn btn--go" type="button" data-ride="f1"><svg aria-hidden="true"><use href="#i-up"/></svg><span data-i18n="w.go">Поехали</span></button>
+          <button class="btn btn--wheel" type="button" data-drive><svg aria-hidden="true"><use href="#i-wheel"/></svg><span data-i18n="w.drive">Сесть за руль</span></button>
+        </p>
+      </div>
+    </section>
+
+    <!-- five missions, built by main.js from config.js -->
+    <div id="projects"></div>
+
+    <section class="ms ms--kana" id="app" data-place="kana" aria-labelledby="h-kana">
+      <div class="stage">
+        <article class="card card--red">
+          <p class="card__where"><span class="num"><svg aria-hidden="true"><use href="#i-star"/></svg><b>6</b></span><span data-i18n="w.p.kana">Японский сад</span></p>
+          <h2 id="h-kana">Kanatabi</h2>
+          <div class="kana" role="group" data-i18n-attr="aria-label:w.kana">
+            <button type="button" lang="ja" data-kana="0" aria-label="か, ka">か</button><button type="button" lang="ja" data-kana="1" aria-label="な, na">な</button><button type="button" lang="ja" data-kana="2" aria-label="た, ta">た</button><button type="button" lang="ja" data-kana="3" aria-label="び, bi">び</button>
+          </div>
+          <p class="kana__say" id="kanaSay" aria-live="polite"></p>
+          <p class="card__text" data-i18n="app.text"></p>
+          <p class="card__tags"><span data-i18n="app.sub">Изучай японский</span><span data-i18n="app.status">Закрытое тестирование</span></p>
+          <p class="card__acts"><a class="btn btn--white" href="#" data-link="telegram" target="_blank" rel="noopener"><span data-i18n="app.cta">Узнать о релизе первым</span></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="spot spot--about" id="about" data-place="about" aria-labelledby="aboutTitle">
+      <div class="spot__in">
+        <div class="lic">
+          <div class="lic__head"><b data-i18n="w.lic">Водительское удостоверение</b><span>SHA CITY · 01</span></div>
+          <div class="lic__photo"><img src="../studio/calm.webp" width="853" height="880" alt="" loading="lazy"></div>
+          <dl class="lic__f">
+            <div><dt>1</dt><dd>Abrorov</dd></div>
+            <div><dt>2</dt><dd>Shahriyor</dd></div>
+            <div><dt>3</dt><dd><span data-age>19 лет</span>, <span data-i18n="w.uz">Узбекистан</span></dd></div>
+            <div><dt>4</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+            <div><dt>5</dt><dd>Full Stack</dd></div>
+            <div><dt>6</dt><dd>GitHub · <span data-repos>32</span></dd></div>
+          </dl>
+          <ul class="lic__cats" data-i18n-attr="aria-label:about.f.stack">
+            <li><b>JS</b><span>JavaScript</span></li><li><b>VUE</b><span>Vue, Vite</span></li><li><b>3D</b><span>Three.js, GSAP</span></li><li><b>PY</b><span>Python</span></li><li class="is-new"><b>AI</b><span data-i18n="w.learn">учусь</span></li>
+          </ul>
+        </div>
+        <div class="note">
+          <h2 id="aboutTitle" data-i18n="about.title">Код, скорость <em>и амбиции.</em></h2>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+          <p class="card__acts"><a class="btn btn--white" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a><a class="btn btn--line" href="#" data-link="github" target="_blank" rel="noopener"><span>GitHub</span></a></p>
+          <div class="more" id="more" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spot spot--contact" id="contact" data-place="contact" aria-labelledby="contactTitle">
+      <div class="spot__in">
+        <h2 id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+        <form class="post" id="msgForm" novalidate hidden>
+          <label class="post__msg"><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="7" maxlength="2000" required></textarea></label>
+          <div class="post__side">
+            <div class="post__top"><p data-i18n="w.post">Открытка из Ташкента</p>
+              <svg class="stamp" viewBox="0 0 84 100" aria-hidden="true"><path class="stamp__p" d="M4 4h76v92H4z"/><path class="stamp__s" d="M9 9h66v82H9z"/><circle cx="56" cy="30" r="9" fill="#ffb238"/><path fill="#fff3df" d="M40 14h2l1.500 34h4l2 5h-4l6 34h-4l-6.500-24L34.500 87h-4l6-34h-4l2-5h4z"/><path fill="#35d6c8" d="M9 91V79c0-7 6-9 8-13 2 4 8 6 8 13v12zM58 91V82c0-5 5-7 6.500-11 1.500 4 6.500 6 6.500 11v9z"/></svg>
+            </div>
+            <label><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+            <label><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+            <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="post__foot"><button class="btn btn--blue" type="submit"><span data-i18n="msg.send">Отправить</span></button><p id="msgStatus" role="status" aria-live="polite"></p></div>
+          </div>
+        </form>
+        <ul class="ways">
+          <li><a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></li>
+          <li class="ways__mail"><a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a><button type="button" data-copy-email data-i18n="contact.copy">Копировать</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="end" id="end">
+      <div class="town town--end" aria-hidden="true"><p class="town__n"><span>Abrorov</span> <span>Shahriyor</span></p><i></i></div>
+      <p class="end__say" data-i18n="w.end"></p>
+      <p class="hero__acts">
+        <button class="btn btn--go" type="button" data-go="top"><span data-i18n="w.again">Ещё раз</span></button>
+        <button class="btn btn--wheel" type="button" data-drive><svg aria-hidden="true"><use href="#i-wheel"/></svg><span data-i18n="w.drive">Сесть за руль</span></button>
+      </p>
+      <footer class="footer">
+        <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+          <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+          <span class="credit__name">Abrorov Shahriyor</span>
+          <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+        <span>© <span data-year>2026</span> SHA · Portfolio</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ the ride: small map, next place, speed, time of the night ============ -->
+  <aside class="hud" id="hud" data-i18n-attr="aria-label:w.map">
+    <button class="mini" type="button" data-map data-i18n-attr="aria-label:w.mapKey,title:w.mapKey"><canvas id="mini" width="300" height="300"></canvas></button>
+    <div class="hud__col">
+      <p class="next" aria-hidden="true"><svg id="arrow"><use href="#i-up"/></svg><span><b id="questName"></b><i id="questDist"></i></span></p>
+      <p class="dials" aria-hidden="true"><b id="kmh">0</b><span data-i18n="w.kmh">км/ч</span><b id="clock">19:15</b></p>
+      <button class="btn btn--wheel seat" id="seat" type="button" data-drive data-i18n-attr="aria-label:w.drive"><svg aria-hidden="true"><use href="#i-wheel"/></svg><span data-i18n="w.drive">Сесть за руль</span></button>
+      <button class="btn btn--go back" id="back" type="button" hidden><svg aria-hidden="true"><use href="#i-wheel"/></svg><span data-i18n="w.back">Ехать дальше</span></button>
+    </div>
+  </aside>
+
+  <!-- ============ behind the wheel ============ -->
+  <div class="wheel" id="wheel" hidden>
+    <div class="quests"><p data-i18n="w.quests">Миссии</p><ol id="quests"></ol></div>
+    <button class="btn btn--line out" id="out" type="button"><svg aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="w.out">Выйти из машины</span></button>
+    <p class="keys" id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <i data-i18n="w.k1"></i></span><span><kbd data-i18n="w.space">пробел</kbd> <i data-i18n="w.k2"></i></span><span><kbd>M</kbd> <i data-i18n="w.map"></i></span><span><kbd>Esc</kbd> <i data-i18n="w.k3"></i></span></p>
+    <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+    <button class="hand" id="hand" type="button" tabindex="-1" data-i18n="w.hand">Ручник</button>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <!-- ============ the big map ============ -->
+  <dialog class="atlas" id="atlas" aria-labelledby="atlasTitle">
+    <div class="atlas__map" id="atlasMap"><canvas id="big" width="1060" height="1160"></canvas><div id="atlasPins"></div></div>
+    <div class="atlas__side">
+      <h2 id="atlasTitle" data-i18n="w.mapTitle">Карта города</h2>
+      <p class="atlas__lvl"><span class="lvl__star"><svg aria-hidden="true"><use href="#i-star"/></svg><b data-age-num>19</b></span><span id="lvlSay"></span></p>
+      <ol id="atlasList"></ol>
+      <p class="atlas__hint" id="atlasHint"></p>
+    </div>
+    <button class="ib atlas__x" id="atlasX" type="button" data-i18n-attr="aria-label:w.close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </dialog>
+
+  <div class="veil" id="veil" aria-hidden="true"><i></i></div>
+  <div class="load" id="load" role="status"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="loadStar"></g></svg><p data-i18n="w.load">Включаем фонари</p></div>
+
+  <script src="../../assets/js/config.js?v=8a5a8cef"></script>
+  <script src="../../assets/js/i18n.js?v=70452ceb"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=a67c2355"></script>
+  <script src="../../assets/js/switch.js?v=d301deff"></script>
+  <script src="city.js?v=86022acb"></script>
+  <script src="map.js?v=86ac1181"></script>
+  <script src="sounds.js?v=acc62fea"></script>
+  <script src="words.js?v=7a5fd290"></script>
+  <script src="main.js?v=2cb3d8fe"></script>
+</body>
+</html>
