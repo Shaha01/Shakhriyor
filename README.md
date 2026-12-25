@@ -59,6 +59,8 @@ The Neural net style (`styles/neural/`) trains a real network of 256 neurons in 
 
 The Open world style (`styles/openworld/`) is a small driving game in a Tashkent built by code with three.js (`world.js`, `geo.js`, `shaders.js`, the plan of the city in `city.js`): scrolling drives along the route, "Take the wheel" gives the car to the visitor. It asks `api.open-meteo.com` for the temperature in Tashkent, like Oasis. Pictures for browsers without WebGL 2 or with reduced motion are in `still/`; after a change of the modules `engine.js` imports, update their `?v=` too.
 
+The Summon style (`styles/summon/`) is a floor of 10,680 glazed tiles drawn with three.js: the visitor's stroke is mirrored around the circle (`floor.js`, `seals.js`), closing it starts the eclipse (`engine.js`), and the projects stand inside portal cards (`card.js`, `portals.js`). Fonts: El Messiri, Alegreya Sans, Kaisei Decol (SIL Open Font License). Pictures for browsers without WebGL 2 or with reduced motion are in `still/`; the modules carry their own `?v=`, update them after a change.
+
 ## Contact form → Telegram
 
 The "Write to me" form is hidden until `contact.endpoint` is set in `assets/js/config.js`. It posts JSON to `/api/contact` of the owner's Telegram bot (a separate private project, `statsbot/contact.py`), which holds the token, rate-limits and filters spam, and forwards the message to a private channel. The bot answers `200` ok, `400` empty fields, `429` too many messages, `502` Telegram unavailable; the page shows a matching message in the visitor's language. The bot's README describes the HTTPS address (Caddy exposes only this one path).

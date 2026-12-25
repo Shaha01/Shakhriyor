@@ -1,0 +1,6 @@
+/* subsets of Google Fonts (all under the SIL Open Font License), made by design/summon/fonts.py */
+@font-face { font-family: 'El Messiri'; font-style: normal; font-weight: 700; font-display: swap; src: url(el-messiri-700.woff2) format('woff2'); }
+@font-face { font-family: 'El Messiri'; font-style: normal; font-weight: 500; font-display: swap; src: url(el-messiri-500.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(alegreya-sans-500.woff2) format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(alegreya-sans-800.woff2) format('woff2'); }
+@font-face { font-family: 'Kaisei Decol'; font-style: normal; font-weight: 700; font-display: swap; src: url(kaisei-decol-700.woff2) format('woff2'); }

@@ -131,6 +131,11 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
     });
+    var rc = repoCount();
+    if (rc && lang === "ru") { // the noun follows the number: 31 репозиторий, 33 репозитория, 35 репозиториев
+      var r1 = rc % 10, r2 = rc % 100, noun = r1 === 1 && r2 !== 11 ? "публичный репозиторий" : r1 >= 2 && r1 <= 4 && (r2 < 12 || r2 > 14) ? "публичных репозитория" : "публичных репозиториев";
+      $$('[data-i18n="projects.repos"]').forEach(function (el) { el.textContent = noun; });
+    }
     syncSound();
     subs.forEach(function (fn) { fn(lang); });
     document.dispatchEvent(new CustomEvent("sha:lang", { detail: lang }));
