@@ -26,6 +26,7 @@
     summon: { fx: 13, pic: 1, glow: [0.18, 0.66, 1] },
     arsenal: { fx: 14, pic: 1, glow: [1, 0.36, 0.08] },
     garage: { fx: 15, pic: 1, glow: [0.22, 1, 0.70] },
+    core: { fx: 16, pic: 1, glow: [0.56, 0.36, 1] },
   };
   const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => v / 255); }, say = (o) => o ? o[K.lang()] || o.en : "", shot = (id, s) => ST.root + "media/styles/" + id + "-" + s + ".webp";
   const FLY = 1.15; // seconds from the press to the other style

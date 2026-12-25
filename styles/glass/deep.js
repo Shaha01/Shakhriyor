@@ -204,8 +204,8 @@ vec3 summon(vec2 v,vec2 w,float T,float t,float l){
 // arsenal: the wheel hangs over the foam and sways, its lamps light up one after another, a new paint rolls across it every few seconds; a press brings it closer and repaints it at once
 vec3 coat(vec3 c,float n){ n=mod(n,4.); return n<.5?c:n<1.5?vec3(c.b*1.15,c.r*.7,c.g*.8):n<2.5?vec3(c.r*.6,c.b*.75,c.g*1.3):vec3(c.b*1.2,c.b*.62,c.r*.3); }
 vec3 arsenal(vec2 v,vec2 w,float T,float t,float l){
-  float hop=T<0.?0.:smoothstep(0.,.35,T); vec2 u=deepen(v*(1.-.10*hop),w*.6+vec2(.10*sin(t*.61),.07*sin(t*.47+1.)),l+1.); vec3 c=pic(u,l); float on=smoothstep(.42,.55,near(u,l+1.)), k=t/4.4, n=floor(k), a=fract(k)*4.4, e=u.x+u.y*.45;
-  float s=(a/.9)*2.6-1.3, was=n-1., now=n; if(T>=0.){ was=now; now=n+1.; s=((T-.12)/.6)*2.6-1.3; }
+  float hop=T<0.?0.:smoothstep(0.,.35,T); vec2 u=deepen(v*(1.-.10*hop),w*.6+vec2(.10*sin(t*.61),.07*sin(t*.47+1.)),l+1.); vec3 c=pic(u,l); float on=smoothstep(.42,.55,near(u,l+1.)), k=(T<0.?t:t-T)/4.4, n=floor(k), a=fract(k)*4.4, e=u.x+u.y*.45;
+  if(T>=0.){ n+=1.+floor(T/4.4); a=mod(T,4.4)-.12; } float s=(a/(T<4.4&&T>=0.?.6:.9))*2.6-1.3, was=n-1., now=n;
   float blue=smoothstep(.010,.075,c.b-max(c.r,c.g))*on; c=mix(c,mix(coat(c,was),coat(c,now),smoothstep(.02,-.02,e-s)),blue); c+=vec3(1.,.74,.42)*on*exp(-(e-s)*(e-s)*420.)*.8;
   float i=(u.x+.225)/.0315, row=smoothstep(.030,.018,abs(u.y+.372))*step(0.,i)*step(i,15.), p=T<0.?fract(t*.31)*22.:15.; c*=mix(1.,floor(i)<p?1.9:.22,row*on);
   return c; }
@@ -213,9 +213,25 @@ vec3 arsenal(vec2 v,vec2 w,float T,float t,float l){
 // garage: the car hangs in parts, a wave of paint runs from it over the whole room every few seconds, the car and the room always share one colour; a press paints at once
 vec3 enamel(float n){ n=mod(n,5.); return n<.5?vec3(.16,.65,.46):n<1.5?vec3(.78,.024,.014):n<2.5?vec3(.90,.72,.010):n<3.5?vec3(.23,.085,.80):vec3(.16,.40,.68); }
 vec3 garage(vec2 v,vec2 w,float T,float t,float l){
-  float hop=T<0.?0.:T*exp(-T*2.4)*2.6; vec2 u=deepen(v*(1.-.10*hop),w*.8+vec2(.12*sin(t*.53),.05*sin(t*.39+2.)),l+1.); vec3 c=pic(u,l); float hi=max(c.r,max(c.g,c.b)), lo=min(c.r,min(c.g,c.b)), k=t/4.2, n=floor(k), a=fract(k)*4.2, was=n-1., now=n;
-  if(T>=0.){ was=now; now=n+1.; a=T; } vec2 p=(u-vec2(-.05,.12))*vec2(1.,1.35); float d=length(p)+.05*sin(atan(p.y,p.x)*5.+t), s=a*(.55+a*1.1), on=smoothstep(.04,-.04,d-s), tint=smoothstep(.22,.55,(hi-lo)/max(hi,.02))*step(c.r,c.g);
+  float hop=T<0.?0.:T*exp(-T*2.4)*2.6; vec2 u=deepen(v*(1.-.10*hop),w*.8+vec2(.12*sin(t*.53),.05*sin(t*.39+2.)),l+1.); vec3 c=pic(u,l); float hi=max(c.r,max(c.g,c.b)), lo=min(c.r,min(c.g,c.b)), k=(T<0.?t:t-T)/4.2, n=floor(k), a=fract(k)*4.2;
+  if(T>=0.){ n+=1.+floor(T/4.2); a=mod(T,4.2); } float was=n-1., now=n; vec2 p=(u-vec2(-.05,.12))*vec2(1.,1.35); float d=length(p)+.05*sin(atan(p.y,p.x)*5.+t), s=a*(.55+a*1.1), on=smoothstep(.04,-.04,d-s), tint=smoothstep(.22,.55,(hi-lo)/max(hi,.02))*step(c.r,c.g);
   float q=c.g/.65; vec3 A=enamel(was), B=enamel(now); c=mix(c,mix(A,B,on)*q+max(q-1.,0.)*.35,tint); c+=(B*.6+.35)*exp(-(d-s)*(d-s)*300.)*step(a,2.2)*.8;
+  return c; }
+
+// core: the picture is cut into head, arms and body. One part after another comes off and goes home, every time the ground takes the next colour; a press sends all of them away and puts the robot together
+vec3 ground(float n){ n=mod(n,5.); return n<.5?vec3(.150,.060,.46):n<1.5?vec3(.40,.018,.014):n<2.5?vec3(.030,.150,.27):n<3.5?vec3(.82,.34,.46):vec3(.86,.38,.055); }
+void part(inout vec3 c,vec2 v,vec2 w,vec2 o,int i,float hot,float l){
+  vec2 q=v-o; q+=w*(max(near(q,l+3.5),.5)-.62); float x=abs(q.x); int me=q.y>-.10&&x>(q.y<.49?.325:.425)?(q.x<0.?1:2):q.y<(i==3&&x<.13?-.035:.0)?0:3; if(me!=i||abs(q.x)>.995||abs(q.y)>.995) return;
+  vec3 p=pic(q,l); float neon=smoothstep(.10,.45,min(p.g,p.b)-p.r); c=mix(c,p*1.12+vec3(.10,.75,.95)*neon*hot,smoothstep(.20,.37,near(q,l))); }
+float gone(float a){ return smoothstep(0.,.8,a)*(1.-smoothstep(1.35,1.62,a)); }
+vec3 robot(vec2 v,vec2 w,float T,float t,float l){
+  float k=(T<0.?t:t-T)/2.7, n=floor(k), a=fract(k)*2.7; bool burst=T>=0.&&T<1.9; if(T>=1.9){ n+=2.+floor((T-1.9)/2.7)+step(1.62,a); a=mod(T-1.9,2.7); }
+  float i=mod(n,3.), hot=exp(-max(a-1.62,0.)*5.)*step(1.62,a), s=(a-1.60)*2.6, now=n; vec3 e=vec3(i<.5?1.:0.,i>.5&&i<1.5?1.:0.,i>1.5?1.:0.)*gone(a);
+  if(burst){ now=n+step(1.62,a); e=max(e*(1.-smoothstep(0.,.3,T)),smoothstep(0.,.26,T)*(1.-smoothstep(vec3(.62,.80,.98),vec3(.80,.98,1.16),vec3(T)))*1.25); s=(T-1.16)*2.6; hot=exp(-abs(T-1.18)*6.)*1.6; }
+  vec2 dock=burst?vec2(0.,.2):i<.5?vec2(0.,0.):vec2(i<1.5?-.30:.30,.10); float d=length((v-dock)*vec2(1.,1.1)), on=s<0.?0.:smoothstep(.05,-.05,d-s);
+  vec3 c=mix(ground(now),ground(now+1.),on)*(1.22-.62*length(v-vec2(0.,-.1))); c+=vec3(1.,.86,.60)*(s<0.?0.:exp(-(d-s)*(d-s)*260.)*exp(-s*1.4))*.55;
+  float b=.012*sin(t*1.3); vec2 u=v+vec2(0.,b);
+  part(c,u,w,vec2(.30*e.z,.05*e.z),2,hot,l); part(c,u,w,vec2(-.30*e.y,.05*e.y),1,hot,l); part(c,u,w,vec2(0.),3,hot,l); part(c,u,w,vec2(.02*sin(t*.9),-.24*e.x+.006*sin(t*2.1)),0,hot,l);
   return c; }
 
 // styles that are not ready: a photograph in the developer, one picture grows out of another
@@ -229,7 +245,7 @@ void main(){
   vec3 c=vec3(0.), spill=uGl.rgb*exp(-max(r-1.,0.)*4.4)*smoothstep(1.72,1.12,r)*mix(.26,.40,uN)*uB.y*(.75+.45*uA.y+.25*exp(-max(T,0.)*2.)*step(0.,T));
   if(in0>0.){
     float k=min(r/WIN,1.), s=dot(n,l), px=1./(WIN*sz), lod=max(0.,log2(256.*px)+b*5.); vec2 v=e/WIN*mix(.80+.20*k*k*k,1.,go)*(1.-.05*uA.y), w=clamp((uCam.xy-uIt.xy)/uCam.z*.42,-.5,.5)*(1.-go); px=max(px,b*1.2);
-    vec3 p=F==1?race(v,w,T,px):F==2?manga(v,w,T,t,lod):F==3?radio(v,w,T,t,lod,px):F==4?hole(v,w,t,lod):F==5?dots(v,w,T,lod):F==6?oasis(v,w,t,lod):F==7?galaxy(v,w,t,lod):F==8?soon(v,t,max(uF.x,1.)):F==9?opening(v,w,T,t,lod):F==10?tunnel(v,w,T,t,lod):F==11?neural(v,w,T,t,lod):F==12?city(v,w,T,t,lod):F==13?summon(v,w,T,t,lod):F==14?arsenal(v,w,T,t,lod):F==15?garage(v,w,T,t,lod):lin(textureLod(uPic,clamp(vec2(v.x*.3125+.5,v.y*.5+.5),.004,.996),lod).rgb);
+    vec3 p=F==1?race(v,w,T,px):F==2?manga(v,w,T,t,lod):F==3?radio(v,w,T,t,lod,px):F==4?hole(v,w,t,lod):F==5?dots(v,w,T,lod):F==6?oasis(v,w,t,lod):F==7?galaxy(v,w,t,lod):F==8?soon(v,t,max(uF.x,1.)):F==9?opening(v,w,T,t,lod):F==10?tunnel(v,w,T,t,lod):F==11?neural(v,w,T,t,lod):F==12?city(v,w,T,t,lod):F==13?summon(v,w,T,t,lod):F==14?arsenal(v,w,T,t,lod):F==15?garage(v,w,T,t,lod):F==16?robot(v,w,T,t,lod):lin(textureLod(uPic,clamp(vec2(v.x*.3125+.5,v.y*.5+.5),.004,.996),lod).rgb);
     if(go>0.&&F!=8){ vec2 u=(q-uF.xy)/uF.zw*.5+.5; p=mix(p,lin(textureLod(uBig,clamp(u,.001,.999),0.).rgb),smoothstep(.10,.75,go)*uGl.a); }
     p=mix(lin(soft(uIt.xy+e*uIt.z*2.2))*mix(1.10,1.35,uN),p,uB.y)*(1.-.40*pow(k,6.)*(1.-go));
     vec3 wall=lin(soft(uIt.xy-n*uIt.z*(1.2+2.2*(1.-r))))*mix(vec3(.86,.46,.16),vec3(.60),uN)+uGl.rgb*.07*uB.y; c=mix(wall,p,smoothstep(WIN+.4*(1.-WIN),WIN-.004,r));

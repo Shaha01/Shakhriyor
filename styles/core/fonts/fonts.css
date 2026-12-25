@@ -1,0 +1,5 @@
+/* subsets of Google Fonts (all under the SIL Open Font License), made by design/core/fonts.py */
+@font-face { font-family: 'Fira Sans Extra Condensed'; font-style: italic; font-weight: 800; font-display: swap; src: url(livery.woff2) format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(text.woff2) format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(text-bold.woff2) format('woff2'); }
+@font-face { font-family: 'DotGothic16'; font-style: normal; font-weight: 400; font-display: swap; src: url(led.woff2) format('woff2'); }

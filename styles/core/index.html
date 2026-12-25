@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru" data-style="core">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../assets/js/styles.js?v=792a8cd0"></script>
+  <script>
+    (function (r) { // the page decides at once: the robot in 3D or a calm version with pictures
+      window.STYLE_WAITS = true; var gl = false, q = location.search; try { var c = document.createElement("canvas").getContext("webgl2"); gl = !!c && typeof DecompressionStream !== "undefined"; if (c) { var x = c.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } } catch (e) { /* no WebGL */ }
+      r.className = "js " + (/[?&]flat/.test(q) || !gl || matchMedia("(prefers-reduced-motion: reduce)").matches ? "flat" : "live loading");
+    })(document.documentElement);
+  </script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио с роботом SHA-19: он собирается по мере прокрутки, и каждая его деталь взята из проекта.">
+  <meta name="theme-color" content="#050608">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="The robot SHA-19 comes together as you scroll, and every part of him is a project">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/core-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314264d'/%3E%3Cpath d='M13 24h38l-4 18H17z' fill='%2307080b'/%3E%3Cpath d='M20 29h9l-2 8h-9zM35 29h9l2 8h-9z' fill='%23fff'/%3E%3Cpath d='M18 24l-4-13M46 24l4-13' stroke='%23ff7a3a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/livery.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/text.woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=750e95ff">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=415aaa30">
+  <link rel="stylesheet" href="style.css?v=f93d838f">
+</head>
+<body data-title="meta.title">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <canvas class="view" id="view" aria-hidden="true"></canvas>
+  <div class="boot" id="boot" aria-hidden="true"><i></i></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="top" id="topbar">
+    <a class="top__logo" href="#top" aria-label="Abrorov Shahriyor">SHA</a>
+    <nav class="top__nav" id="nav" data-i18n-attr="aria-label:co.menu">
+      <a href="#projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#app">Kanatabi</a>
+      <a href="#about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="top__right">
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <button class="icon snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-2 9H6zM7 9L5 3M17 9l2-6M8.5 13h2M13.5 13h2"/></svg><span data-i18n="style.btn">Стиль</span></button>
+      <button class="icon burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:co.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </header>
+
+  <main id="road">
+    <section class="stop stop--hero" id="top" data-stop="hero">
+      <div class="panel hero">
+        <h1 class="hero__name"><span lang="en">Abrorov <br>Shahriyor</span></h1>
+        <p class="hero__kick" data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</p>
+        <p class="say" data-i18n="co.line">Это SHA-19. Каждая его деталь взята из моего проекта. Листай, и он соберётся.</p>
+        <p class="acts"><button class="btn live-only" id="all" type="button" aria-pressed="false"><span id="allT" data-i18n="co.all">Собрать целиком</span></button><a class="lnk" href="#projects"><span data-i18n="nav.projects">Проекты</span></a><a class="lnk" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a></p>
+      </div>
+    </section>
+
+    <!-- the projects are added here by main.js from config.js -->
+
+    <section class="stop is-right" id="app" data-stop="kana">
+      <div class="panel job">
+        <figure class="rec"><img src="../studio/shots/kana.webp" width="1280" height="800" alt="Kanatabi" loading="lazy" decoding="async"></figure>
+        <p class="tag" data-i18n="co.p.voice">Голос</p>
+        <h2 class="title title--job">Kanatabi</h2>
+        <p class="say" data-i18n="app.text"></p>
+        <p class="part" data-i18n="co.d.kana"></p>
+        <div class="ctl live-only" id="signs" role="group" data-i18n-attr="aria-label:co.say"><button type="button" lang="ja">か</button><button type="button" lang="ja">な</button><button type="button" lang="ja">た</button><button type="button" lang="ja">び</button><button type="button" class="ctl__w" data-i18n="co.word">Всё слово</button></div>
+        <p class="meta"><span data-i18n="app.sub">Изучай японский</span><span data-i18n="app.status">Закрытое тестирование</span></p>
+        <p class="acts"><a class="btn" href="#" data-link="telegram" target="_blank" rel="noopener"><span data-i18n="app.cta">Узнать о релизе первым</span></a></p>
+      </div>
+    </section>
+
+    <section class="stop stop--about" id="about" data-stop="about" aria-labelledby="aboutTitle">
+      <div class="panel about">
+        <p class="tag" data-i18n="co.a.tag">Что у него внутри</p>
+        <h2 class="title" id="aboutTitle" data-i18n="about.title">Код, скорость <em>и амбиции.</em></h2>
+        <p class="say" data-i18n="about.p1"></p>
+        <p class="say" data-i18n="about.p2"></p>
+        <p class="say" data-i18n="about.p3"></p>
+        <p class="stack" id="stack"></p>
+        <dl class="facts">
+          <div><dt data-i18n="about.f.age">Возраст</dt><dd data-age>19 лет</dd></div>
+          <div><dt data-i18n="about.f.uni">Университет</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+          <div><dt>GitHub</dt><dd><span data-repos>32</span> <span data-i18n="projects.repos">публичных репозиториев</span></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a><a class="lnk" href="#" data-link="github" target="_blank" rel="noopener"><span>GitHub</span></a></p>
+      </div>
+    </section>
+
+    <section class="stop stop--contact is-right" id="contact" data-stop="contact" aria-labelledby="contactTitle">
+      <div class="panel post">
+        <h2 class="title" id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+        <p class="say live-only" data-i18n="co.c.text"></p>
+        <form class="msg" id="msgForm" novalidate hidden>
+          <label class="msg__a"><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+          <label class="msg__b"><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+          <label class="msg__c"><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+          <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg__foot"><button class="btn" type="submit"><span data-i18n="msg.send">Отправить</span></button><p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p></div>
+          <p class="msg__note" data-i18n="msg.note"></p>
+        </form>
+        <p class="mail"><a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a><button class="copy" type="button" data-copy-email data-i18n="contact.copy">Копировать</button></p>
+        <ul class="links">
+          <li><a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stop stop--exit" id="exit" data-stop="exit">
+      <div class="exit__say"><p class="title" data-i18n="co.end">Собран <em>целиком.</em></p><p class="acts live-only"><button class="btn" id="again" type="button"><span data-i18n="co.again">Собрать заново</span></button></p></div>
+      <footer class="footer">
+        <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+          <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+          <span class="credit__name">Abrorov Shahriyor</span>
+          <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+        <span>© <span data-year>2026</span> SHA · Portfolio</span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="court" id="court" aria-hidden="true"></div>
+  <!-- ============ ASSEMBLY: shift lights of a steering wheel, one light for every part ============ -->
+  <nav class="lights live-only" id="lights" data-i18n-attr="aria-label:co.goto"><p class="lights__n"><span data-i18n="co.build">Сборка</span> <b id="pct">10</b><i>%</i></p><ol id="lamps"></ol></nav>
+
+  <script src="../../assets/js/config.js?v=8a5a8cef"></script>
+  <script src="../../assets/js/i18n.js?v=70452ceb"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/tracks.js?v=76768120"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=48a1585a"></script>
+  <script src="../../assets/js/switch.js?v=d301deff"></script>
+  <script type="module" src="main.js?v=7b356507"></script>
+</body>
+</html>
