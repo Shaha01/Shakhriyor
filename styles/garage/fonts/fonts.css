@@ -1,0 +1,4 @@
+/* subsets of Google Fonts (all under the SIL Open Font License), made by design/garage/fonts.py */
+@font-face { font-family: 'Advent Pro'; font-style: normal; font-weight: 100 900; font-stretch: 100% 200%; font-display: swap; src: url(advent.woff2) format('woff2'); }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(onest.woff2) format('woff2'); }
+@font-face { font-family: 'Mochiy Pop One'; font-style: normal; font-weight: 400; font-display: swap; src: url(mochiy.woff2) format('woff2'); }

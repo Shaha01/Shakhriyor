@@ -59,9 +59,9 @@
     { id: "arsenal", path: "styles/arsenal/", ready: true, world: "games", bg: "#1b0f0a", accent: "#ff6015",
       name: { ru: "Арсенал", en: "Arsenal", uz: "Arsenal" },
       line: { ru: "Шесть проектов лежат в кейсе как вещи: достань, покрути, перекрась.", en: "Six projects lie in a case as objects: take one out, turn it, repaint it.", uz: "Olti loyiha keysda buyum bo'lib yotibdi: ol, aylantir, qayta bo'ya." } },
-    { id: "garage", path: "styles/garage/", ready: false, world: "speed", bg: "#07070b", accent: "#1fd8ff",
+    { id: "garage", path: "styles/garage/", ready: true, world: "speed", bg: "#6fd3b4", accent: "#ffd21f",
       name: { ru: "Гараж", en: "Garage", uz: "Garaj" },
-      line: { ru: "Машина на подиуме разбирается и собирается под каждый проект.", en: "A car on a turntable comes apart and rebuilds for each project.", uz: "Podiumdagi mashina har bir loyiha uchun qismlarga ajraladi va qayta yig'iladi." } },
+      line: { ru: "Машина разбирается в воздухе и собирается заново под каждый проект.", en: "The car comes apart in mid-air and is rebuilt for every project.", uz: "Mashina havoda qismlarga ajraladi va har bir loyiha uchun qayta yig'iladi." } },
   ];
 
   var WORLDS = {

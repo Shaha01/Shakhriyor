@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru" data-style="garage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../assets/js/styles.js?v=d652f49e"></script>
+  <script>
+    (function (r) { // the page decides at once: the garage in 3D or a calm version with pictures
+      window.STYLE_WAITS = true; var gl = false, q = location.search; try { var c = document.createElement("canvas").getContext("webgl2"); gl = !!c && typeof DecompressionStream !== "undefined"; if (c) { var x = c.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } } catch (e) { /* no WebGL */ }
+      r.className = "js " + (/[?&]flat/.test(q) || !gl || matchMedia("(prefers-reduced-motion: reduce)").matches ? "flat" : "live loading");
+    })(document.documentElement);
+  </script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио как светлый гараж: машина разбирается в воздухе и собирается заново под каждый проект.">
+  <meta name="theme-color" content="#6fd3b4">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="A bright garage: the car comes apart in the air and is rebuilt for every project">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/garage-l.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236fd3b4'/%3E%3Cg fill='none' stroke='%230b3429' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 40v-7l7-3 9-11h19l12 12 5 3v6'/%3E%3Ccircle cx='19' cy='42' r='7'/%3E%3Ccircle cx='46' cy='42' r='7'/%3E%3Cpath d='M27 43h11'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/advent.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/onest.woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=2075c0c7">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=415aaa30">
+  <link rel="stylesheet" href="style.css?v=bed557ad">
+</head>
+<body data-title="meta.title">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+
+  <canvas class="view" id="view" aria-hidden="true"></canvas>
+  <div class="boot" id="boot" aria-hidden="true"><svg viewBox="0 0 220 70"><path d="M4 50V39c0-3 2-5 5-6l27-6 27-17c5-3 10-4 16-4h40c8 0 14 2 20 7l21 15 43 6c8 1 13 5 13 11v5h-20M44 50h117M4 50h14"/><circle cx="31" cy="51" r="12"/><circle cx="178" cy="51" r="12"/></svg></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="top" id="topbar">
+    <a class="top__logo" href="#top" aria-label="Abrorov Shahriyor">SHA</a>
+    <nav class="top__nav" id="nav" data-i18n-attr="aria-label:g.menu">
+      <a href="#skills" data-i18n="about.f.stack">Стек</a>
+      <a href="#projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#app">Kanatabi</a>
+      <a href="#about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="top__right">
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <button class="icon snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd__w" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+      <button class="stylebtn" type="button" data-style-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l3-1 3.5-4H15l4 4 2 1v3"/><circle cx="7.5" cy="16" r="2.4"/><circle cx="16.5" cy="16" r="2.4"/><path d="M10 16h4"/></svg><span data-i18n="style.btn">Стиль</span></button>
+      <button class="icon burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:g.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </header>
+
+  <main id="road">
+    <section class="stop stop--hero" id="top" data-stop="hero">
+      <div class="panel hero">
+        <h1 class="hero__name"><span lang="en">Abrorov Shahriyor</span></h1>
+        <p class="hero__kick" data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</p>
+        <p class="hero__line" data-i18n="g.line">Собираю сайты и приложения целиком, от кузова до мотора.</p>
+        <p class="acts"><a class="btn" href="#projects"><span data-i18n="nav.projects">Проекты</span></a><a class="btn btn--line" href="#contact"><span data-i18n="g.c.sheet">Заказ-наряд</span></a><a class="lnk" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a></p>
+      </div>
+      <p class="hero__hint" id="hint" data-i18n="g.hint">Крути машину. Листай вниз, и она разберётся на части.</p>
+    </section>
+
+    <section class="stop stop--skills" id="skills" data-stop="skills" aria-labelledby="skillsTitle">
+      <div class="panel skills">
+        <h2 class="title" id="skillsTitle" data-i18n="g.s.title">Полный стек — <em>это вся машина</em></h2>
+        <p class="say" data-i18n="g.s.text"></p>
+      </div>
+      <ul class="units" id="units">
+        <li class="unit" data-unit="body"><button type="button" class="unit__b"><b data-i18n="g.u.body2">Интерфейсы</b><i data-i18n="g.u.body">Кузов</i><span data-i18n="g.u.body3"></span></button></li>
+        <li class="unit" data-unit="engine"><button type="button" class="unit__b"><b data-i18n="g.u.engine2">Сервер</b><i data-i18n="g.u.engine">Мотор</i><span data-i18n="g.u.engine3"></span></button></li>
+        <li class="unit" data-unit="fuel"><button type="button" class="unit__b"><b data-i18n="g.u.fuel2">Данные</b><i data-i18n="g.u.fuel">Бак и магистрали</i><span data-i18n="g.u.fuel3"></span></button></li>
+        <li class="unit" data-unit="ecu"><button type="button" class="unit__b"><b data-i18n="g.u.ecu2">AI и ML</b><i data-i18n="g.u.ecu">Блок управления</i><span data-i18n="g.u.ecu3"></span></button></li>
+      </ul>
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+    </section>
+
+    <!-- the projects are added here by main.js from config.js -->
+
+    <section class="stop" id="app" data-stop="kana" data-shot="kana">
+      <div class="panel job">
+        <p class="job__build" data-i18n="g.b.kana">Японская сборка</p>
+        <h2 class="title title--job">Kanatabi</h2>
+        <p class="say" data-i18n="app.text"></p>
+        <p class="job__what" data-i18n="g.d.kana"></p>
+        <p class="meta"><span data-i18n="app.sub">Изучай японский</span><span data-i18n="app.status">Закрытое тестирование</span></p>
+        <p class="acts"><a class="btn" href="#" data-link="telegram" target="_blank" rel="noopener"><span data-i18n="app.cta">Узнать о релизе первым</span></a></p>
+      </div>
+    </section>
+
+    <section class="stop stop--about" id="about" data-stop="about" aria-labelledby="aboutTitle">
+      <div class="panel about">
+        <p class="job__build" data-i18n="g.a.tag">Кто крутит гайки</p>
+        <h2 class="title" id="aboutTitle" data-i18n="about.title">Код, скорость <em>и амбиции.</em></h2>
+        <p class="say" data-i18n="about.p1"></p>
+        <p class="say" data-i18n="about.p2"></p>
+        <p class="say" data-i18n="about.p3"></p>
+        <dl class="facts">
+          <div><dt data-i18n="about.f.age">Возраст</dt><dd data-age>19 лет</dd></div>
+          <div><dt data-i18n="about.f.uni">Университет</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+          <div><dt>GitHub</dt><dd><span data-repos>32</span> <span data-i18n="projects.repos">публичных репозиториев</span></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a><a class="btn btn--line" href="#" data-link="github" target="_blank" rel="noopener"><span>GitHub</span></a></p>
+      </div>
+      <img class="about__man" src="../studio/calm.webp" width="853" height="880" alt="Abrorov Shahriyor" loading="lazy">
+    </section>
+
+    <section class="stop stop--contact" id="contact" data-stop="contact" aria-labelledby="contactTitle">
+      <div class="panel order">
+        <div class="sheet">
+          <header class="sheet__head">
+            <p class="sheet__kind" data-i18n="g.c.sheet">Заказ-наряд</p>
+            <p class="sheet__no"><span data-i18n="g.c.no">№</span> <span id="orderNo">0001</span></p>
+            <h2 class="title" id="contactTitle" data-i18n="contact.title">Давай создадим <em>что-то вместе.</em></h2>
+            <dl class="sheet__row"><div><dt data-i18n="g.c.date">Дата</dt><dd id="orderDate"></dd></div><div><dt data-i18n="g.c.who">Мастер</dt><dd lang="en">Abrorov Shahriyor</dd></div></dl>
+          </header>
+          <form class="msg" id="msgForm" novalidate hidden>
+            <label class="msg__a"><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+            <label class="msg__b"><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+            <label class="msg__c"><span data-i18n="g.c.what">Что собрать</span><textarea name="message" rows="3" maxlength="2000" required></textarea></label>
+            <input class="msg__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg__foot"><button class="btn" type="submit"><span data-i18n="msg.send">Отправить</span></button><p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p></div>
+            <p class="msg__note" data-i18n="msg.note"></p>
+          </form>
+          <div class="sheet__other">
+            <p class="sheet__mail"><a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a><button class="copy" type="button" data-copy-email data-i18n="contact.copy">Копировать</button></p>
+            <ul class="sheet__links">
+              <li><a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></li>
+              <li><a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="#" data-cv target="_blank" rel="noopener"><span data-i18n="hero.cv">Резюме PDF</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop stop--exit" id="exit" data-stop="exit">
+      <p class="exit__say title" data-i18n="g.end">Готово. <em>Ворота открыты.</em></p>
+      <footer class="footer">
+        <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+          <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+          <span class="credit__name">Abrorov Shahriyor</span>
+          <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+        </a>
+        <span>© <span data-year>2026</span> SHA · Portfolio</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ TOOLS: always at hand ============ -->
+  <div class="tools" id="tools">
+    <button class="start" id="start" type="button" aria-pressed="false"><b id="startT" data-i18n="g.start">Старт</b></button>
+    <label class="apart"><span data-i18n="g.apart">Разобрать</span><input id="apart" type="range" min="0" max="100" step="1" value="0" data-i18n-attr="aria-label:g.apartA"></label>
+    <button class="hop" id="hop" type="button" data-i18n-attr="aria-label:g.hopA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.5 11L12 5.5 17.5 11M5 21h14"/></svg><span data-i18n="g.hop">Прыжок</span></button>
+    <p class="score" id="score" role="status" aria-live="polite" hidden></p>
+  </div>
+
+  <script src="../../assets/js/config.js?v=8a5a8cef"></script>
+  <script src="../../assets/js/i18n.js?v=70452ceb"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/tracks.js?v=76768120"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=48a1585a"></script>
+  <script src="../../assets/js/switch.js?v=d301deff"></script>
+  <script type="module" src="main.js?v=1807ffea"></script>
+</body>
+</html>
