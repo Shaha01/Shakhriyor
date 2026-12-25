@@ -53,6 +53,8 @@ The Oasis style (`styles/oasis/`) keeps its prepared island and clouds in `data/
 
 The Anime opening style (`styles/opening/`) draws its hero, cars and props by code on Canvas 2D (`hero.js`, `props.js`, `cast.js`), every sky is a WebGL 2 shader (`sky.js`), and `clip.js` cuts the 42 second opening to `theme.mp3`, an own composition. Without WebGL the skies become gradients, with reduced motion everything stands still.
 
+The Tunnel style (`styles/tunnel/`) turns scrolling into a throttle: `engine.js` flies through nine stretches whose walls are WebGL shaders (`walls.js`), `motor.js` synthesises the engine sound. At speed every repeating pattern melts into solid lines, so nothing large flashes more than three times a second. Without WebGL or with reduced motion it shows a plain page over the pictures in `still/`.
+
 ## Contact form → Telegram
 
 The "Write to me" form is hidden until `contact.endpoint` is set in `assets/js/config.js`. It posts JSON to `/api/contact` of the owner's Telegram bot (a separate private project, `statsbot/contact.py`), which holds the token, rate-limits and filters spam, and forwards the message to a private channel. The bot answers `200` ok, `400` empty fields, `429` too many messages, `502` Telegram unavailable; the page shows a matching message in the visitor's language. The bot's README describes the HTTPS address (Caddy exposes only this one path).

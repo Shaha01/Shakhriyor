@@ -22,6 +22,7 @@
   const OWN = {
     f1: { fx: 1, glow: [1, 0.10, 0.09] }, manga: { fx: 2, pic: 1, glow: [1, 0.94, 0.84] }, radio: { fx: 3, pic: 1, glow: [1, 0.62, 0.20] }, blackhole: { fx: 4, pic: 1, glow: [0.72, 0.34, 1] },
     dots: { fx: 5, pic: 1, glow: [0.62, 0.68, 1] }, oasis: { fx: 6, pic: 1, glow: [0.24, 0.90, 0.80] }, galaxy: { fx: 7, pic: 1, glow: [0.52, 0.62, 1] }, opening: { fx: 9, pic: 1, glow: [1, 0.24, 0.34] },
+    tunnel: { fx: 10, pic: 1, glow: [0.62, 0.30, 1] },
   };
   const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => v / 255); }, say = (o) => o ? o[K.lang()] || o.en : "", shot = (id, s) => ST.root + "media/styles/" + id + "-" + s + ".webp";
   const FLY = 1.15; // seconds from the press to the other style

@@ -47,7 +47,7 @@
     { id: "neural", path: "styles/neural/", ready: false, world: "tech", bg: "#050816", accent: "#7a9cff",
       name: { ru: "Нейросеть", en: "Neural net", uz: "Neyrotarmoq" },
       line: { ru: "Полёт сквозь слои сети, по связям бегут сигналы.", en: "A flight through network layers, with signals running along the links.", uz: "Tarmoq qatlamlari orqali parvoz, bog'lanishlar bo'ylab signallar yuguradi." } },
-    { id: "tunnel", path: "styles/tunnel/", ready: false, world: "speed", bg: "#06030f", accent: "#ff2a6d",
+    { id: "tunnel", path: "styles/tunnel/", ready: true, world: "speed", bg: "#06030f", accent: "#ff2a6d",
       name: { ru: "Тоннель", en: "Tunnel", uz: "Tunnel" },
       line: { ru: "Скролл работает как газ: разгон и пролёт сквозь ворота проектов.", en: "Scrolling is the throttle: speed up and fly through project gates.", uz: "Aylantirish gaz pedali kabi: tezlashib, loyiha darvozalaridan o'tasan." } },
     { id: "openworld", path: "styles/openworld/", ready: false, world: "games", bg: "#120a24", accent: "#ff6a8a",
