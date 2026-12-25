@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru" data-style="arsenal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="../../assets/js/styles.js?v=a58bea12"></script>
+  <link data-engine href="engine.js?v=184bca0b">
+  <script>
+    /* live = real foam and objects in 3D; flat = the same page drawn with CSS and pictures (no WebGL 2). calm = no movement by itself */
+    (function (h) {
+      var gl = false; try { var g = document.createElement("canvas").getContext("webgl2"); gl = !!g; if (g && g.getExtension("WEBGL_lose_context")) g.getExtension("WEBGL_lose_context").loseContext(); } catch (e) { /* no WebGL */ }
+      if (/[?&]flat\b/.test(location.search)) gl = false;
+      window.STYLE_WAITS = true; h.className += " js " + (gl ? "live loading" : "flat") + (matchMedia("(prefers-reduced-motion: reduce)").matches ? " calm" : "");
+      if (gl) ["../../assets/vendor/three.min.js", document.querySelector("[data-engine]").href].forEach(function (u) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = u; document.head.appendChild(l); });
+    })(document.documentElement);
+  </script>
+  <title>Abrorov Shahriyor — Full Stack-разработчик</title>
+  <meta name="description" content="Abrorov Shahriyor — Full Stack-разработчик, изучаю AI и ML, студент TSUE. Портфолио как защитный кейс: каждый проект лежит в своём гнезде, его можно достать, покрутить и перекрасить.">
+  <meta name="theme-color" content="#ff5f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6015'/%3E%3Crect x='10' y='17' width='44' height='30' rx='7' fill='%231b0f0a'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23ff6015' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://shaha01.github.io/Shakhriyor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abrorov Shahriyor — Full Stack developer">
+  <meta property="og:description" content="The portfolio as a protective case: every project is an object in its own nest">
+  <meta property="og:image" content="https://shaha01.github.io/Shakhriyor/media/styles/arsenal-l.webp">
+  <link rel="preload" href="fonts/rubik-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=9deb250b">
+  <link rel="stylesheet" href="../../assets/css/switch.css?v=415aaa30">
+  <link rel="stylesheet" href="style.css?v=de542e7c">
+</head>
+<body data-title="meta.title">
+  <noscript><p class="noscript">Abrorov Shahriyor — Full Stack developer · <a href="../../index.html">Portfolio</a></p></noscript>
+  <div class="under" aria-hidden="true"><canvas class="scene" id="scene"></canvas></div>
+
+  <header class="bar">
+    <a class="bar__me" href="#top" data-go="top" aria-label="Abrorov Shahriyor">SHA</a>
+    <nav class="nav">
+      <a href="#projects" data-go="projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#app" data-go="app">Kanatabi</a>
+      <a href="#about" data-go="about" data-i18n="nav.about">Обо мне</a>
+      <a href="#contact" data-go="contact" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="bar__right">
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="uz">UZ</button></div>
+      <button class="ib snd" type="button" data-sound-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="snd__w" d="M16 9.500a3.500 3.500 0 0 1 0 5M18.500 7a7 7 0 0 1 0 10"/><path class="snd__x" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg></button>
+      <button class="ib ib--style" type="button" data-style-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.500"/><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M3 13h18"/></svg><span data-i18n="style.btn">Стиль</span></button>
+    </div>
+  </header>
+
+  <main id="case">
+    <section class="slab hero" id="top" data-slab="top">
+      <h1 class="cut hero__name" aria-label="Abrorov Shahriyor"><span data-text>SHAH</span><span data-text>RIYOR</span></h1>
+      <div class="hero__say">
+        <p class="hero__who"><b>Abrorov Shahriyor</b><span data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</span></p>
+        <p class="hero__lead" data-i18n="a.lead"></p>
+        <p class="acts">
+          <button class="btn btn--main" type="button" data-reel><b data-i18n="a.open">Открыть</b><i data-i18n="a.openSub"></i></button>
+          <a class="btn" href="#" data-cv target="_blank" rel="noopener" data-i18n="hero.cv">Резюме PDF</a>
+        </p>
+      </div>
+      <ul class="hero__nests" id="heroNests"></ul>
+    </section>
+
+    <!-- the trays: five projects from config.js and Kanatabi, built by main.js -->
+    <div id="projects"></div>
+
+    <section class="slab skills" id="skills" data-slab="skills" aria-labelledby="skillsTitle">
+      <div class="skills__head"><h2 class="cut" id="skillsTitle" data-text data-i18n="a.skills">Инвентарь</h2><p data-i18n="a.skillsSub"></p></div>
+      <ul class="tools" id="tools"></ul>
+    </section>
+
+    <section class="slab about" id="about" data-slab="about" aria-labelledby="aboutTitle">
+      <div class="about__token" data-nest="token"><button class="grab" type="button" id="token" data-i18n-attr="aria-label:a.flip"></button><img class="about__photo" src="../studio/calm.webp" width="853" height="880" alt="Abrorov Shahriyor" loading="lazy"></div>
+      <div class="about__text">
+        <h2 class="cut" id="aboutTitle" data-text data-i18n="a.about">Обо мне</h2>
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <p data-i18n="about.p3"></p>
+        <dl class="facts">
+          <div><dt data-i18n="about.f.age">Возраст</dt><dd data-age>19 лет</dd></div>
+          <div><dt data-i18n="about.f.uni">Университет</dt><dd data-i18n="about.f.uniValue">TSUE · с 2025</dd></div>
+          <div><dt data-i18n="projects.repos">публичных репозиториев</dt><dd data-repos>33</dd></div>
+        </dl>
+        <p class="acts"><a class="btn btn--main" href="#" data-cv target="_blank" rel="noopener"><b data-i18n="hero.cv">Резюме PDF</b></a><a class="btn" href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="slab trade" id="contact" data-slab="contact" aria-labelledby="tradeTitle">
+      <h2 class="cut" id="tradeTitle" data-text data-i18n="a.trade">Обмен</h2>
+      <div class="trade__give">
+        <h3 data-i18n="a.give">Ты кладёшь</h3>
+        <form class="form" id="msgForm" data-rect="26" novalidate hidden>
+          <label class="form__msg"><span data-i18n="msg.message">Сообщение</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+          <label><span data-i18n="msg.name">Имя</span><input name="name" type="text" maxlength="80" autocomplete="name"></label>
+          <label><span data-i18n="msg.reply">Telegram или почта для ответа</span><input name="contact" type="text" maxlength="120" required autocomplete="email"></label>
+          <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form__foot"><button class="btn btn--on" type="submit"><b data-i18n="msg.send">Отправить</b></button><p class="lamp" id="lamp"><i></i><span></span></p></div>
+          <p class="form__say" id="msgStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="swap" data-swap aria-hidden="true"></div>
+      <div class="trade__get">
+        <h3 data-i18n="a.get">Ты получаешь</h3>
+        <div class="trade__nest" data-nest="letter" aria-hidden="true"></div>
+        <p id="getText" data-i18n="a.getText"></p>
+        <h4 data-i18n="a.or">Или напиши сразу</h4>
+        <ul class="ways">
+          <li><a href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></li>
+          <li class="ways__mail"><a href="#" data-link="email">shahriyorabrorovtech@<wbr>gmail.com</a><button type="button" data-copy-email data-i18n="contact.copy">Копировать</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab hero hero--end" id="end" data-slab="end">
+      <p class="cut hero__name" aria-hidden="true"><span data-text>SHAH</span><span data-text>RIYOR</span></p>
+      <ul class="hero__nests" id="endNests" aria-hidden="true"></ul>
+      <div class="lidtext" id="lidEnd">
+        <div class="lidtext__row"><p class="lidtext__say" data-i18n="a.closed">Все вещи на местах</p>
+        <p class="acts"><button class="btn btn--on" type="button" data-again><b data-i18n="a.again">Открыть ещё раз</b></button><a class="btn btn--lid" href="#" data-link="telegram" target="_blank" rel="noopener">Telegram</a></p></div>
+        <footer class="footer">
+          <a class="credit" href="https://shaha01.github.io/Shakhriyor/" target="_blank" rel="noopener">
+            <span class="credit__label" data-i18n="footer.credit">Дизайн и разработка</span>
+            <span class="credit__name">Abrorov Shahriyor</span>
+            <span class="credit__stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+          </a>
+          <span>© <span data-year>2026</span> SHA · Portfolio</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- which objects are already found, and the reel again -->
+  <aside class="hud" id="hud" data-i18n-attr="aria-label:a.nav"><ol id="found"></ol><button class="btn btn--on hud__open" type="button" data-reel><b data-i18n="a.more">Открыть ещё</b><i id="left"></i></button></aside>
+
+  <div class="lidtext lidtext--in" id="lidStart" aria-hidden="true"><p class="hero__who"><b>Abrorov Shahriyor</b><span data-i18n="hero.kicker"></span></p></div>
+  <div class="mark" id="mark" aria-hidden="true"><i></i><i></i></div>
+
+  <!-- an object in the hands of the guest -->
+  <div class="look" id="look" role="dialog" aria-modal="true" aria-labelledby="lookTitle" hidden>
+    <div class="look__pad" id="lookPad"></div>
+    <div class="look__top"><p id="lookKind"></p><h2 id="lookTitle"></h2></div>
+    <div class="look__bar"><button class="btn btn--dark" type="button" id="lookBack"><b data-i18n="a.back">Вернуть в гнездо</b></button><div id="lookPaint"></div></div>
+    <p class="look__hint" data-i18n="a.dragMore"></p>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <div class="load" id="load" role="status"><svg viewBox="0 0 160 120" aria-hidden="true"><rect class="load__b" x="10" y="32" width="140" height="80" rx="12"/><path class="load__h" d="M58 32V22a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v10"/><path class="load__s" d="M10 66h140"/><g class="load__n"><rect x="24" y="76" width="22" height="22" rx="5"/><rect x="55" y="76" width="22" height="22" rx="5"/><rect x="86" y="76" width="22" height="22" rx="5"/><rect x="117" y="76" width="22" height="22" rx="5"/></g></svg><p><b>Abrorov Shahriyor</b><span data-i18n="hero.kicker">Full Stack-разработчик · AI / ML · Студент TSUE</span><i data-i18n="a.load">Кладу вещи в кейс</i></p></div>
+
+  <script src="../../assets/js/config.js?v=8a5a8cef"></script>
+  <script src="../../assets/js/i18n.js?v=70452ceb"></script>
+  <script src="../../assets/js/github.js?v=5f28f1eb"></script>
+  <script src="../../assets/js/sound.js?v=d807b6b6"></script>
+  <script src="../../assets/js/kit.js?v=48a1585a"></script>
+  <script src="../../assets/js/switch.js?v=d301deff"></script>
+  <script src="words.js?v=b68a4e4c"></script>
+  <script src="sounds.js?v=d94aef4a"></script>
+  <script src="main.js?v=03cb021e"></script>
+</body>
+</html>

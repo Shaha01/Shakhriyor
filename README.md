@@ -61,6 +61,8 @@ The Open world style (`styles/openworld/`) is a small driving game in a Tashkent
 
 The Summon style (`styles/summon/`) is a floor of 10,680 glazed tiles drawn with three.js: the visitor's stroke is mirrored around the circle (`floor.js`, `seals.js`), closing it starts the eclipse (`engine.js`), and the projects stand inside portal cards (`card.js`, `portals.js`). Fonts: El Messiri, Alegreya Sans, Kaisei Decol (SIL Open Font License). Pictures for browsers without WebGL 2 or with reduced motion are in `still/`; the modules carry their own `?v=`, update them after a change.
 
+The Arsenal style (`styles/arsenal/`) is a case of orange foam drawn with three.js: headings, nests and buttons are real cuts in it (`foam.js`, `nests.js`), and each project is an object built by code (`items-a.js`, `items-b.js`) that can be taken out, turned and repainted; the same pattern number always gives the same pattern (`finish.js`). Fonts are in `fonts/` (SIL Open Font License). Pictures for browsers without WebGL 2 are in `flat/`; the modules carry their own `?v=`, update them after a change.
+
 ## Contact form → Telegram
 
 The "Write to me" form is hidden until `contact.endpoint` is set in `assets/js/config.js`. It posts JSON to `/api/contact` of the owner's Telegram bot (a separate private project, `statsbot/contact.py`), which holds the token, rate-limits and filters spam, and forwards the message to a private channel. The bot answers `200` ok, `400` empty fields, `429` too many messages, `502` Telegram unavailable; the page shows a matching message in the visitor's language. The bot's README describes the HTTPS address (Caddy exposes only this one path).

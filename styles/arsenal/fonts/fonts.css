@@ -1,0 +1,5 @@
+/* subsets of Google Fonts (all under the SIL Open Font License), made by design/arsenal/fonts.py */
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400; font-display: swap; src: url(rubik-400.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 600; font-display: swap; src: url(rubik-600.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 900; font-display: swap; src: url(rubik-900.woff2) format('woff2'); }
+@font-face { font-family: 'Potta One'; font-style: normal; font-weight: 400; font-display: swap; src: url(potta-one-400.woff2) format('woff2'); }
