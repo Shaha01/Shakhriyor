@@ -31,7 +31,8 @@ export async function createEngine({ canvas, low, q, clips, plan, input }) {
 
   /* ---------- quality steps: size of the picture, smoothing, reflections ---------- */
   const STEPS = [{ d: 1.5, aa: 4, mir: 0.42 }, { d: 1.25, aa: 4, mir: 0.36 }, { d: 1, aa: 4, mir: 0.34 }, { d: 1, aa: 2, mir: 0.3 }, { d: 0.85, aa: 2, mir: 0.3 }, { d: 0.75, aa: 2, mir: 0 }, { d: 0.6, aa: 0, mir: 0 }];
-  let step = q != null ? q : low ? 4 : (devicePixelRatio || 1) > 1.2 ? 1 : 2, W = 1, H = 1, dpr = 1, main, blur = [], mirror;
+  const dbg = r.getContext().getExtension("WEBGL_debug_renderer_info"), weak = /intel|mali|adreno [1-6]|swiftshader|basic render/i.test(dbg ? String(r.getContext().getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : ""); // built-in graphics start with a picture they can carry
+  let step = q != null ? q : low || weak ? 4 : (devicePixelRatio || 1) > 1.2 ? 1 : 2, W = 1, H = 1, dpr = 1, main, blur = [], mirror;
   const tri = new T.BufferGeometry(); tri.setAttribute("position", new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const fs = new T.Scene(), quad = new T.Mesh(tri, null), oc = new T.Camera(); quad.frustumCulled = false; fs.add(quad);
   const FV = "varying vec2 vU; void main() { vU = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }", pass = (frag, u) => new T.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: FV, fragmentShader: frag, uniforms: u });
   const pBright = pass("uniform sampler2D a; uniform vec2 p; varying vec2 vU; vec3 g(vec2 o) { vec4 c = texture2D(a, vU + o * p); float l = max(c.r, max(c.g, c.b)); return c.rgb * (c.a + smoothstep(.92, 1.15, l) * .15); } void main() { gl_FragColor = vec4((g(vec2(-1.)) + g(vec2(1., -1.)) + g(vec2(-1., 1.)) + g(vec2(1.))) * .25, 1.); }", { a: { value: null }, p: { value: new T.Vector2() } });
@@ -145,10 +146,10 @@ export async function createEngine({ canvas, low, q, clips, plan, input }) {
   }
   const up = [];
 
-  let last = 0, id = 0, warm = 0, times = [], rain = 0;
+  let last = 0, id = 0, warm = 0, times = [], late = 0, rain = 0;
   function frame(ts) {
     id = requestAnimationFrame(frame); const raw = last ? (ts - last) / 1000 : 0.016, dt = Math.min(raw, 0.05); last = ts; tick(dt);
-    if (q == null && !document.hidden && raw < 0.4 && ++warm > 40) { times.push(raw); if (times.length > 50) { times.sort((a, b) => a - b); const med = times[25]; times = []; if (med > 0.0215 && step < STEPS.length - 1) { step++; warm = 0; resize(W, H); } } }
+    if (q == null && !document.hidden && raw < 0.4 && ++warm > 40) { times.push(raw); if (times.length > 50) { times.sort((a, b) => a - b); late = times[25] > 0.0215 ? 2 : times[42] > 0.025 ? late + 1 : 0; times = []; /* the middle frame is slow, or every sixth frame is late twice in a row */ if (late > 1 && step < STEPS.length - 1) { step++; late = warm = 0; resize(W, H); } } }
   }
   function tick(dt) {
     U.uTime.value += dt; const t = U.uTime.value, p = plan(dt); setHour(p.hour); rain += ((p.rain || 0) - rain) * clamp(dt * 1.5); U.uRain.value = rain; W3.rain.visible = rain > 0.02; if (api.signOn && U.uSign.value < 9.5) U.uSign.value += dt * 4.2;

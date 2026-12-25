@@ -187,9 +187,9 @@
   }
 
   /* ---------- quality: the picture gives way, the smoothness does not ---------- */
-  const LV = [[1, 4], [1, 0], [0.82, 0], [0.68, 0], [0.55, 0]]; let lv = 0, times = [], calmT = 0;
+  const LV = [[1, 4], [1, 0], [0.82, 0], [0.68, 0], [0.55, 0]]; let lv = 0, times = [], late = 0, calmT = 0;
   function sizeUp() { const cap = Math.sqrt(2.3e6 / (vw * vh)), d = Math.min(window.devicePixelRatio || 1, phone ? 1.6 : 1.5, cap), [k, ms] = LV[lv]; E.size(vw * d * k, vh * d * k, ms); }
-  function pace(dt) { if (document.hidden || dt > 0.2) return; times.push(dt * 1000); if (times.length < 45) return; const m = times.sort((a, b) => a - b)[22]; times = []; if (m > 20.5 && lv < LV.length - 1 && !q.has("q")) { lv += m > 34 ? 2 : 1; lv = Math.min(lv, LV.length - 1); sizeUp(); times.length = 0; } }
+  function pace(dt) { if (document.hidden || dt > 0.2) return; times.push(dt * 1000); if (times.length < 45) return; const m = times.sort((a, b) => a - b)[22]; late = m > 20.5 ? 2 : times[38] > 25 ? late + 1 : 0; times = []; /* the middle frame is slow, or every sixth frame is late twice in a row */ if (late > 1 && lv < LV.length - 1 && !q.has("q")) { late = 0; lv += m > 34 ? 2 : 1; lv = Math.min(lv, LV.length - 1); sizeUp(); times.length = 0; } }
 
   /* ---------- one step of the flight ---------- */
   function step(dt, y) {
