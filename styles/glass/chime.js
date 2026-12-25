@@ -57,6 +57,7 @@
       else if (v === 8) for (let i = 0; i < 6; i++) bloop(120 + Math.random() * 160, 0.05, (Math.random() - 0.5) * 0.8, i * 0.17 + Math.random() * 0.08);
       else if (v === 9) { L.noise({ dur: 0.5, vol: 0.06, type: "bandpass", f: 300, f2: 2600, q: 1.2, a: 0.3, rel: 0.12 }); [0.42, 0.79].forEach((t, i) => { L.tone({ f: 132, f2: 44, t, dur: 0.4, vol: 0.18 - i * 0.05, a: 0.002, rel: 0.34 }); [293.7, 440, 587.3].forEach((f) => L.tone({ f: f * (i ? 1.189 : 1), type: "triangle", t, dur: i ? 0.9 : 0.3, vol: 0.030, a: 0.004, rel: i ? 0.7 : 0.2 })); }); } // speed lines and two hits of the band
       else if (v === 10) { L.noise({ dur: 1.5, vol: 0.05, type: "bandpass", f: 180, f2: 1900, q: 0.9, a: 0.7, rel: 0.6 }); [55, 82.4, 110].forEach((f, i) => L.tone({ f, f2: f * 2.6, type: i ? "triangle" : "sawtooth", dur: 1.4, vol: i ? 0.05 : 0.022, a: 0.25, rel: 0.5, pan: (i - 1) * 0.3 })); } // the engine winds up and the walls rush past
+      else if (v === 11) for (let i = 0; i < 14; i++) { const k = i / 13, wrong = (1 - k) * 90; L.tone({ f: 440 + (i % 3) * 110 + (Math.random() - 0.5) * wrong * 2, dur: 0.05 + k * 0.25, vol: 0.022, t: i * 0.11, a: 0.004, rel: 0.05 + k * 0.3, pan: (Math.random() - 0.5) * (1 - k) }); } // out of tune at first, then it learns the chord
     },
     under: (v) => muffle(v),
     /* a letter goes into the plaster: a dull knock and a breath of dust; a groove is full of amber */

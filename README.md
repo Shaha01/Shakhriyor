@@ -55,6 +55,8 @@ The Anime opening style (`styles/opening/`) draws its hero, cars and props by co
 
 The Tunnel style (`styles/tunnel/`) turns scrolling into a throttle: `engine.js` flies through nine stretches whose walls are WebGL shaders (`walls.js`), `motor.js` synthesises the engine sound. At speed every repeating pattern melts into solid lines, so nothing large flashes more than three times a second. Without WebGL or with reduced motion it shows a plain page over the pictures in `still/`.
 
+The Neural net style (`styles/neural/`) trains a real network of 256 neurons in a Web Worker (`brain.js`): from the coordinates of a point it learns the colour of the portrait and of every project screen; `scene.js` draws the weights and answers of that same network with WebGL 2. The hiragana reader on the Kanatabi stop is a second small network, trained beforehand (`kana.bin`). Fonts: Commissioner and Noto Sans JP (SIL Open Font License).
+
 ## Contact form → Telegram
 
 The "Write to me" form is hidden until `contact.endpoint` is set in `assets/js/config.js`. It posts JSON to `/api/contact` of the owner's Telegram bot (a separate private project, `statsbot/contact.py`), which holds the token, rate-limits and filters spam, and forwards the message to a private channel. The bot answers `200` ok, `400` empty fields, `429` too many messages, `502` Telegram unavailable; the page shows a matching message in the visitor's language. The bot's README describes the HTTPS address (Caddy exposes only this one path).

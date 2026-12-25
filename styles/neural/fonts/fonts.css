@@ -1,0 +1,4 @@
+/* subsets of Commissioner and Noto Sans JP (SIL Open Font License), made by design/neural/fonts.py */
+@font-face { font-family: 'Commissioner Flare'; font-weight: 100 900; font-display: swap; src: url(commissioner-flare.woff2) format('woff2'); }
+@font-face { font-family: 'Commissioner Text'; font-weight: 300 800; font-display: swap; src: url(commissioner-text.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Kana'; font-weight: 100 900; font-display: swap; src: url(noto-kana.woff2) format('woff2'); }
